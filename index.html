@@ -50,12 +50,27 @@ details .body{padding:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.
 /* 页脚 */
 footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#7d7160;line-height:1.9}
 footer a{color:var(--brass);text-decoration:none}
+/* 桌面端：加宽到 680px 并放大标题，避免大屏上一根细柱 */
+@media (min-width:900px){
+  .wrap{max-width:680px;padding:0 24px 56px}
+  h1{font-size:28px;margin:24px 0 10px}
+  .num b{font-size:22px}
+  .claim{font-size:16px}
+  .card{padding:16px 18px}
+}
+/* 窄屏：字号与留白收紧 */
+@media (max-width:380px){
+  .wrap{padding:0 14px 32px}
+  h1{font-size:20px}
+  .num b{font-size:18px}
+  .nums{gap:8px}
+}
 .more{display:inline-block;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12.5px;color:var(--brass)}
 </style>
 </head>
 <body>
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容将在 08:10 生成 · 当前显示 2026-12-10 · 构建于 2026-12-11 04:09</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容将在 08:10 生成 · 当前显示 2026-12-10 · 构建于 2026-12-11 04:14</div>
 <div class="wrap">
   <div class="top">
     <div class="brand">传奇投资大师俱乐部</div>
