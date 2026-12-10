@@ -587,7 +587,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-10 的完整一页，先读不影响 · 构建于 2026-12-11 06:52</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-10 的完整一页，先读不影响 · 构建于 2026-12-11 07:03</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -1178,8 +1178,8 @@ function renderGuide(){
   var overdue=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due<=today}).length;
   steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">② 待验证判断 '+pend+' 条'+(overdue?' · 到期未判 '+overdue:'')+'</a>');
   var N=NV.length?NV[NV.length-1]:null,bp=(F&&F.bench&&F.bench.points)||[],BL=bp.length?bp[bp.length-1]:null;
-  if(N&&BL){var ex=N.nav-BL.nav;
-    steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">③ 未来指数 '+N.nav.toFixed(1)+' vs 基准 '+BL.nav.toFixed(2)+' · 超额 '+(ex>=0?'+':'')+ex.toFixed(1)+'</a>');}
+  if(N&&BL){var ex=(BL.nav?(N.nav/BL.nav-1)*100:0); // 相对基准的涨跌幅（点位相减没有意义）
+    steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">③ 未来指数 '+N.nav.toFixed(1)+' vs 基准 '+BL.nav.toFixed(2)+' · 超额 '+(ex>=0?'+':'')+ex.toFixed(2)+'%</a>');}
   var nodes=(TR.nodes||[]),lit=nodes.filter(function(x){return x.status==='lit'}).length;
   if(nodes.length){steps.push('<a class="gstep" href="#" onclick="switchView(\'tree\');return false">④ 科技树点亮 '+lit+'/'+nodes.length+'</a>');}
   if(D&&D.date){
@@ -3041,6 +3041,27 @@ rerenderAll();
 fetchLive();
 setInterval(fetchLive,60000);
 </script>
-<script>(function(){var PAGE="2026-12-11T065225";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>
+/* 数据未加载看门狗：页面与自己目录下的数据文件必须在一起（双击单个 html 拷走就会缺） */
+(function(){
+  function check(){
+    var missing=[];
+    if(typeof window.__DAILY_LIST__==='undefined')missing.push('daily.js');
+    if(typeof window.__PAPER__==='undefined')missing.push('paper.js');
+    if(typeof window.__BOOK__==='undefined')missing.push('book.js');
+    if(typeof window.__FIDX__==='undefined')missing.push('future-index.js');
+    if(typeof window.__FNAV__==='undefined')missing.push('future-nav.js');
+    if(typeof window.__TREE__==='undefined'&&typeof window.__TECH_TREE__==='undefined')missing.push('tech-tree.js');
+    if(!missing.length)return;
+    var d=document.createElement('div');
+    d.id='dataMissing';
+    d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#4a1210;color:#ffd7cf;font:13px/1.6 -apple-system,"Microsoft YaHei",sans-serif;padding:8px 12px;text-align:center';
+    d.textContent='数据文件未加载（缺 '+missing.join('、')+'）：页面要和同目录下的 .js 数据文件放在一起才能显示数字。若你是单独保存了这一个 HTML，请改为打开网站地址。';
+    document.body.insertBefore(d,document.body.firstChild);
+  }
+  try{check()}catch(e){}
+})();
+</script>
+<script>(function(){var PAGE="2026-12-11T070348";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
