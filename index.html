@@ -512,6 +512,17 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 .rm-cap{margin-top:8px;color:#c9a08a;font-size:11px}
 @media(max-width:700px){.rm-card{flex-basis:230px;min-width:230px}}
 #fiction-bar{background:#241a10;color:#c9a86a;font-size:11.5px;text-align:center;padding:6px 10px;border-bottom:1px solid #3d2c1a;letter-spacing:.03em}
+/* 今日导读 · 确定性面板：把「数据到哪一天/哪里缺」放在第一屏，读者不用猜 */
+#guideBar{display:block;padding:7px 10px;background:#1a1510;border-bottom:1px solid #3d2c1a;font-size:11.5px;line-height:1.6}
+#guideBar .gline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:2px 0}
+#guideBar .glabel{color:#94886f;letter-spacing:.08em;font-size:11px;margin-right:2px}
+#guideBar .gstep{display:inline-flex;align-items:center;gap:4px;border:1px solid #3d2c1a;border-radius:20px;padding:2px 9px;color:#e8d5a8;text-decoration:none;background:#221b13}
+#guideBar .gstep:hover{border-color:#c9a86a;background:#2b2217}
+#guideBar .gchip{display:inline-flex;align-items:center;gap:4px;border:1px solid #3d2c1a;border-radius:4px;padding:1px 7px;color:#cfc2a6;background:#221b13;white-space:nowrap}
+#guideBar .gok{border-color:#2f5b42;color:#9fe0b4}
+#guideBar .gwarn{border-color:#6b5320;color:#e8c97a}
+#guideBar .gbad{border-color:#6b2a22;color:#ffb3a7}
+#guideBar .gsep{width:1px;height:12px;background:#3d2c1a;margin:0 3px}
 </style>
 </head>
 <body>
@@ -548,8 +559,9 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 00:50 · 排查 check-engine.js</div>
+<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 01:50 · 排查 check-engine.js</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
+<div id="guideBar" class="guide"></div>
   <section id="view-office" class="view on">
     <div id="officeWrap"><div id="stage"></div></div>
     <div id="liveStrip">
@@ -1037,6 +1049,52 @@ var MASTERS=[
 var M={};MASTERS.forEach(function(m){M[m.id]=m});
 // 席位构成按实际名单实时计算（公网版剔除 2 位后自动变 44 席，不再两处手写数字）
 function renderSeatCount(){var el=document.getElementById('seatCount');if(!el)return;var g=0;MASTERS.forEach(function(m){if(m.guest)g++});var t=MASTERS.length;el.textContent=(t-g)+' 位投资大师 + '+g+' 位跨界嘉宾（共 '+t+' 席）';}
+// 今日导读 · 确定性面板：第一屏就告诉读者「今天有什么、数据到哪一天、哪里还缺」
+// 立意：读者不需要懂后台，也能一眼判断眼前这个页面值不值得读、读到的是哪天的世界。
+function gToday(){var d=new Date();function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function gAge(date){var a=Date.parse((date||'')+'T00:00:00Z'),b=Date.parse(gToday()+'T00:00:00Z');if(!isFinite(a)||!isFinite(b))return null;return Math.round((b-a)/86400000);}
+function gChip(label,date,maxDays){
+  var age=gAge(date),cls='gok',note='';
+  if(!date||date==='none'||date==='—'){cls='gbad';note=' 缺';}
+  else if(age===null){cls='gwarn';}
+  else if(age>0&&(maxDays<=0||age>maxDays)){cls='gbad';note=' 滞后'+age+' 天';}
+  else if(age>0){note='（'+age+' 天前）';}
+  return '<span class="gchip '+cls+'">'+label+' '+date+note+'</span>';
+}
+function renderGuide(){
+  var bar=document.getElementById('guideBar');if(!bar)return;
+  var LIST=(window.__DAILY_LIST__||[]);
+  // 注意：数组首个元素是最旧的一条（曾因此把 52 天前的议题当成今日议题），必须按日期取最大
+  var D=LIST.reduce(function(a,b){return (!a||String(b.date)>String(a.date))?b:a;},null);
+  var P=window.__PAPER__||null,F=window.__FIDX__||null,NV=(window.__FNAV__||[]),BK=(window.__BOOK__||[]),TR=window.__TREE__||{};
+  var today=gToday(),hour=new Date().getHours(),steps=[],chips=[];
+  if(D&&D.topic){
+    var pc=((D.topic.posts||[]).length);
+    steps.push('<a class="gstep" href="#" onclick="switchView(\'forum\');return false">① '+(D.date===today?'今日议题':'最近议题 '+D.date)+' · '+esc(D.topic.short||'')+' · '+pc+' 楼</a>');
+  }
+  var pend=BK.filter(function(x){return x.status==='pending'}).length;
+  var overdue=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due<=today}).length;
+  steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">② 待验证判断 '+pend+' 条'+(overdue?' · 到期未判 '+overdue:'')+'</a>');
+  var N=NV.length?NV[NV.length-1]:null,bp=(F&&F.bench&&F.bench.points)||[],BL=bp.length?bp[bp.length-1]:null;
+  if(N&&BL){var ex=N.nav-BL.nav;
+    steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">③ 未来指数 '+N.nav.toFixed(1)+' vs 基准 '+BL.nav.toFixed(2)+' · 超额 '+(ex>=0?'+':'')+ex.toFixed(1)+'</a>');}
+  var nodes=(TR.nodes||[]),lit=nodes.filter(function(x){return x.status==='lit'}).length;
+  if(nodes.length){steps.push('<a class="gstep" href="#" onclick="switchView(\'tree\');return false">④ 科技树点亮 '+lit+'/'+nodes.length+'</a>');}
+  if(D&&D.date){
+    var cAge=gAge(D.date);
+    var cCls=cAge===0?'gok':(cAge===1&&hour<9?'gwarn':'gbad');
+    var cNote=cAge===0?'':(cAge===1&&hour<9?' · 今日待生成（08:10 前）':' · 滞后'+cAge+' 天');
+    chips.push('<span class="gchip '+cCls+'">内容 '+D.date+cNote+'</span>');
+  } else { chips.push('<span class="gchip gbad">内容 缺</span>'); }
+  chips.push(gChip('标价',P&&P.asOf?P.asOf:'none',4));
+  chips.push(gChip('汇率',P&&P.fx&&P.fx.asOf?P.fx.asOf:'none',2));
+  chips.push(gChip('基准',BL?BL.date:'none',4));
+  chips.push(gChip('指数',N?N.date:'none',4));
+  var fxGap=(P&&P.asOf&&P.fx&&P.fx.asOf)?Math.abs(gAge(P.asOf)-gAge(P.fx.asOf)):null;
+  if(fxGap!==null&&fxGap>2){chips.push('<span class="gchip gbad">汇率与标价差 '+fxGap+' 天</span>');}
+  bar.innerHTML='<div class="gline"><span class="glabel">今日导读</span>'+steps.join('')+'</div>'
+    +'<div class="gline"><span class="glabel">数据到哪一天</span>'+chips.join('')+'</div>';
+}
 M.visitor={id:'visitor',name:'访客（你）',en:'Guest',years:'—',school:'访客',sc:'#94886f',zone:'—',zoneKey:'-',title:'俱乐部访客 · 路过留声',prop:['📝'],pos:[0,0],departed:false,
  avatar:{hair:'short',hairColor:'#5a5148',skin:'#f0c8a0',suit:'#4a4a4a',tie:'#8f7440'},
  philosophy:'旁观者清，当局者迷。',record:'—',book:'—',hobby:'逛论坛',
@@ -2735,7 +2793,7 @@ function shiftDay(n){
   rerenderAll();
 }
 function rerenderAll(){
-  renderDateLabel();renderTicker();renderSeatCount();buildOffice();renderBriefing();
+  renderDateLabel();renderTicker();renderSeatCount();renderGuide();buildOffice();renderBriefing();
   var wts=weekThreads();
   state.currentThread=todayHot().id;
   renderThreadList();renderThreadDetail();
