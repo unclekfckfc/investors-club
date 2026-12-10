@@ -581,7 +581,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 02:51 · 排查 check-engine.js</div>
+<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 02:55 · 排查 check-engine.js</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -2378,7 +2378,12 @@ function obsLine(b){
   }
   if(b.manual){
     var mc=(b.manualCriteria||'').replace(/^数据源：/,'').replace(/。$/,'');
-    var brief=mc.length>110?mc.slice(0,110)+'…':mc;
+    var brief=mc;
+    if(mc.length>110){
+      var cut=mc.slice(0,110), at=Math.max(cut.lastIndexOf('；'),cut.lastIndexOf('，'));
+      if(at<40)at=Math.max(cut.lastIndexOf('：'),cut.lastIndexOf('、'));
+      brief=(at>=40?cut.slice(0,at+1):cut)+'…';
+    }
     return '<b style="color:var(--brass3)">观测点</b>：人工判定 —— '+(brief?esc(brief):'需补人工判定标准（manualCriteria），否则到期无法一致复盘')+' · ';
   }
   return '<b style="color:var(--brass3)">观测点</b>：<span style="color:#e8c97a">缺结构化条件（无法自动结算，需补 rule）</span> · ';
