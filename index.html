@@ -548,7 +548,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 00:31 · 排查 check-engine.js</div>
+<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 00:50 · 排查 check-engine.js</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
   <section id="view-office" class="view on">
     <div id="officeWrap"><div id="stage"></div></div>
@@ -618,7 +618,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
       <div class="bp-card">
         <h3>席位与议事规则</h3>
         <ul>
-          <li><b>席位构成</b>：30 位投资大师 + 11 位跳界嘉宾（公网版）；来访者为「访客观察员」，可选身份参与圆桌</li>
+          <li><b>席位构成</b>：<span id="seatCount">30 位投资大师 + 16 位跨界嘉宾（共 46 席）</span>；来访者为「访客观察员」，可选身份参与圆桌</li>
           <li><b>轮值主持</b>：每帖按话题哈希指定一位主持人，并配一位「魔鬼代言人」反向质证——避免全体同声</li>
           <li><b>账本纪律</b>：只收同时含方向与期限的判断；到期按 rule 拉行情自动判定，判定不了可挂账（due），严禁无证据翻案</li>
           <li><b>权重调整</b>：未来指数默认六赛道等权，调权必须经季度复盘大会议事，不得由开发者暗箱调整</li>
@@ -1035,6 +1035,8 @@ var MASTERS=[
   quotes:['我们是宇宙认识自己的一种方式。','非凡的主张需要非凡的证据。','任何结论都请附上你能找到的最强反证。']}
 ];
 var M={};MASTERS.forEach(function(m){M[m.id]=m});
+// 席位构成按实际名单实时计算（公网版剔除 2 位后自动变 44 席，不再两处手写数字）
+function renderSeatCount(){var el=document.getElementById('seatCount');if(!el)return;var g=0;MASTERS.forEach(function(m){if(m.guest)g++});var t=MASTERS.length;el.textContent=(t-g)+' 位投资大师 + '+g+' 位跨界嘉宾（共 '+t+' 席）';}
 M.visitor={id:'visitor',name:'访客（你）',en:'Guest',years:'—',school:'访客',sc:'#94886f',zone:'—',zoneKey:'-',title:'俱乐部访客 · 路过留声',prop:['📝'],pos:[0,0],departed:false,
  avatar:{hair:'short',hairColor:'#5a5148',skin:'#f0c8a0',suit:'#4a4a4a',tie:'#8f7440'},
  philosophy:'旁观者清，当局者迷。',record:'—',book:'—',hobby:'逛论坛',
@@ -2110,6 +2112,19 @@ var dueRate=duePool?Math.round(settled/duePool*100):100;
   var legend='<div style="display:flex;gap:10px;font-size:11px;color:var(--muted);padding:6px 10px;border-top:1px solid rgba(201,168,106,.12)"><span style="flex:1">排名按已结算命中率，未结算排后</span><span style="width:34px;text-align:right">命中</span><span style="width:34px;text-align:right">落空</span><span style="width:34px;text-align:right">待验</span><span style="width:52px;text-align:right">命中率</span></div>';
   w.innerHTML=head+'<div style="border:1px solid rgba(201,168,106,.22);border-radius:10px;overflow:hidden;margin-bottom:18px">'+body+legend+'</div>';
 }
+// 基准对照：纸面组合与未来指数共用同一份基准（future-index.js 的 bench），不另算一份
+function benchLine(C){
+  try{
+    var F=window.__FIDX__;var b=F&&F.bench;var bp=b&&b.points;
+    if(!bp||!bp.length||!C||typeof C.retPct!=='number')return '';
+    var last=bp[bp.length-1],first=bp[0],base=(b.base||1000);
+    var bret=last.nav/base-1,ex=C.retPct-bret;
+    var sg=function(v){return (v>=0?'+':'')+(v*100).toFixed(2);};
+    return '<span style="font-size:11px;color:var(--muted)">对照基准 '+last.nav.toFixed(2)+'（'+esc(last.date)+'）· 同期 '+sg(bret)+'%'
+      +' · <b style="color:'+(ex>=0?'#7dc796':'#e08377')+'">超额 '+sg(ex)+'pp</b>'
+      +'（基准基期 '+esc(first.date)+'＝'+base+'；纸面按建仓完成口径，非严格同期，未计现金拖累）</span>';
+  }catch(e){return '';}
+}
 function renderPaper(){
   var w=document.getElementById('paperWrap');if(!w)return;
   var P=window.__PAPER__;if(!P||typeof P.calc!=='function')return;
@@ -2133,6 +2148,7 @@ function renderPaper(){
     +'<span style="font-size:11px;color:var(--muted)">容量 单笔最大占用 '+(C.advMaxUtil>0&&C.advMaxUtil*100<0.001?'＜0.001':(C.advMaxUtil*100).toFixed(3))+'% 近 20 日均成交额（上限 '+(C.advCapPct*100)+'%，余量约 '+(C.advMaxUtil>0?Math.round(1/C.advMaxUtil).toLocaleString('en-US'):'—')+' 倍）'+(C.advUnknown?' · '+C.advUnknown+' 笔未校验（指数/待入场）':' · 全部已校验')+'</span>'
     +'<span style="font-size:11px;color:'+(C.pnlTradable>=0?'#7dc796':'#e08377')+'">可复制收益 '+(C.pnlTradable>=0?'+':'')+C.pnlTradable.toFixed(0)+'（'+(C.pnlTradable>=0?'+':'')+(C.retTradablePct*100).toFixed(2)+'%）· 已剔除 '+C.indexCount+' 笔指数口径（指数不可直接成交）</span>'
     +'<span style="font-size:11px;color:var(--muted)">本金 '+C.capital+' · '+C.openCount+' 笔持仓 · '+C.waitingCount+' 笔待入场 · 敞口 '+(C.exposurePct*100).toFixed(0)+'% · 标记日 '+esc(C.asOf)+'</span>'
+    +benchLine(C)
     +'</div>'
     +'<table style="width:100%;border-collapse:collapse;font-size:12px;margin:9px 0 6px">'
     +'<thead><tr style="color:var(--muted);font-size:11px"><th style="text-align:left;font-weight:400;padding:3px 0">镜片</th><th style="text-align:left;font-weight:400">标的</th><th style="text-align:left;font-weight:400">入场</th><th style="text-align:left;font-weight:400">现价</th><th style="text-align:left;font-weight:400">止损距</th><th style="text-align:left;font-weight:400">收益</th><th style="text-align:right;font-weight:400">盈亏</th></tr></thead>'
@@ -2719,7 +2735,7 @@ function shiftDay(n){
   rerenderAll();
 }
 function rerenderAll(){
-  renderDateLabel();renderTicker();buildOffice();renderBriefing();
+  renderDateLabel();renderTicker();renderSeatCount();buildOffice();renderBriefing();
   var wts=weekThreads();
   state.currentThread=todayHot().id;
   renderThreadList();renderThreadDetail();
