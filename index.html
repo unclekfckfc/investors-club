@@ -523,6 +523,15 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #guideBar .gwarn{border-color:#6b5320;color:#e8c97a}
 #guideBar .gbad{border-color:#6b2a22;color:#ffb3a7}
 #guideBar .gsep{width:1px;height:12px;background:#3d2c1a;margin:0 3px}
+/* 本周三件事：三条动作，全部由账本与数据新鲜度算出，不写死 */
+#weekTodo .wt-card{border:1px solid rgba(201,168,106,.28);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:rgba(20,26,34,.5)}
+#weekTodo .wt-h{font-family:var(--serif);font-size:15px;color:var(--brass3);letter-spacing:2px;margin-bottom:8px}
+#weekTodo .wt-sub{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+#weekTodo .wt-row{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-top:1px dashed rgba(201,168,106,.18);font-size:12.5px;line-height:1.6}
+#weekTodo .wt-row:first-of-type{border-top:0}
+#weekTodo .wt-n{flex:0 0 20px;height:20px;border-radius:50%;border:1px solid rgba(201,168,106,.45);color:var(--gold);font-size:11.5px;display:flex;align-items:center;justify-content:center}
+#weekTodo .wt-tag{flex:0 0 auto;font-size:11px;padding:1px 7px;border-radius:8px;border:1px solid rgba(201,168,106,.35);color:var(--brass3)}
+#weekTodo .wt-empty{color:#9fe0b4}
 </style>
 </head>
 <body>
@@ -559,7 +568,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 01:50 · 排查 check-engine.js</div>
+<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 02:04 · 排查 check-engine.js</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view on">
@@ -621,6 +630,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
       <h2>和 44 位传奇一起，把市场当思维健身房。<br/>为创造未来的人，每天 5 分钟。</h2>
       <p>新闻给信息，研报给结论；这里给的是思维方式的示范——同一个信号，44 副镜片。当未来尚不明朗，来看看传奇们如何在迷雾中下判断；这张星际航海图，为造船的人标注暗礁与航路。</p>
     </div>
+    <div id="weekTodo"></div>
     <div id="sectorWrap"></div>
     <div class="bp-grid">
       <div class="bp-card">
@@ -1051,6 +1061,39 @@ var M={};MASTERS.forEach(function(m){M[m.id]=m});
 function renderSeatCount(){var el=document.getElementById('seatCount');if(!el)return;var g=0;MASTERS.forEach(function(m){if(m.guest)g++});var t=MASTERS.length;el.textContent=(t-g)+' 位投资大师 + '+g+' 位跨界嘉宾（共 '+t+' 席）';}
 // 今日导读 · 确定性面板：第一屏就告诉读者「今天有什么、数据到哪一天、哪里还缺」
 // 立意：读者不需要懂后台，也能一眼判断眼前这个页面值不值得读、读到的是哪天的世界。
+// 本周三件事：把「该结算的、该补条件的、该刷新的」按优先级排成三条
+// 不猜、不写死：全部从 __BOOK__ 与 __PAPER__ 的真实字段算出来，没积压就明说「无积压」
+function renderWeekTodo(){
+  var w=document.getElementById('weekTodo');if(!w)return;
+  var BOOK=(window.__BOOK__||[]),P=window.__PAPER__||null;
+  // 自包含日期计算：外部依赖缺失时也不会静默渲染成空
+  var nowD=new Date(),today=nowD.getFullYear()+'-'+String(nowD.getMonth()+1).padStart(2,'0')+'-'+String(nowD.getDate()).padStart(2,'0');
+  var age=function(d){var a=Date.parse((d||'')+'T00:00:00Z'),b=Date.parse(today+'T00:00:00Z');if(!isFinite(a)||!isFinite(b))return null;return Math.round((b-a)/86400000)};
+  var overdue=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<=today});
+  var noRule=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&!b.rule&&!b.manual});
+  var soon=BOOK.filter(function(b){var a=age(b.due);return b.status==='pending'&&a!==null&&a<0&&a>=-7});
+  var pAge=(P&&P.asOf)?age(P.asOf):null,fAge=(P&&P.fx&&P.fx.asOf)?age(P.fx.asOf):null;
+  var items=[];
+  if(overdue.length)items.push({tag:'结算',t:'先结算 '+overdue.length+' 条已到期判断——积压会让账本的可信度打折',n:overdue.length});
+  if(noRule.length)items.push({tag:'补条件',t:'有 '+noRule.length+' 条判断缺结构化观测点，补上 rule 才能自动结算',n:noRule.length});
+  if(pAge!==null&&pAge>2)items.push({tag:'刷数据',t:'标价已 '+pAge+' 天未刷新，先跑 fetch-marks.js --apply',n:pAge});
+  else if(fAge!==null&&fAge>2)items.push({tag:'刷数据',t:'汇率已 '+fAge+' 天未刷新，先跑 fetch-fx.js --apply',n:fAge});
+  if(soon.length)items.push({tag:'盯盘',t:'未来 7 天有 '+soon.length+' 条判断到期，先确认行情源可达',n:soon.length});
+  var fillers=[
+    {tag:'补内容',t:'账本无积压：这周把力气花在赛道缺口上（六赛道覆盖目标 6/6），别用新判断盖住旧问题',n:0},
+    {tag:'深挖',t:'挑最久没覆盖的那个赛道，做一次深度拆解：一条主线、一条数据卡、一条可结算判断',n:0},
+    {tag:'自检',t:'跑一次门禁 + 严格测试，确认三条链路（生成 / 结算 / 发布）仍是绿的',n:0}
+  ];
+  var fi=0;while(items.length<3&&fi<fillers.length)items.push(fillers[fi++]);
+  items=items.slice(0,3);
+  var rows=items.map(function(it,i){
+    var cls=it.n?'':'wt-empty';
+    return '<div class="wt-row"><span class="wt-n">'+(i+1)+'</span><span class="wt-tag">'+it.tag+'</span><span class="'+cls+'">'+esc(it.t)+'</span></div>';
+  }).join('');
+  w.innerHTML='<div class="wt-card"><div class="wt-h">本周三件事 · 自动生成</div>'
+    +'<div class="wt-sub">口径：到期未判按「待验证且 due ≤ 今天」；缺条件按「无 rule 且无人工判定」；数据新鲜度按标价/汇率 asOf。每日随数据变化，不写死。</div>'
+    +rows+'</div>';
+}
 function gToday(){var d=new Date();function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function gAge(date){var a=Date.parse((date||'')+'T00:00:00Z'),b=Date.parse(gToday()+'T00:00:00Z');if(!isFinite(a)||!isFinite(b))return null;return Math.round((b-a)/86400000);}
 function gChip(label,date,maxDays){
@@ -2244,7 +2287,28 @@ function renderBook(){
   });
   var gRows=Object.keys(byG).map(function(k){return '<span style="'+chipStyle+'">'+k+' <b style="color:'+(byG[k].h/byG[k].t>=0.5?'#7dc796':'#e08377')+'">'+byG[k].h+'/'+byG[k].t+'</b></span>'}).join('');
   var statsHtml='<div class="bookstats" style="margin-top:12px"><h4>📊 战绩统计</h4><div class="brow"><span>总胜率</span><b style="color:'+(win>=50?'#7dc796':'#e08377')+'">'+win+'%</b><span style="margin-left:8px;color:var(--muted);font-size:11.5px">'+stat.hit+' 命中 / '+decided.length+' 已结算</span></div>'+(mRows?'<div class="brow" style="display:block"><span>按大师（命中/总数）</span><div style="margin-top:2px">'+mRows+'</div></div>':'')+(gRows?'<div class="brow" style="display:block"><span>按市场（命中/总数）</span><div style="margin-top:2px">'+gRows+'</div></div>':'')+(decided.length?'':'<div style="font-size:11.5px;color:var(--muted);margin-top:6px">尚无已结算判断——到期复盘后这里会自动长出来</div>')+'</div>';
-  function judgeTag(b){
+  function symName(code){
+  if(!code)return '';
+  var i;for(i=0;i<QT.length;i++){if(QT[i][0]===code)return QT[i][1];}
+  for(i=0;i<QE.length;i++){if(QE[i][0]===code)return QE[i][1];}
+  return code;
+}
+// 观测点：把 rule 翻译成「看什么、看到什么算成立、看到哪天为止」
+// 目的：读者不用读代码也知道这条判断哪天会被证伪——可证伪度比结论更重要
+function obsLine(b){
+  if(!b||(b.status!=='pending'&&b.status!=='due'))return '';
+  var r=b.rule;
+  if(r&&r.symbol){
+    var agg=r.agg==='min'?'期间最低价':(r.agg==='max'?'期间最高价':'收盘价');
+    var until=r.until||b.due;
+    var hint=(r.agg==='min'||r.agg==='max')?'（窗口内触及即成立）':'';
+    var sym=(r.op==='<='?'≤':r.op==='>='?'≥':r.op);
+    return '<b style="color:var(--brass3)">观测点</b>：'+esc(symName(r.symbol))+'（'+esc(r.symbol)+'）'+agg+' <b>'+esc(sym)+' '+r.threshold+'</b>'+hint+'，'+esc(until)+' 前有效 · 条件成立即记命中 · ';
+  }
+  if(b.manual)return '<b style="color:var(--brass3)">观测点</b>：人工判定 —— '+esc(b.manual)+' · ';
+  return '<b style="color:var(--brass3)">观测点</b>：<span style="color:#e8c97a">缺结构化条件（无法自动结算，需补 rule）</span> · ';
+}
+function judgeTag(b){
 if(b.status!=='pending'&&b.status!=='due')return '';
 if(b.rule){var r=b.rule;var ttl=(r.note||'')+(r.from?' | 窗口 '+r.from+' → '+r.until:'');var body=r.symbol+(r.agg==='min'?' 窗口最低':r.agg==='max'?' 窗口最高':'')+' '+r.op+' '+r.threshold;return '<span title="'+esc(ttl)+'" style="display:inline-block;font-size:11px;padding:1px 7px;margin-right:6px;border:1px solid rgba(125,199,150,.45);border-radius:8px;color:#9fd4b4">⚙ '+esc(body)+'</span>'}
 if(b.manual)return '<span title="'+esc(b.manual)+'" style="display:inline-block;font-size:11px;padding:1px 7px;margin-right:6px;border:1px solid rgba(224,131,119,.4);border-radius:8px;color:#e0a99f">👤 人工判定</span>';
@@ -2261,7 +2325,7 @@ function card(b){
       var vcol=vp>=80?'#e08377':(vp<=20?'#7dc796':'var(--muted)');
       val='<div style="font-size:11px;color:var(--muted);margin:2px 0 5px">估值锚：'+esc(b.valuation.metric)+' '+b.valuation.value+' · 历史分位 <b style="color:'+vcol+'">'+vp+'%</b> · '+esc(b.valuation.asOf||'')+(b.valuation.src?' · '+esc(b.valuation.src):'')+'</div>';
     }
-    return '<div class="bcard"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+val+'<div class="bt">'+judgeTag(b)+'验证期限：'+b.due+cnt+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
+    return '<div class="bcard"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+val+'<div class="bt">'+obsLine(b)+'验证期限：'+b.due+cnt+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
   }
   function section(title,arr,note){
     if(!arr.length)return '';
@@ -2793,7 +2857,7 @@ function shiftDay(n){
   rerenderAll();
 }
 function rerenderAll(){
-  renderDateLabel();renderTicker();renderSeatCount();renderGuide();buildOffice();renderBriefing();
+  renderDateLabel();renderTicker();renderSeatCount();renderGuide();renderWeekTodo();buildOffice();renderBriefing();
   var wts=weekThreads();
   state.currentThread=todayHot().id;
   renderThreadList();renderThreadDetail();
