@@ -568,7 +568,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 02:04 · 排查 check-engine.js</div>
+<div id="health-bar" style="background:#4a1210;color:#ffd7cf;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px;font-weight:600">⚠ 内容未更新：最新 2026-12-10，今日 2026-12-11 未生成 · 构建于 2026-12-11 02:18 · 排查 check-engine.js</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view on">
@@ -1861,6 +1861,24 @@ function renderThreadList(){
     d.addEventListener('click',function(){openThread(t.id)});
     list.appendChild(d);
   });
+  var gs=contentGaps().slice(-2);
+  if(gs.length){
+    list.appendChild(el('<div style="margin:10px 0 2px;padding:8px 10px;border:1px dashed rgba(201,168,106,.35);border-radius:8px;font-size:11.5px;color:#e8c97a;line-height:1.65">📭 内容空窗（如实标注）：'
+      + gs.map(function(g){return esc(g.from)+' → '+esc(g.to)+' 之间缺 '+g.miss+' 天'}).join('；')
+      + '。原因是生成引擎停摆，不是没有值得讨论的事；恢复后照常每日更新。</div>'));
+  }
+}
+// 内容空窗：按真实日期序列算出「哪几天没有圆桌」，如实标注
+function contentGaps(){
+  var ds=(window.__DAILY_LIST__||[]).map(function(x){return x.date}).filter(Boolean).sort();
+  var out=[],j;
+  for(j=1;j<ds.length;j++){
+    var a=Date.parse(ds[j-1]+'T00:00:00Z'),b=Date.parse(ds[j]+'T00:00:00Z');
+    if(!isFinite(a)||!isFinite(b))continue;
+    var miss=Math.round((b-a)/86400000)-1;
+    if(miss>0)out.push({from:ds[j-1],to:ds[j],miss:miss});
+  }
+  return out;
 }
 function countAuthors(t){var s={};t.posts.forEach(function(p){s[p.m]=1});return Object.keys(s).length}
 function renderThreadDetail(){
@@ -2397,11 +2415,33 @@ if(bLast){var ex=last.nav-bLast.nav;exTxt='<span style="font-size:11px;color:'+(
         var v=(last.sectors&&typeof last.sectors[s.id]==='number')?last.sectors[s.id]:0;
         return '<span style="display:inline-block;font-size:11px;padding:2px 8px;margin:3px 4px 0 0;border-radius:9px;border:1px solid rgba(201,168,106,.35);color:'+(v>=0?'#7dc796':'#e08377')+'">'+s.emoji+' '+esc(s.name)+' '+(v>=0?'+':'')+v.toFixed(2)+'%</span>';
       }).join('');
+      // 超额归因：指数按每日等权再平衡，赛道贡献 = Σ_t(日涨跌/6)；与指数累计之差即再平衡复合效应
+      var secAttr=(function(){
+        try{
+          if(!FNAV.length||!FIDX.sectors)return '';
+          var acc={},contrib={};
+          FIDX.sectors.forEach(function(x){acc[x.id]=1;contrib[x.id]=0;});
+          FNAV.forEach(function(day){FIDX.sectors.forEach(function(x){
+            var r=(day.sectors&&typeof day.sectors[x.id]==='number')?day.sectors[x.id]:0;
+            acc[x.id]*=(1+r/100);contrib[x.id]+=r/6;
+          });});
+          var idxRet=(last.nav/FIDX.base-1)*100,sum=0;
+          var arr=FIDX.sectors.map(function(x){sum+=contrib[x.id];return {name:x.name,c:contrib[x.id],cum:(acc[x.id]-1)*100};});
+          arr.sort(function(a,b){return a.c-b.c});
+          var worst=arr.slice(0,2),best=arr.slice(-2).reverse();
+          var f=function(v){return (v>=0?'+':'')+v.toFixed(2)};
+          return '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,168,106,.25);font-size:11.5px;color:var(--muted);line-height:1.7">'
+            +'<b style="color:var(--brass3)">超额归因</b>（每日等权再平衡口径：贡献＝各赛道日涨跌÷6 累加）：指数累计 '+f(idxRet)+'% · 归因合计 '+f(sum)+'%（差 '+Math.abs(idxRet-sum).toFixed(2)+'pp 为再平衡复合效应）<br>'
+            +((arr[0].c>=0)?'相对最弱：':'拖累最大：')+worst.map(function(x){return esc(x.name)+' '+f(x.c)+'pp（自基期 '+f(x.cum)+'%）'}).join(' · ')
+            +'；'+((arr[arr.length-1].c>=0)?'贡献最大：':'相对抗跌：')+best.map(function(x){return esc(x.name)+' '+f(x.c)+'pp'}).join(' · ')
+            +'</div>';
+        }catch(e){return '';}
+      })();
       var w=300,h=54,min=1e9,max=-1e9;
       FNAV.forEach(function(y){if(y.nav<min)min=y.nav;if(y.nav>max)max=y.nav});
       var span=(max-min)||1;
       var pts=FNAV.map(function(x,i){var px=(i/Math.max(FNAV.length-1,1))*w;var py=h-5-((x.nav-min)/span)*(h-12);return px.toFixed(1)+','+py.toFixed(1)}).join(' ');
-      idxHtml='<div style="border:1px solid rgba(201,168,106,.3);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:rgba(20,26,34,.5)"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-family:var(--serif);font-size:15px;color:var(--brass3);letter-spacing:2px">'+esc(FIDX.name)+'</b><span style="font-size:20px;font-weight:700;color:var(--gold)">'+last.nav.toFixed(2)+'</span><span class="chg '+(up?'up':'dn')+'" style="font-size:12px">'+(up?'+':'')+dchg.toFixed(2)+'%</span><span style="font-size:11px;color:var(--muted)">'+esc(last.date)+' · 基期 '+FIDX.base+' · '+FNAV.length+' 个快照</span>'+exTxt+'</div><svg width="'+w+'" height="'+h+'" style="display:block;margin:8px 0 4px"><polyline points="'+pts+'" fill="none" stroke="'+(up?'#7dc796':'#e08377')+'" stroke-width="1.8"/></svg><div>'+secChips+'</div><div style="font-size:11px;color:var(--muted);margin-top:6px">六赛道等权 · 权重调整须经季度复盘大会议事 · 仅观察，不构成投资建议'+(B?' · 基准：'+esc(B.name):'')+'</div></div>';
+      idxHtml='<div style="border:1px solid rgba(201,168,106,.3);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:rgba(20,26,34,.5)"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-family:var(--serif);font-size:15px;color:var(--brass3);letter-spacing:2px">'+esc(FIDX.name)+'</b><span style="font-size:20px;font-weight:700;color:var(--gold)">'+last.nav.toFixed(2)+'</span><span class="chg '+(up?'up':'dn')+'" style="font-size:12px">'+(up?'+':'')+dchg.toFixed(2)+'%</span><span style="font-size:11px;color:var(--muted)">'+esc(last.date)+' · 基期 '+FIDX.base+' · '+FNAV.length+' 个快照</span>'+exTxt+'</div><svg width="'+w+'" height="'+h+'" style="display:block;margin:8px 0 4px"><polyline points="'+pts+'" fill="none" stroke="'+(up?'#7dc796':'#e08377')+'" stroke-width="1.8"/></svg><div>'+secChips+'</div>'+secAttr+'<div style="font-size:11px;color:var(--muted);margin-top:6px">六赛道等权 · 权重调整须经季度复盘大会议事 · 仅观察，不构成投资建议'+(B?' · 基准：'+esc(B.name):'')+'</div></div>';
     }
   }catch(e){}
   openModal('<div class="viewhead" style="margin:2px 0 14px"><h2>全球市场看板 · GLOBAL BOARD</h2><p>'+fmtFull(state.simDate)+' · 覆盖 '+data.length+' 个标的：A股/港股/美股、日经/韩国/印度/澳洲/台湾/新加坡/泰国、欧洲三大股指、外汇与美元指数、商品能源、前沿科技与轨道资产（腾讯 + 东方财富双源，可能有延迟；失败自动回退模拟）</p></div>'+idxHtml+'<table class="mkt-table"><tr><th>指标</th><th>点位</th><th>涨跌</th><th>数据</th><th>30 日走势（示意）</th></tr>'+rows+'</table><p style="margin-top:14px;font-size:11.5px;color:var(--muted)">* 标「实时」为接口实时数据，标「模拟」为本地生成；双源分工：腾讯负责 A股/港股/美股与商品期货，东方财富负责全球指数与外汇。轨道资产与前沿科技波动率显著高于宽基指数（单日 ±10% 常见），仅供观察新边疆定价，均不构成投资建议。</p>');
