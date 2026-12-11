@@ -21,8 +21,8 @@
 <meta name="twitter:description" content="真实新闻 + 虚构辩论 + 数据结算的预测账本。"/>
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>"/>
-<script src="daily.js?v=e49722ad"></script>
-<script src="book.js?v=6e5462c8"></script>
+<script src="daily.js?v=6e6f0bd2"></script>
+<script src="book.js?v=e42e33ab"></script>
 <script src="future-index.js?v=5ec61c80"></script>
 <script src="future-nav.js?v=8230fe9a"></script>
 <script src="tech-tree.js?v=5293451e"></script>
@@ -598,7 +598,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-11 的完整一页，先读不影响 · 构建于 2026-12-12 03:10</div>
+<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-12 内容已生成 · 引擎 2026-12-12 04:10 构建</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -1139,7 +1139,7 @@ function renderWeekTodo(){
     return '<div class="wt-row"><span class="wt-n">'+(i+1)+'</span><span class="wt-tag">'+it.tag+'</span><span class="'+cls+'">'+esc(it.t)+'</span></div>';
   }).join('');
   w.innerHTML='<div class="wt-card"><div class="wt-h">本周三件事 · 自动生成</div>'
-    +'<div class="wt-sub">口径：到期未判按「待验证且 due ≤ 今天」；缺条件按「无 rule 且无人工判定」；数据新鲜度按标价/汇率 asOf。每日随数据变化，不写死。</div>'
+    +'<div class="wt-sub">口径：逾期未判按「待验证且 due < 今天」（到期次日结算，当日收盘 K 线 07:55 尚不存在）；今日到期（due = 今天）单列，不计入逾期；缺条件按「无 rule 且无人工判定」；数据新鲜度按标价/汇率 asOf。每日随数据变化，不写死。</div>'
     +rows+'</div>';
 }
 function gToday(){var d=new Date();function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
@@ -1187,11 +1187,12 @@ function renderGuide(){
     steps.push('<a class="gstep" href="#" onclick="switchView(\'forum\');return false">① '+(D.date===today?'今日议题':'最近议题 '+D.date)+' · '+esc(D.topic.short||'')+' · '+pc+' 楼</a>');
   }
   var pend=BK.filter(function(x){return x.status==='pending'}).length;
-  var overdue=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due<=today}).length;
-  steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">② 待验证判断 '+pend+' 条'+(overdue?' · 到期未判 '+overdue:'')+'</a>');
+  var overdue=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due<today}).length;
+  var dueToday=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due===today}).length;
+  steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">② 待验证判断 '+pend+' 条'+(overdue?' · 逾期未判 '+overdue:'')+(dueToday?' · 今日到期 '+dueToday+'（次日结算）':'')+'</a>');
   var N=NV.length?NV[NV.length-1]:null,bp=(F&&F.bench&&F.bench.points)||[],BL=bp.length?bp[bp.length-1]:null;
   if(N&&BL){var ex=(BL.nav?(N.nav/BL.nav-1)*100:0); // 相对基准的涨跌幅（点位相减没有意义）
-    steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">③ 未来指数 '+N.nav.toFixed(1)+' vs 基准 '+BL.nav.toFixed(2)+' · 超额 '+(ex>=0?'+':'')+ex.toFixed(2)+'%（六赛道等权 · 基期 1000）</a>');}
+    steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">③ 未来指数 '+N.nav.toFixed(1)+' · 超额 '+(ex>=0?'+':'')+ex.toFixed(2)+'%（六赛道等权·基期1000）</a>');}
   var nodes=(TR.nodes||[]),lit=nodes.filter(function(x){return x.status==='lit'}).length;
   if(nodes.length){steps.push('<a class="gstep" href="#" onclick="switchView(\'tree\');return false">④ 科技树点亮 '+lit+'/'+nodes.length+'</a>');}
   if(D&&D.date){
@@ -1206,8 +1207,20 @@ function renderGuide(){
   chips.push(gChip('指数',N?N.date:'none',4));
   var fxGap=(P&&P.asOf&&P.fx&&P.fx.asOf)?Math.abs(gAge(P.asOf)-gAge(P.fx.asOf)):null;
   if(fxGap!==null&&fxGap>2){chips.push('<span class="gchip gbad">汇率与标价差 '+fxGap+' 天</span>');}
+  // 3.1 号召：下一步做什么、为什么回来（从 __BOOK__ 现算，不写死）
+  var hitN=BK.filter(function(x){return x.status==='hit'}).length;
+  var nxt=null,nxtN=0;
+  for(var bi=0;bi<BK.length;bi++){var bx=BK[bi];if(bx.status!=='pending'||!bx.due||bx.due<=gToday())continue;if(!nxt||bx.due<nxt)nxt=bx.due;}
+  if(nxt){nxtN=BK.filter(function(x){return x.status==='pending'&&x.due===nxt}).length;}
+  var dLeft=nxt?Math.round((Date.parse(nxt+'T00:00:00Z')-Date.parse(gToday()+'T00:00:00Z'))/86400000):null;
+  var nextTxt=nxt?('下一场结算 '+nxt+' · '+nxtN+' 条 · 还差 '+dLeft+' 天'):'';
+  var stepNext='<div class="gline"><span class="glabel">下一步</span>'
+    +'<a class="gstep" href="#" onclick="switchView(\'book\');return false">⑤ 先读 '+hitN+' 条「命中」的观测点与结算依据</a>'
+    +(nextTxt?'<a class="gstep" href="#" onclick="switchView(\'book\');return false">'+nextTxt+' · 每天 08:10 更新</a>':'')
+    +'</div>';
   bar.innerHTML='<div class="gline"><span class="glabel">今日导读</span>'+steps.join('')+'</div>'
-    +'<div class="gline"><span class="glabel">数据到哪一天</span>'+chips.join('')+'</div>';
+    +'<div class="gline"><span class="glabel">数据到哪一天</span>'+chips.join('')+'</div>'
+    +stepNext;
 }
 M.visitor={id:'visitor',name:'访客（你）',en:'Guest',years:'—',school:'访客',sc:'#94886f',zone:'—',zoneKey:'-',title:'俱乐部访客 · 路过留声',prop:['📝'],pos:[0,0],departed:false,
  avatar:{hair:'short',hairColor:'#5a5148',skin:'#f0c8a0',suit:'#4a4a4a',tie:'#8f7440'},
@@ -1922,7 +1935,7 @@ function renderThreadList(){
   wts.forEach(function(wt){
     var t=wt.topic,extra=threadExtras(t).length;
     var isHot=wt.offset===0;
-    var d=el('<div class="titem'+(state.currentThread===t.id?' on':'')+'" style="--tc:'+t.tc+'"><div class="row1"><span class="tag">'+esc(t.tag)+'</span><span class="dt">'+fmtShort(wt.date)+'</span>'+(t.real?'<span class="realbadge">📰 真实新闻</span>':'')+(isHot?'<span class="pin">🔴 今日圆桌</span>':'')+'</div><h4>'+esc(t.title)+'</h4><div class="row2"><span>💬 '+(t.posts.length+extra)+' 楼</span><span>📝 '+threadHeat(t)+' 字</span><span>👥 '+countAuthors(t)+' 位大师</span></div></div>');
+    var d=el('<div class="titem'+(state.currentThread===t.id?' on':'')+'" style="--tc:'+t.tc+'"><div class="row1"><span class="tag">'+esc(t.tag)+'</span><span class="dt">'+fmtShort(wt.date)+'</span>'+(t.real?'<span class="realbadge">📰 真实新闻</span>':'')+(isHot?'<span class="pin">🔴 今日圆桌</span>':'')+'</div><h4>'+esc(t.title)+'</h4><div class="row2"><span>💬 '+(t.posts.length+extra)+' 楼</span><span>📝 '+threadHeat(t)+' 字 · 约 '+Math.max(1,Math.round(threadHeat(t)/400))+' 分钟</span><span>👥 '+countAuthors(t)+' 位大师</span></div></div>');
     d.addEventListener('click',function(){openThread(t.id)});
     list.appendChild(d);
   });
@@ -1965,7 +1978,7 @@ function threadHTML(t){
   var extras=threadExtras(t).map(function(p){return postHTML(p,p.time||p.t,'0',p.mine?'mine':'')}).join('');
   var seen={},avs=[];
   t.posts.forEach(function(p){if(!seen[p.m]){seen[p.m]=1;avs.push(p.m)}});
-  return '<div class="th-head" style="--tc:'+t.tc+'"><div class="tags"><span class="tag">'+esc(t.tag)+'</span><span class="heat">📝 '+threadHeat(t)+' 字 · '+fmtFull(state.simDate)+'</span></div><h2>'+esc(t.title)+'</h2><div class="sub">'+esc(t.summary)+'</div>'+(t.real?'<div class="sub" style="color:#7dc796">📰 本帖议题与快讯来自真实新闻（新浪财经 7×24 等公开渠道，每日晨间自动更新）· 大师言论为虚构演绎</div>':'')+(t.future?'<div class="sub" style="color:#a8c5e8">🌌 星际航海日志 · 未来推演帖：站在虚构未来时点的前瞻演绎，基于真实历史与公开口径数据；不构成任何预测或投资建议</div>':'')+'<div class="participants">'+avs.map(function(id){return '<div class="pav" data-pid="'+id+'" title="'+esc(M[id].name)+'">'+avatarSVG(id,34)+'</div>'}).join('')+'</div>'+hostLine(t)+'<div style="margin-top:12px"><button class="ghost" id="rtPlayBtn" style="padding:6px 14px;font-size:12.5px">🎬 以圆桌视角开一轮</button></div></div>'+
+  return '<div class="th-head" style="--tc:'+t.tc+'"><div class="tags"><span class="tag">'+esc(t.tag)+'</span><span class="heat">📝 '+threadHeat(t)+' 字 · 约 '+Math.max(1,Math.round(threadHeat(t)/400))+' 分钟 · '+fmtFull(state.simDate)+'</span></div><h2>'+esc(t.title)+'</h2><div class="sub">'+esc(t.summary)+'</div>'+(t.real?'<div class="sub" style="color:#7dc796">📰 本帖议题与快讯来自真实新闻（新浪财经 7×24 等公开渠道，每日晨间自动更新）· 大师言论为虚构演绎</div>':'')+(t.future?'<div class="sub" style="color:#a8c5e8">🌌 星际航海日志 · 未来推演帖：站在虚构未来时点的前瞻演绎，基于真实历史与公开口径数据；不构成任何预测或投资建议</div>':'')+'<div class="participants">'+avs.map(function(id){return '<div class="pav" data-pid="'+id+'" title="'+esc(M[id].name)+'">'+avatarSVG(id,34)+'</div>'}).join('')+'</div>'+hostLine(t)+'<div style="margin-top:12px"><button class="ghost" id="rtPlayBtn" style="padding:6px 14px;font-size:12.5px">🎬 以圆桌视角开一轮</button></div></div>'+
   '<div class="posts">'+posts+extras+'</div>'+
   '<div class="replybox"><h4>加入讨论</h4><div class="rbrow"><label style="font-size:12.5px;color:var(--muted)">以身份发言</label><select id="rbIdentity"><option value="visitor">🧑‍💼 访客（你）</option>'+MASTERS.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')+'</select></div><textarea id="rbText" placeholder="说点什么……（演示：发言仅保留在当前页面）"></textarea><div class="rbrow" style="margin-top:10px"><button id="rbSubmit">发表</button><span class="note">发言与大师回应保存在本机浏览器（刷新不丢失）；大师回应为规则引擎演绎，不代表真实人物观点</span></div></div>';
 }
@@ -2218,7 +2231,8 @@ function renderDiscipline(){
   var pad=function(n){return String(n).length<2?'0'+n:String(n)};
   var now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
   var settled=BOOK.filter(function(b){return b.status==='hit'||b.status==='miss'}).length;
-  var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<=today}).length;
+  var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<today}).length;
+  var dueTodayN=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due===today}).length;
   var duePool=settled+maturedPend;
   var dueRate=duePool?Math.round(settled/duePool*100):100;
   var pendBy={};BOOK.forEach(function(b){if(b.status==='pending')pendBy[b.m]=(pendBy[b.m]||0)+1});
@@ -2231,8 +2245,8 @@ function renderDiscipline(){
   var newMulti=multiDay.filter(function(d){return d>=NEW_ERA});
   var maxHorizon=0,legacyLong=0;BOOK.forEach(function(b){if(b.due&&b.date){var d=(new Date(b.due+'T00:00:00')-new Date(b.date+'T00:00:00'))/86400000;if(d>90){if(b.date<NEW_ERA)legacyLong++;else if(d>maxHorizon)maxHorizon=Math.round(d)}}});
   var rows=[
-    {k:'到期结算率',v:dueRate+'%',ok:dueRate>=95,note:maturedPend?maturedPend+' 条逾期未判，结算前不得新增':'已到期条目全部完成判定'},
-    {k:'逾期未判',v:maturedPend+' 条',ok:!maturedPend,note:maturedPend?'先复盘再入账':'无积压'},
+    {k:'到期结算率',v:dueRate+'%',ok:dueRate>=95,note:maturedPend?maturedPend+' 条逾期未判，结算前不得新增':('已到期条目全部完成判定'+(dueTodayN?'（今日到期 '+dueTodayN+' 条，明日结算）':''))},
+    {k:'逾期未判',v:maturedPend+' 条',ok:!maturedPend,note:maturedPend?'先复盘再入账':(dueTodayN?'今日到期 '+dueTodayN+' 条，明日 08:00 结算':'无积压')},
     {k:'单人待验证上限',v:maxPend+'/3',ok:!over.length,note:over.length?('超限：'+over.join('、')+'，冻结至结算'):'全员在 3 条以内'},
     {k:'同日新增',v:newMulti.length?newMulti.length+' 天':'≤1 条',ok:!newMulti.length,note:newMulti.length?('新规后同日多条：'+newMulti.slice(0,3).join('、')):(legacyMulti.length?'新规后 0 条（存量 '+legacyMulti.length+' 天豁免）':'日期唯一')},
     {k:'到期跨度',v:(maxHorizon||'—')+(maxHorizon?' 天':''),ok:maxHorizon<=90,note:legacyLong?('新规后均在 90 天内；存量 '+legacyLong+' 条超期豁免'):'均在 90 天内可结算'},
@@ -2276,7 +2290,8 @@ function renderRank(){
   var best=rated[0]||null,worst=rated.length>1?rated[rated.length-1]:null;
   var rate=BOOK.length?Math.round(settled/BOOK.length*100):0;
 var _d=new Date();var todayStr=_d.getFullYear()+'-'+('0'+(_d.getMonth()+1)).slice(-2)+'-'+('0'+_d.getDate()).slice(-2);
-var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<=todayStr}).length;
+var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<todayStr}).length;
+var dueTodayN=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due===todayStr}).length;
 var duePool=settled+maturedPend;
 var dueRate=duePool?Math.round(settled/duePool*100):100;
   var allH=0,allMi=0;BOOK.forEach(function(b){if(b.status==='hit')allH++;else if(b.status==='miss')allMi++;});
@@ -2284,7 +2299,7 @@ var dueRate=duePool?Math.round(settled/duePool*100):100;
   if(tr>0){var z=1.96,p=allH/tr,d=1+z*z/tr,c=(p+z*z/(2*tr))/d,half=z*Math.sqrt(p*(1-p)/tr+z*z/(4*tr*tr))/d;var lo=Math.max(0,Math.round((c-half)*100)),hi=Math.min(100,Math.round((c+half)*100));ciTxt=' · 命中率 '+Math.round(p*100)+'%（95% CI '+lo+'%–'+hi+'%）';}
   if(tr<10)sampleTxt=' · <b style="color:#e08377">样本不足，命中率不具统计意义</b>';
   var head='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px"><div style="font-size:13px;letter-spacing:1px;color:var(--brass2)">镜片战绩</div><div style="font-size:11.5px;color:var(--muted)">已结算 '
-    +settled+'/'+BOOK.length+' 条 · 成熟度 '+rate+'% · <b style="color:'+(maturedPend?'#e08377':'#7dc796')+'">到期结算 '+dueRate+'%</b>'+(maturedPend?'（'+maturedPend+' 条逾期未判）':'（无逾期）')+ciTxt+sampleTxt+'</div></div>';
+    +settled+'/'+BOOK.length+' 条 · 成熟度 '+rate+'% · <b style="color:'+(maturedPend?'#e08377':'#7dc796')+'">到期结算 '+dueRate+'%</b>'+(maturedPend?'（'+maturedPend+' 条逾期未判）':(dueTodayN?'（今日到期 '+dueTodayN+' 条，次日结算）':'（无逾期）'))+ciTxt+sampleTxt+'</div></div>';
   var body=rows.slice(0,12).map(function(r,i){
     var tag='';
     if(best&&r.id===best.id)tag='<span style="font-size:10.5px;color:#7dc796;margin-left:6px">最强</span>';
@@ -2346,6 +2361,7 @@ function renderPaper(){
     +'</div>';
   w.innerHTML=html;
 }
+function srcLink(b){var u=b.rule&&window.__BOOK_SRC__&&window.__BOOK_SRC__[b.rule.symbol];return u?' · <a href="'+u+'" target="_blank" rel="noopener" style="color:var(--gold)">查行情 ↗</a>':''}
 function renderBook(){
   var g=document.getElementById('bookGrid');if(!g)return;
   renderRank();
@@ -2417,7 +2433,7 @@ function card(b){
       var vcol=vp>=80?'#e08377':(vp<=20?'#7dc796':'var(--muted)');
       val='<div style="font-size:11px;color:var(--muted);margin:2px 0 5px">估值锚：'+esc(b.valuation.metric)+' '+b.valuation.value+' · 历史分位 <b style="color:'+vcol+'">'+vp+'%</b> · '+esc(b.valuation.asOf||'')+(b.valuation.src?' · '+esc(b.valuation.src):'')+'</div>';
     }
-    return '<div class="bcard"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+val+'<div class="bt">'+obsLine(b)+'验证期限：'+b.due+cnt+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
+    return '<div class="bcard"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+val+'<div class="bt">'+obsLine(b)+'验证期限：'+b.due+cnt+srcLink(b)+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
   }
   function section(title,arr,note){
     if(!arr.length)return '';
@@ -3102,6 +3118,6 @@ setInterval(fetchLive,60000);
   sync();
 })();
 </script>
-<script>(function(){var PAGE="2026-12-12T031012";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-12T041003";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
