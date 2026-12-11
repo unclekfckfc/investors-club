@@ -552,6 +552,12 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 .ql-fact{padding:6px 10px;color:var(--cream);font-size:12px;line-height:1.65}
 .ql-check{padding:6px 10px;color:var(--gold);font-size:12px;line-height:1.65}
 </style>
+<style id="nav-more">
+#moreMenu{position:fixed;display:flex;flex-direction:column;gap:4px;min-width:160px;padding:8px;background:#141009;border:1px solid #2c2416;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.55);z-index:90}
+#moreMenu[hidden]{display:none}
+#moreMenu button{text-align:left;justify-content:flex-start}
+#moreBtn.has::after{content:' •';color:#c9a86a}
+</style>
 </head>
 <body>
 
@@ -565,12 +571,15 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
   <nav id="tabs">
     <button data-view="office">🏢 办公区</button>
     <button data-view="forum" class="on">💬 投资论坛</button>
-    <button data-view="masters">📖 大师名录</button>
-    <button data-view="quotes">📜 语录墙</button>
-      <button data-view="book">📒 账本</button>
-<button data-view="quarrel">⚔️ 分歧档案</button>
-<button data-view="tree">🌌 科技树</button>
-    <button data-view="blueprint">🧭 馆长室</button>
+    <button data-view="book">📒 账本</button>
+    <button id="moreBtn" aria-expanded="false" aria-haspopup="true">更多 ▾</button>
+    <div id="moreMenu" hidden>
+      <button data-view="masters">📖 大师名录</button>
+      <button data-view="quotes">📜 语录墙</button>
+      <button data-view="quarrel">⚔️ 分歧档案</button>
+      <button data-view="tree">🌌 科技树</button>
+      <button data-view="blueprint">🧭 馆长室</button>
+    </div>
   </nav>
   <div class="datenav">
     <button id="prevDay" title="前一天">◀</button>
@@ -589,7 +598,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-11 的完整一页，先读不影响 · 构建于 2026-12-12 02:51</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-11 的完整一页，先读不影响 · 构建于 2026-12-12 03:10</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -2994,6 +3003,7 @@ function renderSectorCoverage(){
   w.innerHTML=html;
 }
 function switchView(v){
+  if(!v) return;
   state.view=v;
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v)});
@@ -3064,6 +3074,34 @@ setInterval(fetchLive,60000);
   try{check()}catch(e){}
 })();
 </script>
-<script>(function(){var PAGE="2026-12-12T025142";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script id="nav-more-js">
+(function(){
+  var mb=document.getElementById('moreBtn'), mm=document.getElementById('moreMenu');
+  if(!mb||!mm) return;
+  var PRIM=['office','forum','book'];
+  function place(){
+    var r=mb.getBoundingClientRect(), w=mm.offsetWidth||170;
+    var left=Math.min(r.left, (window.innerWidth||document.documentElement.clientWidth)-w-8);
+    if(left<8) left=8;
+    mm.style.left=left+'px'; mm.style.top=(r.bottom+4)+'px';
+  }
+  function open(){ mm.hidden=false; mb.setAttribute('aria-expanded','true'); place(); }
+  function close(){ mm.hidden=true; mb.setAttribute('aria-expanded','false'); }
+  function sync(){
+    var b=document.querySelector('#tabs button.on[data-view]');
+    if(!b) return;
+    mb.classList.toggle('has', PRIM.indexOf(b.getAttribute('data-view'))<0);
+  }
+  mb.addEventListener('click',function(e){ e.stopPropagation(); mm.hidden?open():close(); });
+  mm.addEventListener('click',function(e){ if(e.target.closest('button')) close(); });
+  document.addEventListener('click',function(){ if(!mm.hidden) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  window.addEventListener('resize',function(){ if(!mm.hidden) place(); });
+  window.addEventListener('hashchange',function(){ setTimeout(sync,0); });
+  document.getElementById('tabs').addEventListener('click',function(){ setTimeout(sync,0); });
+  sync();
+})();
+</script>
+<script>(function(){var PAGE="2026-12-12T031012";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
