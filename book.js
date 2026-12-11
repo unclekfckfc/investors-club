@@ -282,3 +282,17 @@ window.__BOOK__ = [
   }
  }
 ];
+
+// 依据页映射（2026-12-12 逐个实测：返回 200 且标题与标的对上，才收进来）
+// 口径差异：hf_OIL 结算走新浪布伦特，这里给的是东财 B00Y「布伦特原油当月连续」——同品种不同合约，只作走势参照
+window.__BOOK_SRC__ = {
+  sz399006: 'https://quote.eastmoney.com/zs399006.html',
+  usNVDA: 'https://quote.eastmoney.com/us/NVDA.html',
+  hf_OIL: 'https://quote.eastmoney.com/globalfuture/B00Y.html',
+  usIXIC: 'https://stock.finance.sina.com.cn/usstock/quotes/.IXIC.html',
+  '105.IBIT': 'https://quote.eastmoney.com/us/IBIT.html',
+  hkHSTECH: 'https://quote.eastmoney.com/gb/zsHSTECH.html',
+  usXBI: 'https://quote.eastmoney.com/us/XBI.html',
+  usRKLB: 'https://quote.eastmoney.com/us/RKLB.html',
+  usLMT: 'https://quote.eastmoney.com/us/LMT.html'
+};
