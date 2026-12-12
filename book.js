@@ -282,18 +282,28 @@ window.__BOOK__ = [
    "asOf": "2026-12-10",
    "src": "据腾讯公开行情日线（近 260 个交易日）计算：518 个收盘低于现价，占 80%"
   }
+ },
+ {
+  "m": "kahneman",
+  "date": "2026-12-13",
+  "topic": "real-2026-12-13",
+  "claim": "「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断：至圣诞假期前最后交易日（2026-12-24）标普 500 收盘不跌破 2026 年初起点 6858.47 点，即年内涨幅未被回吐",
+  "due": "2026-12-24",
+  "status": "pending",
+  "conf": 0.65,
+  "rule": {
+   "symbol": "100.SPX",
+   "op": ">=",
+   "threshold": 6858.47,
+   "until": "2026-12-24",
+   "note": "阈值取标普 500 2026 年首个交易日（2026-01-02）收盘 6858.47（腾讯 us.INX 日线口径）；到期日收盘不低于该点位即「未回吐年内涨幅」，叙事被打断成立。判定日改用 12-24 因 12-25 圣诞休市"
+  },
+  "valuation": {
+   "metric": "价格分位",
+   "value": 7066.17,
+   "pct": 0.49,
+   "asOf": "2026-12-11",
+   "src": "据腾讯公开行情 us.INX 日线（52 周区间 6343.72–7818.93，2026-12-11 收盘 7066.17）"
+  }
  }
 ];
-
-// 判断依据页：标的 → 公开行情地址（供页面渲染「查行情」，读者可自行核对）
-window.__BOOK_SRC__ = {
- "sz399006": "https://gu.qq.com/sz399006/zs",
- "usNVDA": "https://gu.qq.com/usNVDA.OQ/gp",
- "hf_OIL": "https://gu.qq.com/hf_OIL/q",
- "usIXIC": "https://gu.qq.com/usIXIC.OQ/gp",
- "105.IBIT": "https://gu.qq.com/usIBIT.OQ/gp",
- "hkHSTECH": "https://gu.qq.com/hkHSTECH/hk",
- "usXBI": "https://gu.qq.com/usXBI.AM/gp",
- "usRKLB": "https://gu.qq.com/usRKLB.OQ/gp",
- "usLMT": "https://gu.qq.com/usLMT.N/gp"
-};
