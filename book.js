@@ -284,3 +284,16 @@ window.__BOOK__ = [
   }
  }
 ];
+
+// 判断依据页：标的 → 公开行情地址（供页面渲染「查行情」，读者可自行核对）
+window.__BOOK_SRC__ = {
+ "sz399006": "https://gu.qq.com/sz399006/zs",
+ "usNVDA": "https://gu.qq.com/usNVDA.OQ/gp",
+ "hf_OIL": "https://gu.qq.com/hf_OIL/q",
+ "usIXIC": "https://gu.qq.com/usIXIC.OQ/gp",
+ "105.IBIT": "https://gu.qq.com/usIBIT.OQ/gp",
+ "hkHSTECH": "https://gu.qq.com/hkHSTECH/hk",
+ "usXBI": "https://gu.qq.com/usXBI.AM/gp",
+ "usRKLB": "https://gu.qq.com/usRKLB.OQ/gp",
+ "usLMT": "https://gu.qq.com/usLMT.N/gp"
+};
