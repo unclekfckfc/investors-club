@@ -9,7 +9,7 @@
  */
 window.__PAPER__ = {
   version: '1.0',
-  asOf: '2026-12-11',
+  asOf: '2026-12-12',
   capital: 1000000,
   riskPerTrade: 0.02,
   maxPosition: 0.25,
@@ -23,7 +23,7 @@ window.__PAPER__ = {
     base: 'CNY',
     pair: 'USDCNH',
     src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
-    asOf: '2026-12-11',
+    asOf: '2026-12-12',
     rates: {
      
           "2026-08-27": 6.7194,
@@ -92,7 +92,8 @@ window.__PAPER__ = {
           "2026-11-24": 6.6649,
           "2026-11-25": 6.6645,
           "2026-12-10": 6.6811,
-          "2026-12-11": 6.6834
+          "2026-12-11": 6.6834,
+          "2026-12-12": 6.684
     
     }
   },
@@ -145,37 +146,37 @@ window.__PAPER__ = {
   positions: [
     {
       id: 'p1', m: 'dalio', date: '2026-10-28', symbol: 'sz399006', name: '创业板指', dir: -1,
-      entry: 2634.76, stop: 2634.76, mark: 2339.31, entrySrc: 'tencent:2026-10-28',
+      entry: 2634.76, stop: 2634.76, mark: 2316.96, entrySrc: 'tencent:2026-10-28',
       thesis: '鹰派暂停≠宽松，反弹难以持续', ruleText: '到期不高于 2634.76 即成立'
     },
     {
       id: 'p2', m: 'druckenmiller', date: '2026-11-06', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 186.64, stop: 186.64, mark: 125.57, entrySrc: 'sina:2026-11-06',
+      entry: 186.64, stop: 186.64, mark: 127.53, entrySrc: 'sina:2026-11-06',
       thesis: 'AI 硬件难言见底，期间会出现更便宜的价格', ruleText: '窗口内最低收盘低于 186.64 即成立'
     },
     {
       id: 'p3', m: 'druckenmiller', date: '2026-11-09', symbol: 'hf_OIL', name: '原油', dir: -1,
-      entry: 92.26, stop: 100, mark: 89.5, entrySrc: 'sina:2026-11-09',
+      entry: 92.26, stop: 100, mark: 84.43, entrySrc: 'sina:2026-11-09',
       thesis: '供给过剩压过地缘溢价', ruleText: '到期低于 100 即成立'
     },
     {
       id: 'p4', m: 'druckenmiller', date: '2026-11-10', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 168.89, stop: 184.12, mark: 125.57, entrySrc: 'sina:2026-11-10',
+      entry: 168.89, stop: 184.12, mark: 127.53, entrySrc: 'sina:2026-11-10',
       thesis: '反弹不能持续，反弹高点不过前高', ruleText: '窗口内最低收盘不高于 184.12 即成立'
     },
     {
       id: 'p5', m: 'druckenmiller', date: '2026-11-11', symbol: 'usIXIC', name: '纳斯达克', dir: -1,
-      entry: 25466.19, stop: 25000, mark: 23334.34, entrySrc: 'tencent:2026-11-11',
+      entry: 25466.19, stop: 25000, mark: 23587.96, entrySrc: 'tencent:2026-11-11',
       thesis: '利率预期不回落，指数守不住 25000', ruleText: '窗口内最低收盘低于 25000 即成立'
     },
     {
       id: 'p6', m: 'druckenmiller', date: '2026-11-12', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 166.19, stop: 150, mark: 125.57, entrySrc: 'sina:2026-11-12',
+      entry: 166.19, stop: 150, mark: 127.53, entrySrc: 'sina:2026-11-12',
       thesis: '估值压缩未完成，还有一段下跌', ruleText: '窗口内最低收盘低于 150 即成立'
     },
     {
       id: 'p7', m: 'oneill', date: '2026-11-13', symbol: 'usNVDA', name: '英伟达', dir: 1,
-      entry: 162.85, stop: 175, mark: 125.57, entrySrc: 'sina:2026-11-13',
+      entry: 162.85, stop: 175, mark: 127.53, entrySrc: 'sina:2026-11-13',
       thesis: '跌到位了，反弹看 175', ruleText: '窗口内最高收盘不低于 175 即成立'
     },
     {
@@ -326,13 +327,22 @@ window.__PAPER__.attribution = function () {
   var F = window.__FIDX__ || { sectors: [] };
   var C = P.calc();
   var open = C.positions.filter(function (r) { return r.state === 'open' && r.notional; });
+  // 宏观/指数仓位：本身不是赛道，但也不是「没归类」。写清理由，别把解释成本丢给读者。
+  var MACRO = {
+    sz399006: '创业板指（宽基指数）',
+    usIXIC: '纳斯达克（宽基指数）',
+    hf_OIL: '原油（商品）',
+    '105.IBIT': '比特币现货 ETF（商品/另类）',
+    usSPX: '标普500（宽基指数）'
+  };
   function sectorOf(sym) {
     for (var i = 0; i < (F.sectors || []).length; i++) {
       if (F.sectors[i].members.indexOf(sym) >= 0) return F.sectors[i];
     }
+    if (MACRO[sym]) return { id: 'macro', name: '宏观/指数（不计入六赛道）', macro: true, note: MACRO[sym] };
     return null;
   }
-  var gross = 0, bySym = {}, bySec = {}, longN = 0;
+  var gross = 0, bySym = {}, bySec = {}, longN = 0, macroNotional = 0, unknownNotional = 0;
   open.forEach(function (r) {
     var n = Math.abs(r.notional);
     gross += n;
@@ -340,6 +350,8 @@ window.__PAPER__.attribution = function () {
     bySym[r.symbol] = (bySym[r.symbol] || 0) + n;
     var s = sectorOf(r.symbol), id = s ? s.id : 'other';
     bySec[id] = bySec[id] || { id: id, name: s ? s.name : '未归类', n: 0, pnl: 0, names: [] };
+    if (id === 'macro') macroNotional += n;
+    if (id === 'other') unknownNotional += n;
     bySec[id].n += n; bySec[id].pnl += r.pnl;
     if (bySec[id].names.indexOf(r.name) < 0) bySec[id].names.push(r.name);
   });
@@ -349,6 +361,10 @@ window.__PAPER__.attribution = function () {
   }
   var shares = Object.keys(bySym).map(function (k) { return bySym[k] / gross; });
   var hhi = shares.reduce(function (a, b) { return a + b * b; }, 0);
+  // 权益份额口径：同一标的的敞口 ÷ 权益，避免「毛敞口 44% 看着吓人、其实只占权益 23%」的误读
+  var eqShares = Object.keys(bySym).map(function (k) { return bySym[k] / (eq || 1); });
+  var hhiEq = eqShares.reduce(function (a, b) { return a + b * b; }, 0);
+  var top1Eq = Math.max.apply(null, eqShares);
   var effN = hhi ? 1 / hhi : 0;
   var top1 = Math.max.apply(null, shares);
   var secs = Object.keys(bySec).map(function (k) { return bySec[k]; }).sort(function (a, b) { return b.n - a.n; });
@@ -367,7 +383,9 @@ window.__PAPER__.attribution = function () {
   var topClassified = secs.filter(function (s) { return s.id !== 'other'; })[0];
   var issues = [];
   if (top1 * gross / eq > 0.25) issues.push('单标的占权益 ' + Math.round(top1 * gross / eq * 100) + '%（>25%）');
-  if (hhi > 0.30) issues.push('HHI ' + hhi.toFixed(2) + '（>0.30）');
+  // 集中度按「权益份额」判定：毛敞口把同一标的的多笔仓位重复计入，杠杆会放大数字但不放大风险。
+  // 毛口径 HHI 仍随返回值暴露（hhi），供参考，不再单独告警。
+  if (hhiEq > 0.25) issues.push('HHI（权益口径）' + hhiEq.toFixed(2) + '（>0.25）· 毛口径 ' + hhi.toFixed(2));
   if (topClassified && topClassified.n / eq > 0.45) issues.push('单赛道占权益 ' + Math.round(topClassified.n / eq * 100) + '%（>45%）');
   if (Math.max(longN, gross - longN) / eq > 0.60) issues.push('单方向占权益 ' + Math.round(Math.max(longN, gross - longN) / eq * 100) + '%（>60% 上限）');
   if (stress[0] && Math.abs(stress[0].delta) / eq > 0.06) issues.push('最坏单赛道 -20% 亏 ' + Math.round(Math.abs(stress[0].delta) / eq * 100) + '% 权益（>6%）');
@@ -379,7 +397,7 @@ window.__PAPER__.attribution = function () {
     top1PctGross: top1, top1PctEquity: top1 * gross / eq,
     hhi: hhi,
     sectors: secs.map(function (s) { return { id: s.id, name: s.id === 'other' ? '未归类（指数/宏观）' : s.name, pct: s.n / gross, pnl: s.pnl, names: s.names }; }),
-    unclassifiedPct: unclassified,
+    unclassifiedPct: gross ? (unknownNotional / gross) : 0, macroPct: gross ? (macroNotional / gross) : 0, hhiEquity: hhiEq, top1PctEquityShare: top1Eq,
     longPct: longN / gross, shortPct: (gross - longN) / gross,
     factors: facs.map(function (f) { return { name: f.name, pct: f.pct }; }),
     stress: stress, allDown10: allDown10, allDown10Pct: allDown10 / eq,
