@@ -92,6 +92,7 @@ window.__BOOK__ = [
   "claim": "这不是熊市反弹而是新一轮行情起点:两周内Wind电路板指数将突破本轮反弹高点、继续上行",
   "due": "2026-11-24",
   "status": "due",
+  "unverifiable": true,
   "manual": true,
   "manualCriteria": "数据源：Wind 终端（备用：申万印制电路板指数或东方财富 PCB 板块）；指标：区间最高收盘；口径：前高取 2026-10-13 至 2026-11-10 的区间最高收盘，判定日收盘高于前高视为突破；判定日 2026-11-24 收盘后，须截图存档 backups/verdicts/ 并在 verdict 写明日期与点位。",
   "verdict": "2026-11-24 到期：Wind 电路板指数无公开可查口径，本机行情池无对应标的，无法核验，按纪律改记 due（据本机 check-verdict 人工复核）"
