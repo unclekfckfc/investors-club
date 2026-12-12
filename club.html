@@ -560,7 +560,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #moreBtn.has::after{content:' •';color:#c9a86a}
 </style>
 </head>
-<body data-build="2026-12-13T041815" data-auto="MANUAL">
+<body data-build="2026-12-13T042147" data-auto="MANUAL">
 
 <div id="errBadge" style="display:none;position:fixed;right:10px;bottom:10px;z-index:99;background:#3a1212;color:#f0d9c0;border:1px solid #7a2b23;border-radius:8px;padding:4px 9px;font-size:11px;cursor:default"></div>
 
@@ -599,7 +599,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-12 的完整一页，先读不影响 · 构建于 2026-12-13 04:18</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-12 的完整一页，先读不影响 · 构建于 2026-12-13 04:21</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。访问统计用 GoatCounter（无 cookie，只记页面路径与来源）。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -1119,7 +1119,7 @@ var BOOK=(window.__BOOK__||[]),P=window.__PAPER__||null;
 
 var nowD=new Date(),today=nowD.getFullYear()+'-'+String(nowD.getMonth()+1).padStart(2,'0')+'-'+String(nowD.getDate()).padStart(2,'0');
 var age=function(d){var a=Date.parse((d||'')+'T00:00:00Z'),b=Date.parse(today+'T00:00:00Z');if(!isFinite(a)||!isFinite(b))return null;return Math.round((b-a)/86400000)};
-var overdue=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<=today});
+var overdue=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&b.due&&b.due<=today});
 var noRule=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&!b.rule&&!b.manual});
 var soon=BOOK.filter(function(b){var a=age(b.due);return b.status==='pending'&&a!==null&&a<0&&a>=-7});
 var pAge=(P&&P.asOf)?age(P.asOf):null,fAge=(P&&P.fx&&P.fx.asOf)?age(P.fx.asOf):null;
@@ -1189,8 +1189,8 @@ var pc=((D.topic.posts||[]).length);
 steps.push('<a class="gstep" href="#" onclick="switchView(\'forum\');return false">① '+(D.date===today?'今日议题':'最近议题 '+D.date)+' · '+esc(D.topic.short||'')+' · '+pc+' 楼</a>');
 }
 var pend=BK.filter(function(x){return x.status==='pending'}).length;
-var overdue=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due<today}).length;
-var dueToday=BK.filter(function(x){return x.status==='pending'&&x.due&&x.due===today}).length;
+var overdue=BK.filter(function(x){return (x.status==='pending'||x.status==='due')&&x.due&&x.due<today}).length;
+var dueToday=BK.filter(function(x){return (x.status==='pending'||x.status==='due')&&x.due&&x.due===today}).length;
 steps.push('<a class="gstep" href="#" onclick="switchView(\'book\');return false">② 待验证判断 '+pend+' 条'+(overdue?' · 逾期未判 '+overdue:'')+(dueToday?' · 今日到期 '+dueToday+'（次日结算）':'')+'</a>');
 var N=NV.length?NV[NV.length-1]:null,bp=(F&&F.bench&&F.bench.points)||[],BL=bp.length?bp[bp.length-1]:null;
 if(N&&BL){var ex=(BL.nav?(N.nav/BL.nav-1)*100:0); 
@@ -2253,8 +2253,8 @@ var w=document.getElementById('discWrap');if(!w||!BOOK)return;
 var pad=function(n){return String(n).length<2?'0'+n:String(n)};
 var now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 var settled=BOOK.filter(function(b){return b.status==='hit'||b.status==='miss'}).length;
-var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<today}).length;
-var dueTodayN=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due===today}).length;
+var maturedPend=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&b.due&&b.due<today}).length;
+var dueTodayN=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&b.due&&b.due===today}).length;
 var duePool=settled+maturedPend;
 var dueRate=duePool?Math.round(settled/duePool*100):100;
 var pendBy={};BOOK.forEach(function(b){if(b.status==='pending')pendBy[b.m]=(pendBy[b.m]||0)+1});
@@ -2312,8 +2312,8 @@ var rated=rows.filter(function(r){return r.t>0});
 var best=rated[0]||null,worst=rated.length>1?rated[rated.length-1]:null;
 var rate=BOOK.length?Math.round(settled/BOOK.length*100):0;
 var _d=new Date();var todayStr=_d.getFullYear()+'-'+('0'+(_d.getMonth()+1)).slice(-2)+'-'+('0'+_d.getDate()).slice(-2);
-var maturedPend=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due<todayStr}).length;
-var dueTodayN=BOOK.filter(function(b){return b.status==='pending'&&b.due&&b.due===todayStr}).length;
+var maturedPend=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&b.due&&b.due<todayStr}).length;
+var dueTodayN=BOOK.filter(function(b){return (b.status==='pending'||b.status==='due')&&b.due&&b.due===todayStr}).length;
 var duePool=settled+maturedPend;
 var dueRate=duePool?Math.round(settled/duePool*100):100;
 var allH=0,allMi=0;BOOK.forEach(function(b){if(b.status==='hit')allH++;else if(b.status==='miss')allMi++;});
@@ -2383,6 +2383,17 @@ var html='<div style="border:1px solid rgba(201,168,106,.3);border-radius:10px;p
 +'</div>';
 w.innerHTML=html;
 }
+window.__BOOK_SRC__={
+'sz399006':'https://quote.eastmoney.com/sz399006.html',
+'usNVDA':'https://quote.eastmoney.com/us/NVDA.html',
+'usIXIC':'https://so.eastmoney.com/web/s?keyword=%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%E6%8C%87%E6%95%B0',
+'hf_OIL':'https://quote.eastmoney.com/globalfuture/CL00Y.html',
+'105.IBIT':'https://quote.eastmoney.com/us/IBIT.html',
+'hkHSTECH':'https://quote.eastmoney.com/gb/zsHSTECH.html',
+'usXBI':'https://quote.eastmoney.com/us/XBI.html',
+'usRKLB':'https://quote.eastmoney.com/us/RKLB.html',
+'usLMT':'https://quote.eastmoney.com/us/LMT.html'
+};
 function srcLink(b){var u=b.rule&&window.__BOOK_SRC__&&window.__BOOK_SRC__[b.rule.symbol];return u?' · <a href="'+u+'" target="_blank" rel="noopener" style="color:var(--gold)">查行情 ↗</a>':''}
 function renderBook(){
 var g=document.getElementById('bookGrid');if(!g)return;
@@ -3141,6 +3152,6 @@ sync();
 })();
 </script>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js?v=185aa0b9"></script>
-<script>(function(){var PAGE="2026-12-13T041815";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-13T042147";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
