@@ -560,7 +560,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #moreBtn.has::after{content:' •';color:#c9a86a}
 </style>
 </head>
-<body data-build="2026-12-13T063907" data-auto="MANUAL">
+<body data-build="2026-12-13T064201" data-auto="MANUAL">
 
 <div id="errBadge" style="display:none;position:fixed;right:10px;bottom:10px;z-index:99;background:#3a1212;color:#f0d9c0;border:1px solid #7a2b23;border-radius:8px;padding:4px 9px;font-size:11px;cursor:default"></div>
 
@@ -599,13 +599,13 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-12 的完整一页，先读不影响 · 构建于 2026-12-13 06:39</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-12 的完整一页，先读不影响 · 构建于 2026-12-13 06:42</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。访问统计用 GoatCounter（无 cookie，只记页面路径与来源）。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
     <div id="officeWrap"><div id="stage"></div></div>
     <div id="liveStrip">
-      <button id="playBtn">▶ 开始今日圆桌</button>
+      <button id="playBtn">▶ 开始圆桌</button>
       <div id="liveText"><div class="meta">ROUND TABLE · 今日焦点</div><div class="cur" id="liveCur">点击左侧按钮，围观大师们激辩今日焦点话题</div></div>
       <button class="ghost" id="gotoThread">查看完整帖子 ›</button>
     </div>
@@ -1663,6 +1663,7 @@ return out;
 }
 function legacyCount(){var n=0;dailySortedDesc().forEach(function(d){if(String(d.date)<RULE_FROM)n++});return n}
 function latestDailyDate(){var ds=dailySortedDesc();return ds.length?ds[0].date:''}
+function hotPrefix(){return DAILY_MAP[isoDate(state.simDate)]?'今日议题':'最近一期 '+(latestDailyDate()||'')}
 
 
 var state={simDate:new Date(),view:'forum',currentThread:null,playTimer:null,ambientTimer:null,bubbleTimer:null,extraPosts:{},liked:{}};
@@ -1774,7 +1775,7 @@ stage.appendChild(el('<div class="wall"></div>'));
 var logo=el('<div class="wall-logo"><div class="em">🏛️</div><div><h2>传奇投资大师俱乐部</h2><p>LEGENDARY INVESTORS CLUB · STARSHIP OF COMPOUNDING</p></div></div>');
 stage.appendChild(logo);
 var t=todayHot();
-var bs=el('<div class="bigscreen" id="bigscreen"><div class="scr-head"><span>GLOBAL MARKET · LIVE</span><span class="rec" id="recTag">● SIMULATED FEED</span></div><div class="scr-idx" id="scrIdx"></div><div class="scr-topic">今日议题 · <b>'+esc(t.short)+'</b> —— '+esc(t.title)+'</div></div>');
+var bs=el('<div class="bigscreen" id="bigscreen"><div class="scr-head"><span>GLOBAL MARKET · LIVE</span><span class="rec" id="recTag">● SIMULATED FEED</span></div><div class="scr-idx" id="scrIdx"></div><div class="scr-topic">'+esc(hotPrefix())+' · <b>'+esc(t.short)+'</b> —— '+esc(t.title)+'</div></div>');
 stage.appendChild(bs);
 bs.addEventListener('click',function(e){e.stopPropagation();openMarket()});
 var idx=tickerData().slice(0,5);
@@ -1869,7 +1870,7 @@ var seen={},authors=[];
 t.posts.forEach(function(p){if(!seen[p.m]){seen[p.m]=1;authors.push(p.m)}});
 var allCount=authors.length;
 var seats=authors.slice(0,6);
-var box=el('<div class="roundtable" id="roundtableBox" style="left:452px;top:263px;width:340px;height:190px" title="点击围观今日圆桌"></div>');
+var box=el('<div class="roundtable" id="roundtableBox" style="left:452px;top:263px;width:340px;height:190px" title="点击围观圆桌"></div>');
 box.appendChild(el('<div class="tbl"><div class="felt"><div class="lab">今 日 圆 桌</div><div class="top"><b>'+esc(t.short)+'</b><br/>'+allCount+' 位大师激辩中 · 点击围观</div></div></div>'));
 var cx=170,cy=100,rx=180,ry=100;
 seats.forEach(function(id,i){
@@ -1912,7 +1913,7 @@ if(state.playTimer){clearTimeout(state.playTimer);state.playTimer=null}
 if(state.ambientTimer){clearInterval(state.ambientTimer);state.ambientTimer=null}
 clearBubble();
 var btn=document.getElementById('playBtn');
-btn.classList.remove('stop');btn.textContent='▶ 开始今日圆桌';
+btn.classList.remove('stop');btn.textContent='▶ 开始圆桌';
 if(!silent){document.getElementById('liveCur').textContent='已结束。点击按钮可以重看一遍今日圆桌。'}
 }
 function playRoundtable(){
@@ -1925,7 +1926,7 @@ var origMeta=meta.textContent;
 step();
 function step(){
 if(i>=posts.length){
-document.getElementById('liveCur').textContent='今日圆桌到此结束——完整内容与回帖见「投资论坛」。';
+document.getElementById('liveCur').textContent='本轮圆桌到此结束——完整内容与回帖见「投资论坛」。';
 meta.textContent=origMeta;
 stopPlay(false);startAmbient();
 return;
@@ -3190,6 +3191,6 @@ sync();
 })();
 </script>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js?v=185aa0b9"></script>
-<script>(function(){var PAGE="2026-12-13T063907";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-13T064201";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
