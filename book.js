@@ -5,6 +5,8 @@ window.__BOOK__ = [
   "topic": "real-2026-10-26",
   "claim": "黄金的长期配置逻辑不因跌破 4000 改变；恐慌性抛售不可持续，配置盘会接住跌下来的价格",
   "due": "2026-11-09",
+  "criteriaMissing": true,
+  "criteriaNote": "早期判定（v0.5 前）：当次未留档判定依据，只保留结论；此后同类判断必须带 rule 或 manualCriteria",
   "status": "hit",
   "verdict": "11-09 COMEX 黄金收 4149.5 美元，重返 4090 上方，两周内收复失地，恐慌抛售未延续（据东财 GC00Y 日线；11-06 收 4079.5、11-05 收 4097.9）"
  },
@@ -14,6 +16,8 @@ window.__BOOK__ = [
   "topic": "real-2026-10-26",
   "claim": "金价动量已转负，短期不是重仓的时机——隐含判断：两周内难以收复 4000 关口",
   "due": "2026-11-09",
+  "criteriaMissing": true,
+  "criteriaNote": "早期判定（v0.5 前）：当次未留档判定依据，只保留结论；此后同类判断必须带 rule 或 manualCriteria",
   "status": "miss",
   "verdict": "11-09 COMEX 黄金收 4149.5 美元，两周内收复 4000 关口，短期动量判断落空（据东财 GC00Y 日线；11-06 收 4079.5）"
  },
