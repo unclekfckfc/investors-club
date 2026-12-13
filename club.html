@@ -560,7 +560,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #moreBtn.has::after{content:' •';color:#c9a86a}
 </style>
 </head>
-<body data-build="2026-12-13T200526" data-auto="AUTO|0830">
+<body data-build="2026-12-13T234903" data-auto="AUTO|0830">
 
 <div id="errBadge" style="display:none;position:fixed;right:10px;bottom:10px;z-index:99;background:#3a1212;color:#f0d9c0;border:1px solid #7a2b23;border-radius:8px;padding:4px 9px;font-size:11px;cursor:default"></div>
 
@@ -599,7 +599,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-13 内容已生成 · 引擎 2026-12-13 20:05 构建</div>
+<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-13 内容已生成 · 引擎 2026-12-13 23:49 构建</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。访问统计用 GoatCounter（无 cookie，只记页面路径与来源）。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -2494,6 +2494,17 @@ return '<b style="color:var(--brass3)">观测点</b>：人工判定 —— '+(br
 return '<b style="color:var(--brass3)">观测点</b>：<span style="color:#e8c97a">缺结构化条件（无法自动结算，需补 rule）</span> · ';
 }
 
+
+function bookId(b){
+var same=BOOK.filter(function(x){return x.date===b.date});
+var i=same.indexOf(b)+1;
+return 'j-'+b.date+'-'+String(i).padStart(2,'0');
+}
+
+function errataLine(b){
+if(!b.errata||!b.errata.note)return '';
+return '<div style="font-size:11.5px;color:#e8c97a;background:rgba(232,201,122,.08);border-left:2px solid #e8c97a;padding:6px 8px;margin:6px 0 0;line-height:1.7"><b>勘误</b>（'+esc(b.errata.date||'')+'）：'+esc(b.errata.note)+(b.errata.original?'<br><span style="color:var(--muted)">原文：'+esc(b.errata.original)+'</span>':'')+'</div>';
+}
 function card(b){
 var m=M[b.m];if(!m)return '';
 var chips={pending:['pending','⏳ 待验证'],hit:['hit','✓ 命中'],miss:['miss','✗ 落空'],due:['due','⏰ 已到期待复盘']};
@@ -2505,7 +2516,7 @@ var vp=Math.round((b.valuation.pct||0)*100);
 var vcol=vp>=80?'#e08377':(vp<=20?'#7dc796':'var(--muted)');
 val='<div style="font-size:11px;color:var(--muted);margin:2px 0 5px">估值锚：'+esc(b.valuation.metric)+' '+b.valuation.value+' · 历史分位 <b style="color:'+vcol+'">'+vp+'%</b> · '+esc(b.valuation.asOf||'')+(b.valuation.src?' · '+esc(b.valuation.src):'')+'</div>';
 }
-return '<div class="bcard"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+val+'<div class="bt">'+obsLine(b)+'验证期限：'+b.due+cnt+srcLink(b)+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
+return '<div class="bcard" id="'+bookId(b)+'"><div class="bh"><div class="pav" data-pid="'+b.m+'">'+avatarSVG(b.m,44)+'</div><div><b>'+esc(m.name)+'</b><span class="bd">'+b.date+' 发言 · 「'+esc(topicShort(b.topic))+'」</span></div><span class="chip '+c[0]+'">'+c[1]+'</span></div><div class="claim">'+esc(b.claim)+'</div>'+'<a href="#" onclick="location.hash=bookId(b);return false" title="复制地址即可引用这一条" style="color:var(--muted);text-decoration:none;font-size:12px;margin-left:6px">#</a>'+errataLine(b)+val+'<div class="bt">'+obsLine(b)+'验证期限：'+b.due+cnt+srcLink(b)+(b.verdict?' · 复盘：'+esc(b.verdict):'')+' · <span data-open="'+b.topic+'" style="color:var(--gold);cursor:pointer">查看原帖 ›</span></div></div>';
 }
 function section(title,arr,note){
 if(!arr.length)return '';
@@ -3191,6 +3202,6 @@ sync();
 })();
 </script>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js?v=185aa0b9"></script>
-<script>(function(){var PAGE="2026-12-13T200526";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-13T234903";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
