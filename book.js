@@ -347,5 +347,6 @@ window.__BOOK_SRC__ = {
  "usXBI": "https://gu.qq.com/usXBI.AM/gp",
  "usRKLB": "https://gu.qq.com/usRKLB.OQ/gp",
  "usLMT": "https://gu.qq.com/usLMT.N/gp",
- "100.SPX": "https://gu.qq.com/us.INX/gp"
+ "100.SPX": "https://gu.qq.com/us.INX/gp",
+ "hf_HG": "https://gu.qq.com/hf_HG/q"
 };
