@@ -332,6 +332,29 @@ window.__BOOK__ = [
    "asOf": "2026-12-14",
    "src": "据新浪财经COMEX铜HG日线，近252个交易日收盘分位约4%（区间530.20–690.45美分/磅）"
   }
+ },
+ {
+  "m": "soros",
+  "date": "2026-12-15",
+  "topic": "real-2026-12-15",
+  "claim": "「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.93）",
+  "due": "2026-12-22",
+  "status": "pending",
+  "conf": 0.6,
+  "rule": {
+   "symbol": "usCEG",
+   "op": ">=",
+   "threshold": 220,
+   "until": "2026-12-22",
+   "note": "星座能源（纳斯达克 CEG，腾讯 usCEG.OQ 日线）；到期日收盘不低于 220 即「叙事差未变成估值破坏」成立；发帖日 2026-12-14 收 235.70，52 周区间 225.93–366.25"
+  },
+  "valuation": {
+   "metric": "价格分位",
+   "value": 235.7,
+   "pct": 0.01,
+   "asOf": "2026-12-14",
+   "src": "据腾讯公开行情 usCEG 日线，近 252 个交易日收盘分位约 1%（区间 225.93–366.25 美元）"
+  }
  }
 ];
 
@@ -347,6 +370,7 @@ window.__BOOK_SRC__ = {
  "usXBI": "https://gu.qq.com/usXBI.AM/gp",
  "usRKLB": "https://gu.qq.com/usRKLB.OQ/gp",
  "usLMT": "https://gu.qq.com/usLMT.N/gp",
+ "usCEG": "https://gu.qq.com/usCEG.OQ/gp",
  "100.SPX": "https://gu.qq.com/us.INX/gp",
  "hf_HG": "https://gu.qq.com/hf_HG/q"
 };
