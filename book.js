@@ -107,7 +107,7 @@ window.__BOOK__ = [
   "topic": "real-2026-11-10",
   "claim": "美联储12月议息落地前,AI硬件这轮反弹将回吐本轮涨幅的一半以上",
   "due": "2026-12-15",
-  "status": "pending",
+  "status": "hit",
   "rule": {
    "symbol": "usNVDA",
    "agg": "min",
@@ -116,7 +116,8 @@ window.__BOOK__ = [
    "threshold": 184.12,
    "until": "2026-12-15",
    "note": "本轮高点取 11-06 收盘 186.64、低点取此前 120 日最低收盘 181.60，回吐一半 = 184.12"
-  }
+  },
+  "verdict": "据公开行情，2026-12-16 usNVDA 窗口最低 119.22 @ 2026-12-15，<= 184.12 成立（口径：本轮高点取 11-06 收盘 186.64、低点取此前 120 日最低收盘 181.60，回吐一半 = 184.12）"
  },
  {
   "m": "druckenmiller",
@@ -357,20 +358,3 @@ window.__BOOK__ = [
   }
  }
 ];
-
-
-// 判断依据页：标的 → 公开行情地址（页面渲染「查行情」，读者可自行核对口径）
-window.__BOOK_SRC__ = {
- "sz399006": "https://gu.qq.com/sz399006/zs",
- "usNVDA": "https://gu.qq.com/usNVDA.OQ/gp",
- "hf_OIL": "https://gu.qq.com/hf_OIL/q",
- "usIXIC": "https://gu.qq.com/usIXIC.OQ/gp",
- "105.IBIT": "https://gu.qq.com/usIBIT.OQ/gp",
- "hkHSTECH": "https://gu.qq.com/hkHSTECH/hk",
- "usXBI": "https://gu.qq.com/usXBI.AM/gp",
- "usRKLB": "https://gu.qq.com/usRKLB.OQ/gp",
- "usLMT": "https://gu.qq.com/usLMT.N/gp",
- "usCEG": "https://gu.qq.com/usCEG.OQ/gp",
- "100.SPX": "https://gu.qq.com/us.INX/gp",
- "hf_HG": "https://gu.qq.com/hf_HG/q"
-};
