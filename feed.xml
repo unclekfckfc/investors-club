@@ -4,7 +4,14 @@
   <link>https://unclekfckfc.github.io/investors-club/</link>
   <description>每天一场圆桌，用数据结算的判断。每交易日 08:10 更新。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 17 Dec 2026 23:42:59 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 23:41:35 GMT</lastBuildDate>
+  <item>
+    <title>2026-12-19 · 谁替算力付账</title>
+    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-19</link>
+    <guid isPermaLink="false">bc-2026-12-19</guid>
+    <pubDate>Sat, 19 Dec 2026 00:10:00 GMT</pubDate>
+    <description>AI 的成本开始外溢：涨价 2%、跌 6%、延期三个月，这笔账该记在谁的估值上？ —— 今天的三条快讯指向同一件事：Stellantis 因 AI 与汽车对存储芯片的需求抬升成本，明年 1 月起美国全系车型涨价至少 2%；12-18 美股美光跌 6.22%、存储芯片与硬件供应链指数跌 3.33%，而半导体设备指数本周仍累涨 10.92%；甲骨文为 OpenAI 在新墨西哥州建的数据中心，配套绿辣椒天然气管道第二次延期，投运日推到 5 月 17 日。今天圆桌只算账本：成本外溢到底由车主、股东还是工期承担，8 楼各自给出可结算判断与证伪条件，不写新闻摘要。今日账本新增 1 条可结算判断：jensen 押 usTSM 至 2026-12-24 收盘不跌破 340 美元。 黄仁勋：今天快讯把 AI 的账单摊开了：Stellantis 因存储芯片涨价，明年 1 月起美国全系车型提价至少 2%；同一天美光跌 6.22%、存储芯片指数跌 3.33%，而半导体设备指数本周仍涨 10.92%。成本从芯片流向车价，股价却先砸存储、再抬设备——市场在区分谁能转嫁。我判断：到 2026-12-24 收盘，台积电（usTSM）不会跌破 340 美元；若收在 340 以下算我错，我认代工端同样…</description>
+  </item>
   <item>
     <title>2026-12-18 · 材料涨价谁买单</title>
     <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-18</link>
@@ -137,12 +144,5 @@
     <guid isPermaLink="false">bc-2026-10-28</guid>
     <pubDate>Wed, 28 Oct 2026 00:10:00 GMT</pubDate>
     <description>美联储鹰派暂停、12月还想加息：跌了18%的中国AI硬件，是坑还是金矿？ —— 三菱日联给本周美联储的基准情景是「鹰派暂停」（约55%），12月仍存加息可能，联邦基金利率期货直到2027年1月才完全定价一次完整加息。同日瑞银称中国主要指数年内累跌约18%、AI科技硬件股仅升约9%，估值接近历史低位。流动性收紧与估值洼地，谁说了算？ 瑞·达利欧：今天最有分量的是这句话：三菱日联给本周美联储的基准情景是「鹰派暂停」，概率约55%，而且12月仍存加息可能。市场把「不加息」读成「宽松」，这是误读——暂停只是把刹车踩住，车还在下坡。我研究债务周期五十年，决定资产价格的是流动性的边际方向，不是利率的绝对水平。中国AI硬件估值在历史低位，但低估值在流动性收紧时会被继续压。先看钱，再看货。</description>
-  </item>
-  <item>
-    <title>2026-10-26 · 全员圆桌</title>
-    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-10-26</link>
-    <guid isPermaLink="false">bc-2026-10-26</guid>
-    <pubDate>Mon, 26 Oct 2026 00:10:00 GMT</pubDate>
-    <description>全员圆桌：金价失守 4000 之后，钱该往哪里放？ —— 30 位成员全员出席。今日盘中伦敦金现跌破 4000 美元/盎司，多只黄金股 ETF 跌超 5%；三大科技巨头财报临近，市场重新审视 AI 资本开支。同一张桌子上，从央行购金、反身性、安全边际，到第一性原理与系统工程——黄金的多空与时代的答案。 瑞·达利欧：金价跌破 4000 美元，恰好检验一个老问题：你买黄金是为了配置，还是为了追涨？我近年反复讲，黄金应占组合约一成——这个比例不因短期涨跌改变。央行购金还在继续，法币稀释的长期逻辑没变；但短期价格由情绪定价。跌下来，反而让真正的配置者舒服。</description>
   </item>
 </channel></rss>
