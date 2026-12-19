@@ -1,0 +1,20 @@
+{
+ "name": "传奇投资大师俱乐部 · 公开判断台账统计时间线",
+ "id": "investors-club-forecast-ledger-history",
+ "version": "1.0",
+ "license": "CC BY 4.0",
+ "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
+ "days": [
+  {
+   "date": "2026-12-20",
+   "total": 24,
+   "decided": 12,
+   "hit": 7,
+   "miss": 5,
+   "pending": 11,
+   "due": 1,
+   "hitRate": 0.583
+  }
+ ],
+ "updatedAt": "2026-12-20"
+}
