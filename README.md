@@ -1,0 +1,51 @@
+# 传奇投资大师俱乐部 · 公开判断台账
+
+[![license: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![dataset: Open Forecast Ledger](https://img.shields.io/badge/dataset-Open%20Forecast%20Ledger%20v1.0-blue.svg)](https://unclekfckfc.github.io/investors-club/ledger.html)
+
+一个每日自动更新、可机器复核的投资判断公开数据集：每条判断带原文、到期日、判定口径（标的 / 算子 / 阈值 / 窗口）、结算结果与数据依据；到期次日按公开行情自动结算，**不事后改写**。
+
+在线浏览：<https://unclekfckfc.github.io/investors-club/ledger.html>
+
+## 数据文件
+
+| 文件 | 说明 |
+| --- | --- |
+| `ledger.json` | 全量结构化数据（含统计 `stats`、字段字典 `fields`、每条 `criteria`） |
+| `ledger.csv` | 表格直用（UTF-8 BOM，Excel 可直接打开） |
+| `ledger.schema.json` | JSON Schema（draft-07），可校验你的解析脚本 |
+| `ledger-by-author.json` | 按作者 / 按到期年份的汇总与命中率 |
+| `ledger-history.json` | 每日统计时间线（total / decided / hit / miss / hitRate） |
+| `ledger-qc.json` | 数据质量报告（5 项检查 + `warnings` 逾期未结算告警；当前 5 项全过，含 1 条逾期告警） |
+| `ledger-feed.xml` | 结算动态 RSS（到期判断的命中/落空与依据） |
+
+## 站点其它页面
+
+| 页面 | 说明 |
+| --- | --- |
+| `index.html` | 读者版首页（三分钟读完当日一期） |
+| `club.html` | 完整版（全部视图） |
+| `archive.html` | 往期全部，自带搜索 |
+| `feed.xml` | RSS 订阅 |
+
+## 数据说明与引用
+
+- 数据说明（Datasheet）：`DATASET.md`
+- 引用元数据（GitHub「Cite this repository」可读）：`CITATION.cff`
+
+## 更新节奏
+
+每个交易日 08:10（Asia/Shanghai）由构建脚本重新生成并发布；到期未判的判断在到期次日结算。
+
+## 许可与引用
+
+数据许可 **CC BY 4.0**（全文见 `LICENSE`）。BibTeX 引用格式在 `ledger.html` 的「引用」一节。
+
+## 纠错 / 合作
+
+- 合作与数据使用说明页：`cooperation.html`
+- 数据纠错、判定口径异议、研究合作：<https://github.com/unclekfckfc/investors-club/issues>
+- 边界说明：这些判断是公开内容里的观点摘录，不构成投资建议；判定只用公开行情（东方财富 / 腾讯 / 新浪日线）。
+
+## 支持
+
+如果这份数据对你的研究或产品有用，可以通过 [GitHub Sponsors](https://github.com/sponsors/unclekfckfc) 或 [爱发电](https://afdian.com/a/ai-model-prices) 支持维护成本。赞助不影响选题、判定与口径，也不附带任何未公开信息。
