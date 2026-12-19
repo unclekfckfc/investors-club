@@ -1,0 +1,31 @@
+name: 合作 / Cooperation
+description: 研究合作、数据使用、镜像与二次分发
+title: "[合作] "
+body:
+  - type: markdown
+    attributes:
+      value: "谢谢关注。请说明用途与需要的字段，越具体越好。数据许可 CC BY 4.0；内容为虚构演绎，不构成投资建议。"
+  - type: input
+    id: who
+    attributes:
+      label: 你是谁 / 机构（可选）
+      placeholder: 例：某高校金融系研究生 / 某媒体数据组
+  - type: textarea
+    id: use
+    attributes:
+      label: 打算怎么用这份数据
+      placeholder: 例：做「专家判断校准」课程作业；给一篇文章做命中率核对；做一个看板
+    validations:
+      required: true
+  - type: input
+    id: fields
+    attributes:
+      label: 需要的字段或切片
+      placeholder: 例：author + due + status；或某位作者的全部条目；或 2026 年到期的条目
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 约定
+      options:
+        - label: 我明白数据是 CC BY 4.0（注明来源即可用），且内容不构成投资建议
+          required: true
