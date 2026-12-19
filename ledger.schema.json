@@ -1,0 +1,192 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://unclekfckfc.github.io/investors-club/ledger.schema.json",
+ "title": "Investors Club Forecast Ledger",
+ "type": "object",
+ "required": [
+  "name",
+  "version",
+  "generatedAt",
+  "stats",
+  "entries"
+ ],
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "generatedAt": {
+   "type": "string"
+  },
+  "asOf": {
+   "type": "string"
+  },
+  "license": {
+   "type": "string"
+  },
+  "homepage": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "stats": {
+   "type": "object",
+   "required": [
+    "total",
+    "decided",
+    "hit",
+    "miss",
+    "pending",
+    "due"
+   ],
+   "properties": {
+    "total": {
+     "type": "integer"
+    },
+    "decided": {
+     "type": "integer"
+    },
+    "hit": {
+     "type": "integer"
+    },
+    "miss": {
+     "type": "integer"
+    },
+    "pending": {
+     "type": "integer"
+    },
+    "due": {
+     "type": "integer"
+    },
+    "hitRate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "author",
+     "date",
+     "due",
+     "claim",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "author": {
+      "type": "string"
+     },
+     "authorName": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "due": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "hit",
+       "miss",
+       "pending",
+       "due"
+      ]
+     },
+     "verdict": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "criteria": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "rule",
+         "manual",
+         "none"
+        ]
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "op": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "threshold": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "until": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "from": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "agg": {
+        "type": "string"
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     "unverifiable": {
+      "type": "boolean"
+     },
+     "conf": {
+      "type": "number"
+     },
+     "valuation": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}
