@@ -458,3 +458,22 @@ window.__BOOK__ = [
     }
   }
 ];
+
+window.__BOOK_SRC__={
+ 'sz399006':'https://quote.eastmoney.com/sz399006.html',
+ 'usNVDA':'https://quote.eastmoney.com/us/NVDA.html',
+ 'usIXIC':'https://so.eastmoney.com/web/s?keyword=%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%E6%8C%87%E6%95%B0',
+ 'hf_OIL':'https://quote.eastmoney.com/globalfuture/CL00Y.html',
+ 'hf_HG':'https://quote.eastmoney.com/globalfuture/HG00Y.html',
+ '105.IBIT':'https://quote.eastmoney.com/us/IBIT.html',
+ 'hkHSTECH':'https://quote.eastmoney.com/gb/zsHSTECH.html',
+ 'usXBI':'https://quote.eastmoney.com/us/XBI.html',
+ 'usRKLB':'https://quote.eastmoney.com/us/RKLB.html',
+ 'usLMT':'https://quote.eastmoney.com/us/LMT.html',
+ 'usCEG':'https://quote.eastmoney.com/us/CEG.html',
+ '100.SPX':'https://so.eastmoney.com/web/s?keyword=%E6%A0%87%E6%99%AE500%E6%8C%87%E6%95%B0',
+ 'usFSLR':'https://quote.eastmoney.com/us/FSLR.html',
+ 'usMP':'https://quote.eastmoney.com/us/MP.html',
+ 'usCCJ':'https://quote.eastmoney.com/us/CCJ.html',
+ 'usTSM':'https://quote.eastmoney.com/us/TSM.html'
+};;
