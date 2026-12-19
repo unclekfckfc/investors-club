@@ -1,0 +1,21 @@
+name: 引用登记
+description: 用了这份数据，登记一下方便互相引用
+title: "[引用登记] "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 用在哪里
+      description: 文章 / 论文 / 项目链接
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: 怎么引用的（可选）
+      placeholder: 例：ledger.json 全量；按作者汇总；某一条的结算依据
+  - type: textarea
+    id: note
+    attributes:
+      label: 发现了什么（可选）
+      description: 比如某位作者命中率、某个赛道差异——欢迎分享发现
