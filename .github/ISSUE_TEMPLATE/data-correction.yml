@@ -1,0 +1,24 @@
+name: 数据纠错
+description: 某条判断的原文、判定口径或结算结果有误
+title: "[数据纠错] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: 条目 id
+      description: ledger.json 里的 id 字段，形如 dalio-2026-10-26-01
+      placeholder: dalio-2026-10-26-01
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 你的依据
+      description: 公开可查的来源（行情页、公告、数据源链接）
+    validations:
+      required: true
+  - type: input
+    id: fix
+    attributes:
+      label: 建议改成什么（可选）
+      placeholder: 例：threshold 应为 4150；或 verdict 引用的日期不对
