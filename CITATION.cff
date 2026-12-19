@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "公开判断台账 (Open Forecast Ledger)"
+type: dataset
+authors:
+  - name: "传奇投资大师俱乐部"
+version: "1.0"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+url: "https://unclekfckfc.github.io/investors-club/ledger.html"
+repository-code: "https://github.com/unclekfckfc/investors-club"
+keywords:
+  - forecast ledger
+  - prediction tracking
+  - investment claims
+  - open dataset
+preferred-citation:
+  type: dataset
+  title: "公开判断台账 (Open Forecast Ledger)"
+  authors:
+    - name: "传奇投资大师俱乐部"
+  year: 2026
+  url: "https://unclekfckfc.github.io/investors-club/ledger.html"
