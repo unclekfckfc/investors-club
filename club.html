@@ -574,7 +574,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #moreBtn.has::after{content:' •';color:#c9a86a}
 </style>
 </head>
-<body data-build="2026-12-19T115436" data-auto="AUTO|0736">
+<body data-build="2026-12-20T003020" data-auto="MANUAL|12-19 07:36">
 
 <div id="errBadge" style="display:none;position:fixed;right:10px;bottom:10px;z-index:99;background:#3a1212;color:#f0d9c0;border:1px solid #7a2b23;border-radius:8px;padding:4px 9px;font-size:11px;cursor:default"></div>
 
@@ -613,7 +613,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-19 内容已生成 · 引擎 2026-12-19 11:54 构建</div>
+<div id="health-bar" style="background:#3a2c10;color:#f0d9a8;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">⏳ 今日内容 08:10 生成 · 现在看到的是 2026-12-19 的完整一页，先读不影响 · 构建于 2026-12-20 00:30</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。访问统计用 GoatCounter（无 cookie，只记页面路径与来源）。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -2464,8 +2464,16 @@ var s=(b.rule&&b.rule.symbol)||'';
 var g=!s?'未分类':(s.indexOf('hf_')===0?'商品':s.indexOf('us')===0?'美股':(s.indexOf('sh')===0||s.indexOf('sz')===0)?'A股':s.indexOf('hk')===0?'港股':/^\d+\./.test(s)?'全球/外汇':'其他');
 byG[g]=byG[g]||{h:0,t:0};byG[g].t++;if(b.status==='hit')byG[g].h++;
 });
+var byS={};var FIDX_=window.__FIDX__||{sectors:[]};
+decided.forEach(function(b){
+var s=(b.rule&&b.rule.symbol)||'';var sec=null;
+if(s){FIDX_.sectors.forEach(function(x){if(x.members&&x.members.indexOf(s)>=0)sec=x})}
+var k=sec?((sec.emoji||'')+sec.name):'未归类';
+byS[k]=byS[k]||{h:0,t:0};byS[k].t++;if(b.status==='hit')byS[k].h++;
+});
+var sRows=Object.keys(byS).map(function(k){return '<span style="'+chipStyle+'">'+k+' <b style="color:'+(byS[k].h/byS[k].t>=0.5?'#7dc796':'#e08377')+'">'+byS[k].h+'/'+byS[k].t+'</b></span>'}).join('');
 var gRows=Object.keys(byG).map(function(k){return '<span style="'+chipStyle+'">'+k+' <b style="color:'+(byG[k].h/byG[k].t>=0.5?'#7dc796':'#e08377')+'">'+byG[k].h+'/'+byG[k].t+'</b></span>'}).join('');
-var statsHtml='<div class="bookstats" style="margin-top:12px"><h4>📊 战绩统计</h4><div class="brow"><span>总胜率</span><b style="color:'+(win>=50?'#7dc796':'#e08377')+'">'+win+'%</b><span style="margin-left:8px;color:var(--muted);font-size:11.5px">'+stat.hit+' 命中 / '+decided.length+' 已结算</span></div>'+(mRows?'<div class="brow" style="display:block"><span>按大师（命中/总数）</span><div style="margin-top:2px">'+mRows+'</div></div>':'')+(gRows?'<div class="brow" style="display:block"><span>按市场（命中/总数）</span><div style="margin-top:2px">'+gRows+'</div></div>':'')+(decided.length?'':'<div style="font-size:11.5px;color:var(--muted);margin-top:6px">尚无已结算判断——到期复盘后这里会自动长出来</div>')+'</div>';
+var statsHtml='<div class="bookstats" style="margin-top:12px"><h4>📊 战绩统计</h4><div class="brow"><span>总胜率</span><b style="color:'+(win>=50?'#7dc796':'#e08377')+'">'+win+'%</b><span style="margin-left:8px;color:var(--muted);font-size:11.5px">'+stat.hit+' 命中 / '+decided.length+' 已结算</span></div>'+(mRows?'<div class="brow" style="display:block"><span>按大师（命中/总数）</span><div style="margin-top:2px">'+mRows+'</div></div>':'')+(gRows?'<div class="brow" style="display:block"><span>按市场（命中/总数）</span><div style="margin-top:2px">'+gRows+'</div></div>':'')+(sRows?'<div class="brow" style="display:block"><span>按赛道（命中/总数）</span><div style="margin-top:2px">'+sRows+'</div></div>':'')+(decided.length?'':'<div style="font-size:11.5px;color:var(--muted);margin-top:6px">尚无已结算判断——到期复盘后这里会自动长出来</div>')+'</div>';
 function symName(code){
 if(!code)return '';
 var i;for(i=0;i<QT.length;i++){if(QT[i][0]===code)return QT[i][1];}
@@ -3208,6 +3216,6 @@ sync();
 })();
 </script>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js?v=185aa0b9"></script>
-<script>(function(){var PAGE="2026-12-19T115436";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-20T003020";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
