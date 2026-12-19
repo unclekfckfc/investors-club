@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合作与数据使用 · 传奇投资大师俱乐部</title>
+<meta name="description" content="公开判断台账怎么用、怎么引用、怎么合作：CC BY 4.0 数据许可、镜像与二次分发、研究合作入口。">
+<meta property="og:title" content="合作与数据使用 · 传奇投资大师俱乐部">
+<meta property="og:description" content="数据 CC BY 4.0：可引用、可镜像、可做研究；研究合作走 GitHub Issues。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unclekfckfc.github.io/investors-club/cooperation.html">
+<meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share.jpg">
+<link rel="canonical" href="https://unclekfckfc.github.io/investors-club/cooperation.html">
+<style>
+:root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--green:#6fbf8f;--blue:#6aa8d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#16222f,#0a0e15 62%);color:var(--text);font:14px/1.72 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 60px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:.04em}h1 small{color:var(--brass);font-size:11px;letter-spacing:.22em;margin-left:10px}
+.sub{color:var(--muted);font-size:13.5px;margin:6px 0 24px}
+h2{font-size:15px;margin:26px 0 8px;letter-spacing:.05em;color:#e8eef7}
+p{font-size:13.5px}.muted{color:var(--muted)}
+a{color:var(--blue)}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1 1 250px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.card b{display:block;color:var(--brass);font-size:13.5px;margin-bottom:4px;letter-spacing:.03em}
+.card p{margin:0;font-size:12.8px;color:#c3cfdd}
+ul{margin:6px 0 0;padding-left:20px}li{font-size:13.2px;margin:3px 0}
+.cta{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#1a2534,#141c28);border:1px solid rgba(201,168,106,.38);color:var(--text);text-decoration:none;border-radius:9px;padding:9px 16px;font-size:13.5px}
+.cta b{color:var(--brass)}
+.note{background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px}
+footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><div class="wrap">
+<h1>合作与数据使用<small>COOPERATION</small></h1>
+<p class="sub">这份台账是公开数据：可以用、可以引、可以镜像；想一起做研究或做产品，走同一个入口。</p>
+
+<h2>谁能用</h2>
+<div class="cards">
+<div class="card"><b>做研究</b><p>行为金融、预测市场、「专家公开判断」的偏差与校准。按作者 / 时间 / 赛道切片，每条都有可复核的原始口径。</p></div>
+<div class="card"><b>媒体与内容方</b><p>引用命中率或某条判断的结算依据，注明来源与链接即可（CC BY 4.0）。</p></div>
+<div class="card"><b>产品与开发者</b><p>直接读 <code>ledger.json</code> / <code>ledger.csv</code>，做看板、提醒、回测对照；有 JSON Schema 可校验。</p></div>
+</div>
+
+<h2>三种合作方式</h2>
+<ul>
+<li><b>引用</b>：数据许可 CC BY 4.0，BibTeX 写在台账页「引用」一节；转载时保留来源链接与「不构成投资建议」的边界说明。</li>
+<li><b>镜像 / 二次分发</b>：可以原样镜像 <code>ledger.json</code>、<code>ledger.csv</code>、<code>ledger.schema.json</code>、<code>ledger-by-author.json</code>，请保留文件名与更新日期，不要改写判定结果。</li>
+<li><b>研究合作</b>：联合分析、定制切片、预注册式问题集（先定问题再等结算）。在 Issues 里开一条，写清用途与需要的字段。</li>
+</ul>
+
+<h2>我们能提供</h2>
+<ul>
+<li>全量台账 <code>ledger.json</code>（24 条起，每日增长）、表格 <code>ledger.csv</code>、校验用 <code>ledger.schema.json</code>、作者汇总 <code>ledger-by-author.json</code>。</li>
+<li>每条判断的判定口径（标的 / 算子 / 阈值 / 窗口）与结算依据，到期次日按公开行情自动结算。</li>
+<li>每日更新节奏：交易日 08:10（Asia/Shanghai）重建并发布。</li>
+</ul>
+
+<h2>研究合作 / 咨询</h2>
+<ul>
+<li><b>定制切片</b>：按作者 / 赛道 / 到期窗口导出 JSON 或 CSV，字段与 <code>ledger.json</code> 相同。</li>
+<li><b>口径校准</b>：把你的问题写成可机器复核的口径（标的 / 算子 / 阈值 / 窗口），到期按公开行情自动结算。</li>
+<li><b>预注册式问题集</b>：先定问题与判定口径，再等结算——避免事后解释。</li>
+<li><b>联合分析 / 咨询</b>：数据说明、统计口径、复算方法；范围与署名另议。</li>
+</ul>
+
+<h2 id="sponsor">支持 / 赞助</h2>
+<p class="muted">如果这份台账对你有用，可以通过赞助支持维护成本。赞助<b>不影响</b>选题、判定与口径，也不附带任何未公开信息。</p>
+<ul>
+<li><b>GitHub Sponsors</b>：<a href="https://github.com/sponsors/unclekfckfc">github.com/sponsors/unclekfckfc</a></li>
+<li><b>爱发电</b>：<a href="https://afdian.com/a/ai-model-prices">afdian.com/a/ai-model-prices</a></li>
+</ul>
+
+<h2>边界与底线</h2>
+<div class="note">
+<p>这些判断是公开内容里的观点摘录，属于虚构角色扮演式评论的衍生产物，<b>不构成投资建议</b>。</p>
+<p>判定只用公开行情（东方财富 / 腾讯 / 新浪日线）；「早期判定（v0.5 前）」条目标注 <code>criteria.type = none</code>，当时没留口径，只有结论。</p>
+<p><b>不接受付费删改判定或口径</b>；有异议请开到 Issues 里，按数据与口径逐条对。</p>
+</div>
+
+<h2>怎么开始</h2>
+<p>唯一入口：<a href="https://github.com/unclekfckfc/investors-club/issues">github.com/unclekfckfc/investors-club/issues</a></p>
+<ul>
+<li>标题前缀建议：<code>[合作]</code> / <code>[数据纠错]</code> / <code>[引用登记]</code>。</li>
+<li>数据纠错请贴条目 id（<code>ledger.json</code> 里的 <code>id</code> 字段）与你的依据。</li>
+</ul>
+<p><a class="cta" href="https://github.com/unclekfckfc/investors-club/issues/new"><b>开一条 Issue →</b></a></p>
+
+<footer>数据许可 CC BY 4.0 · <a href="ledger.html">公开判断台账</a> · <a href="index.html">传奇投资大师俱乐部</a></footer>
+</div></body></html>
