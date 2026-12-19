@@ -1,7 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公开判断台账 · Open Forecast Ledger</title>
+<link rel="alternate" type="application/rss+xml" title="公开判断台账 · 结算动态" href="ledger-feed.xml">
 <meta name="description" content="可下载、可引用、可复核的投资判断公开台账：每条带到期日、判定口径与结算依据，由每日构建自动结算。">
+<meta property="og:title" content="公开判断台账 · Open Forecast Ledger">
+<meta property="og:description" content="24 条带到期日与判定口径的投资判断 · 已结算 12 · 命中率 58% · 可下载 ledger.json / CSV。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unclekfckfc.github.io/investors-club/ledger.html">
+<meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share-ledger.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unclekfckfc.github.io/investors-club/ledger.html">
 <style>
 :root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--green:#6fbf8f;--red:#d9776a;--blue:#6aa8d8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#16222f,#0a0e15 62%);color:var(--text);font:14px/1.72 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
@@ -30,50 +38,94 @@ pre{background:#0d131c;border:1px solid var(--line);border-radius:9px;padding:12
 code{font-family:Consolas,Menlo,monospace;font-size:12.4px}
 .two{display:flex;gap:18px;flex-wrap:wrap}.two>div{flex:1 1 300px}
 footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:640px){h1{font-size:21px}td.c{font-size:12px}th:nth-child(4),td:nth-child(4){display:none}}
-</style></head><body><div class="wrap">
+@media(max-width:640px){h1{font-size:21px}td.c{font-size:12px}.t-main th:nth-child(4),.t-main td:nth-child(4){display:none}table{font-size:11.6px}th,td{padding:6px 5px}.t-recent td:nth-child(2),.t-author td:first-child{white-space:nowrap;font-size:10.8px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"公开判断台账 Open Forecast Ledger","description":"带到期日、可机器复核判定口径的投资判断公开台账：原文、判定口径、到期日、结算结果与依据，每日自动结算。","url":"https://unclekfckfc.github.io/investors-club/ledger.html","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"dateModified":"2026-12-20T00:00:00+08:00","creator":{"@type":"Organization","name":"传奇投资大师俱乐部"},"keywords":["forecast ledger","prediction tracking","investment claims","open dataset"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://unclekfckfc.github.io/investors-club/ledger.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://unclekfckfc.github.io/investors-club/ledger.csv"},{"@type":"DataDownload","encodingFormat":"application/schema+json","contentUrl":"https://unclekfckfc.github.io/investors-club/ledger.schema.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://unclekfckfc.github.io/investors-club/ledger-by-author.json"},{"@type":"DataDownload","encodingFormat":"application/rss+xml","contentUrl":"https://unclekfckfc.github.io/investors-club/ledger-feed.xml"}]}</script>
+</head><body><div class="wrap">
 <h1>公开判断台账<small>OPEN FORECAST LEDGER</small></h1>
 <p class="sub">每一条带到期日、可判定的投资判断：原文 · 判定口径 · 到期日 · 结算结果与数据依据。每日构建自动结算，<b>不事后改写</b>。可下载、可引用、可复核。</p>
 <div class="kpi"><div><b>24</b><span>在账判断</span></div><div><b>12</b><span>已结算</span></div><div><b>7</b><span>命中</span></div><div><b>5</b><span>落空</span></div><div><b>58%</b><span>命中率</span></div><div><b>12</b><span>待验证</span></div></div>
 
 <h2>下载</h2>
-<div class="dl"><a href="ledger.json"><b>ledger.json</b> · 全量结构化数据</a><a href="ledger.csv"><b>ledger.csv</b> · 表格直用</a><a href="ledger.schema.json"><b>ledger.schema.json</b> · JSON Schema</a></div>
-<p class="muted">数据每次构建自动重建（最近 2026-12-20）。字段说明写在 JSON 的 <code>fields</code> 里，Schema 可用来校验你的解析脚本。</p>
+<div class="dl"><a href="ledger.json"><b>ledger.json</b> · 全量结构化数据</a><a href="ledger.csv"><b>ledger.csv</b> · 表格直用</a><a href="ledger.schema.json"><b>ledger.schema.json</b> · JSON Schema</a><a href="ledger-by-author.json"><b>ledger-by-author.json</b> · 按作者汇总</a><a href="ledger-history.json"><b>ledger-history.json</b> · 每日统计时间线</a></div>
+<p class="muted">数据每次构建自动重建（最近 2026-12-20）。字段说明写在 JSON 的 <code>fields</code> 里，Schema 可用来校验你的解析脚本。统计时间线自 2026-12-20 起共 1 天（<code>ledger-history.json</code>）。数据质量：5 项检查 · 全部通过（<code>ledger-qc.json</code>）。⚠ 已过到期日未结算 1 条：oneill-2026-11-10-08（到期 2026-11-24，状态 due）——口径见条目，行情源不可达时保持 due。</p>
 
 <h2>怎么用</h2>
 <div class="two"><div><p><b>做研究</b>：按作者 / 时间 / 赛道切片，研究「专家公开判断」的命中率与偏差——每条都有可复核的原始口径，不是二手转述。</p><p><b>做产品</b>：直接读 <code>ledger.json</code>，做看板、做提醒、做回测对照。</p></div><div><p><b>做校验</b>：<code>criteria</code> 里写着算子、阈值和窗口，任何人拿公开行情都能自己复算一遍。</p><p><b>做引用</b>：见下方 BibTeX。</p></div></div>
+<pre style="margin:10px 0 0;font-size:12px"><code>// 三行上手
+const d = await (await fetch('https://unclekfckfc.github.io/investors-club/ledger.json')).json();
+console.log(d.stats);      // { total, decided, hit, miss, hitRate, … }
+console.log(d.entries[0]); // id / author / date / due / claim / status / verdict / criteria</code></pre>
+
+<h2>可以研究的问题</h2>
+<ul style="margin:6px 0 0;padding-left:20px;font-size:13.2px">
+<li>命中率随月份怎么变？——看 <code>ledger-history.json</code> 的 <code>days</code>。</li>
+<li>自评置信度（<code>conf</code>）与实际命中率校准吗？</li>
+<li>不同作者、不同赛道的命中率差异有多大？（当前样本小，只作探索）</li>
+<li>判定窗口长短（<code>due − date</code>）和命中率有关系吗？</li>
+</ul>
+
+<h2>最近结算</h2>
+<p class="muted">按到期日倒序，最近 8 条已结算的判断——结果和依据来自到期次日用公开行情的自动判定。</p>
+<table class="t-recent"><thead><tr><th>到期</th><th>作者</th><th>判断与判定依据</th><th>结果</th></tr></thead><tbody>
+<tr><td class="d">2026-12-18</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-19 usLMT 窗口最低 601.16 @ 2026-12-18，&lt; 600 不成立（口径：窗口 2026-12-11 至…</div></td><td><span class="bd miss">落空</span></td></tr>
+<tr><td class="d">2026-12-16</td><td><a href="#a-wood" style="color:inherit;text-decoration:none">凯茜·伍德</a></td><td class="c">加息落地前最坏消息已被定价：一个月内 XBI 将站上 170 美元（自 11-24 收盘…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-17 usXBI 报 156.5，&gt;= 170 不成立</div></td><td><span class="bd miss">落空</span></td></tr>
+<tr><td class="d">2026-12-16</td><td><a href="#a-templeton" style="color:inherit;text-decoration:none">约翰·邓普顿</a></td><td class="c">极度悲观点已现：两年 1% 分位叠加券商上调评级，一个月内恒生科技指数将重回 4200 …<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-17 hkHSTECH 窗口最高 3801.64 @ 2026-11-16，&gt;= 4200 不成立（口径：窗口内任一交易日收…</div></td><td><span class="bd miss">落空</span></td></tr>
+<tr><td class="d">2026-12-16</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">12 月加息预期回落到五成以下之前，AI 硬件板块难言见底——期间会出现更便宜的价格<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-17 usNVDA 窗口最低 119.22 @ 2026-12-15，&lt; 186.64 成立（口径：发帖日 2026-11-…</div></td><td><span class="bd hit">命中</span></td></tr>
+<tr><td class="d">2026-12-15</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">美联储12月议息落地前,AI硬件这轮反弹将回吐本轮涨幅的一半以上<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-16 usNVDA 窗口最低 119.22 @ 2026-12-15，&lt;= 184.12 成立（口径：本轮高点取 11-06…</div></td><td><span class="bd hit">命中</span></td></tr>
+<tr><td class="d">2026-12-12</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">即便董事会今天留人，一个月内英伟达仍会跌破 150 美元：治理折价不会因为一次投票而消失<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-13 usNVDA 窗口最低 125.53 @ 2026-11-20，&lt; 150 成立（口径：发帖日 11-10 收盘 16…</div></td><td><span class="bd hit">命中</span></td></tr>
+<tr><td class="d">2026-12-09</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">四周内(至12月9日)纳斯达克指数将跌破25000点,即自11月10日收盘25065.8…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情（腾讯 usIXIC 日线），窗口 2026-11-11~2026-12-09 内最低收盘 22617.73（2026-11-20），&lt; 25…</div></td><td><span class="bd hit">命中</span></td></tr>
+<tr><td class="d">2026-11-28</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">鹰派暂停≠宽松：流动性边际转向前，低估值资产（中国 AI 硬件）会被继续压制，反弹难以持…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-10 sz399006 报 2339.31，&lt;= 2634.76 成立（口径：发帖日 2026-10-28 创业板指收盘 2…</div></td><td><span class="bd hit">命中</span></td></tr>
+</tbody></table>
 
 <h2>条目</h2>
-<table><thead><tr><th>发布</th><th>作者</th><th>判断</th><th>到期</th><th>结果</th></tr></thead><tbody>
-<tr><td class="d">2026-12-19</td><td>黄仁勋</td><td class="c">成本能转嫁，估值才站得住：到 2026-12-24 收盘，台积电（usTSM）不跌破 340 美元</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-18</td><td>瑞·达利欧</td><td class="c">材料涨价有两个买主，但稀土只有在需求定价时才涨：到 2026-12-25 收盘，MP稀土（usMP）回到 36 美元上方</td><td class="d">2026-12-25</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-17</td><td>海曼·里科弗</td><td class="c">电力账最后记在铀上：到 2026-12-24 收盘，卡梅科（usCCJ）不跌破 60 美元（12-16 收 64.29，近一年收盘低点 58.00）</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-16</td><td>乔治·索罗斯</td><td class="c">光伏出清未完成，但坏消息已打进价格：到2026-12-23收盘，第一太阳能（FSLR）不会跌破130美元（12-15收138.19，距52周低点137.59…</td><td class="d">2026-12-23</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-15</td><td>乔治·索罗斯</td><td class="c">「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.…</td><td class="d">2026-12-22</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-14</td><td>吉姆·罗杰斯</td><td class="c">铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，至2027-03-14收盘不低于530.2美分/磅（2026年最低收盘，12-14报549.05仅高约3…</td><td class="d">2027-03-14</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-13</td><td>丹尼尔·卡尼曼</td><td class="c">「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断：至圣诞假期前最后交易日（2026-12-24）标普 500 收盘不跌破 2026 年初起点 6858.…</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-12-11</td><td>杰拉德·奥尼尔</td><td class="c">防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回到 600 美元下方（自 12-10 的 618.35 再跌约 3%…</td><td class="d">2026-12-18</td><td><span class="bd miss">落空</span></td></tr>
-<tr><td class="d">2026-12-10</td><td>埃隆·马斯克</td><td class="c">太空经济的分化是结构性的：2027年3月上旬前Rocket Lab收盘将站上62美元（较12-09收盘58.06约+6.7%）</td><td class="d">2027-03-09</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-11-25</td><td>凯茜·伍德</td><td class="c">加息落地前最坏消息已被定价：一个月内 XBI 将站上 170 美元（自 11-24 收盘 156.82 再涨约 8.4%）</td><td class="d">2026-12-16</td><td><span class="bd miss">落空</span></td></tr>
-<tr><td class="d">2026-11-16</td><td>约翰·邓普顿</td><td class="c">极度悲观点已现：两年 1% 分位叠加券商上调评级，一个月内恒生科技指数将重回 4200 点上方</td><td class="d">2026-12-16</td><td><span class="bd miss">落空</span></td></tr>
-<tr><td class="d">2026-11-15</td><td>乔治·索罗斯</td><td class="c">三个月低点叠加爆仓高峰更像中段而非终点：两周内 IBIT 将跌破 36 美元</td><td class="d">2026-11-27</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-11-13</td><td>杰拉德·奥尼尔</td><td class="c">148.80 放量深 V 是卖出高潮：两周内英伟达将收复 175 美元</td><td class="d">2026-11-27</td><td><span class="bd miss">落空</span></td></tr>
-<tr><td class="d">2026-11-12</td><td>斯坦利·德鲁肯米勒</td><td class="c">即便董事会今天留人，一个月内英伟达仍会跌破 150 美元：治理折价不会因为一次投票而消失</td><td class="d">2026-12-12</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-11-11</td><td>斯坦利·德鲁肯米勒</td><td class="c">四周内(至12月9日)纳斯达克指数将跌破25000点,即自11月10日收盘25065.87点再跌约0.3%以上</td><td class="d">2026-12-09</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-11-10</td><td>斯坦利·德鲁肯米勒</td><td class="c">美联储12月议息落地前,AI硬件这轮反弹将回吐本轮涨幅的一半以上</td><td class="d">2026-12-15</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-11-10</td><td>杰拉德·奥尼尔</td><td class="c">这不是熊市反弹而是新一轮行情起点:两周内Wind电路板指数将突破本轮反弹高点、继续上行</td><td class="d">2026-11-24</td><td><span class="bd due">到期未判</span></td></tr>
-<tr><td class="d">2026-11-09</td><td>斯坦利·德鲁肯米勒</td><td class="c">宽松落地之前，油价的反弹是用来卖的；年底前布伦特难以重新站上一百美元</td><td class="d">2026-12-31</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-11-06</td><td>黄仁勋</td><td class="c">车规级存储供需矛盾年内难解：价格继续上涨、交付周期继续拉长</td><td class="d">2026-12-31</td><td><span class="bd pend">待验证</span></td></tr>
-<tr><td class="d">2026-11-06</td><td>斯坦利·德鲁肯米勒</td><td class="c">12 月加息预期回落到五成以下之前，AI 硬件板块难言见底——期间会出现更便宜的价格</td><td class="d">2026-12-16</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-10-28</td><td>瑞·达利欧</td><td class="c">鹰派暂停≠宽松：流动性边际转向前，低估值资产（中国 AI 硬件）会被继续压制，反弹难以持续</td><td class="d">2026-11-28</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-10-26</td><td>吉姆·西蒙斯</td><td class="c">金价动量已转负，短期不是重仓的时机——隐含判断：两周内难以收复 4000 关口</td><td class="d">2026-11-09</td><td><span class="bd miss">落空</span></td></tr>
-<tr><td class="d">2026-10-26</td><td>瑞·达利欧</td><td class="c">黄金的长期配置逻辑不因跌破 4000 改变；恐慌性抛售不可持续，配置盘会接住跌下来的价格</td><td class="d">2026-11-09</td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-10-20</td><td>凯茜·伍德</td><td class="c">「IP 平台论」：会员体系若持续锁住约九成销售，单品热度波动只是噪音，股价将重新定价平台价值</td><td class="d">2027-04-20</td><td><span class="bd pend">待验证</span></td></tr>
+<table class="t-main"><thead><tr><th>发布</th><th>作者</th><th>判断</th><th>到期</th><th>结果</th></tr></thead><tbody>
+<tr id="e-jensen-2026-12-19-24"><td class="d">2026-12-19</td><td><a href="#a-jensen" style="color:inherit;text-decoration:none">黄仁勋</a></td><td class="c">成本能转嫁，估值才站得住：到 2026-12-24 收盘，台积电（usTSM）不跌破 340 美元</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-dalio-2026-12-18-23"><td class="d">2026-12-18</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">材料涨价有两个买主，但稀土只有在需求定价时才涨：到 2026-12-25 收盘，MP稀土（usMP）回到 36 美元上方</td><td class="d">2026-12-25</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-rickover-2026-12-17-22"><td class="d">2026-12-17</td><td><a href="#a-rickover" style="color:inherit;text-decoration:none">海曼·里科弗</a></td><td class="c">电力账最后记在铀上：到 2026-12-24 收盘，卡梅科（usCCJ）不跌破 60 美元（12-16 收 64.29，近一年收盘低点 58.00）</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-soros-2026-12-16-21"><td class="d">2026-12-16</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">光伏出清未完成，但坏消息已打进价格：到2026-12-23收盘，第一太阳能（FSLR）不会跌破130美元（12-15收138.19，距52周低点137.59…</td><td class="d">2026-12-23</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-soros-2026-12-15-20"><td class="d">2026-12-15</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.…</td><td class="d">2026-12-22</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-rogers-2026-12-14-19"><td class="d">2026-12-14</td><td><a href="#a-rogers" style="color:inherit;text-decoration:none">吉姆·罗杰斯</a></td><td class="c">铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，至2027-03-14收盘不低于530.2美分/磅（2026年最低收盘，12-14报549.05仅高约3…</td><td class="d">2027-03-14</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-kahneman-2026-12-13-18"><td class="d">2026-12-13</td><td><a href="#a-kahneman" style="color:inherit;text-decoration:none">丹尼尔·卡尼曼</a></td><td class="c">「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断：至圣诞假期前最后交易日（2026-12-24）标普 500 收盘不跌破 2026 年初起点 6858.…</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-oneill-2026-12-11-17"><td class="d">2026-12-11</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回到 600 美元下方（自 12-10 的 618.35 再跌约 3%…</td><td class="d">2026-12-18</td><td><span class="bd miss">落空</span></td></tr>
+<tr id="e-musk-2026-12-10-16"><td class="d">2026-12-10</td><td><a href="#a-musk" style="color:inherit;text-decoration:none">埃隆·马斯克</a></td><td class="c">太空经济的分化是结构性的：2027年3月上旬前Rocket Lab收盘将站上62美元（较12-09收盘58.06约+6.7%）</td><td class="d">2027-03-09</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-wood-2026-11-25-15"><td class="d">2026-11-25</td><td><a href="#a-wood" style="color:inherit;text-decoration:none">凯茜·伍德</a></td><td class="c">加息落地前最坏消息已被定价：一个月内 XBI 将站上 170 美元（自 11-24 收盘 156.82 再涨约 8.4%）</td><td class="d">2026-12-16</td><td><span class="bd miss">落空</span></td></tr>
+<tr id="e-templeton-2026-11-16-14"><td class="d">2026-11-16</td><td><a href="#a-templeton" style="color:inherit;text-decoration:none">约翰·邓普顿</a></td><td class="c">极度悲观点已现：两年 1% 分位叠加券商上调评级，一个月内恒生科技指数将重回 4200 点上方</td><td class="d">2026-12-16</td><td><span class="bd miss">落空</span></td></tr>
+<tr id="e-soros-2026-11-15-13"><td class="d">2026-11-15</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">三个月低点叠加爆仓高峰更像中段而非终点：两周内 IBIT 将跌破 36 美元</td><td class="d">2026-11-27</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-oneill-2026-11-13-12"><td class="d">2026-11-13</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">148.80 放量深 V 是卖出高潮：两周内英伟达将收复 175 美元</td><td class="d">2026-11-27</td><td><span class="bd miss">落空</span></td></tr>
+<tr id="e-druckenmiller-2026-11-12-11"><td class="d">2026-11-12</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">即便董事会今天留人，一个月内英伟达仍会跌破 150 美元：治理折价不会因为一次投票而消失</td><td class="d">2026-12-12</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-druckenmiller-2026-11-11-10"><td class="d">2026-11-11</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">四周内(至12月9日)纳斯达克指数将跌破25000点,即自11月10日收盘25065.87点再跌约0.3%以上</td><td class="d">2026-12-09</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-druckenmiller-2026-11-10-09"><td class="d">2026-11-10</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">美联储12月议息落地前,AI硬件这轮反弹将回吐本轮涨幅的一半以上</td><td class="d">2026-12-15</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-oneill-2026-11-10-08"><td class="d">2026-11-10</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">这不是熊市反弹而是新一轮行情起点:两周内Wind电路板指数将突破本轮反弹高点、继续上行</td><td class="d">2026-11-24</td><td><span class="bd due">到期未判</span></td></tr>
+<tr id="e-druckenmiller-2026-11-09-07"><td class="d">2026-11-09</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">宽松落地之前，油价的反弹是用来卖的；年底前布伦特难以重新站上一百美元</td><td class="d">2026-12-31</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-jensen-2026-11-06-06"><td class="d">2026-11-06</td><td><a href="#a-jensen" style="color:inherit;text-decoration:none">黄仁勋</a></td><td class="c">车规级存储供需矛盾年内难解：价格继续上涨、交付周期继续拉长</td><td class="d">2026-12-31</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-druckenmiller-2026-11-06-05"><td class="d">2026-11-06</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">12 月加息预期回落到五成以下之前，AI 硬件板块难言见底——期间会出现更便宜的价格</td><td class="d">2026-12-16</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-dalio-2026-10-28-04"><td class="d">2026-10-28</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">鹰派暂停≠宽松：流动性边际转向前，低估值资产（中国 AI 硬件）会被继续压制，反弹难以持续</td><td class="d">2026-11-28</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-simons-2026-10-26-02"><td class="d">2026-10-26</td><td><a href="#a-simons" style="color:inherit;text-decoration:none">吉姆·西蒙斯</a></td><td class="c">金价动量已转负，短期不是重仓的时机——隐含判断：两周内难以收复 4000 关口</td><td class="d">2026-11-09</td><td><span class="bd miss">落空</span></td></tr>
+<tr id="e-dalio-2026-10-26-01"><td class="d">2026-10-26</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">黄金的长期配置逻辑不因跌破 4000 改变；恐慌性抛售不可持续，配置盘会接住跌下来的价格</td><td class="d">2026-11-09</td><td><span class="bd hit">命中</span></td></tr>
+<tr id="e-wood-2026-10-20-03"><td class="d">2026-10-20</td><td><a href="#a-wood" style="color:inherit;text-decoration:none">凯茜·伍德</a></td><td class="c">「IP 平台论」：会员体系若持续锁住约九成销售，单品热度波动只是噪音，股价将重新定价平台价值</td><td class="d">2027-04-20</td><td><span class="bd pend">待验证</span></td></tr>
 </tbody></table>
 <p class="muted">完整原文与判定说明在 <code>ledger.json</code> / <code>ledger.csv</code> 里。</p>
 
-<h2>引用</h2>
-<pre>@misc{investors_club_ledger_20261220,
+<h2>按作者</h2>
+<table class="t-author"><thead><tr><th>作者</th><th>在账</th><th>已结算</th><th>命中</th><th>落空</th><th>命中率</th></tr></thead><tbody>
+<tr id="a-druckenmiller"><td>斯坦利·德鲁肯米勒</td><td class="d">5</td><td class="d">4</td><td class="d">4</td><td class="d">0</td><td class="d">100%</td></tr>
+<tr id="a-dalio"><td>瑞·达利欧</td><td class="d">3</td><td class="d">2</td><td class="d">2</td><td class="d">0</td><td class="d">100%</td></tr>
+<tr id="a-oneill"><td>杰拉德·奥尼尔</td><td class="d">3</td><td class="d">2</td><td class="d">0</td><td class="d">2</td><td class="d">0%</td></tr>
+<tr id="a-soros"><td>乔治·索罗斯</td><td class="d">3</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d">100%</td></tr>
+<tr id="a-wood"><td>凯茜·伍德</td><td class="d">2</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d">0%</td></tr>
+<tr id="a-jensen"><td>黄仁勋</td><td class="d">2</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td></tr>
+<tr id="a-simons"><td>吉姆·西蒙斯</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d">0%</td></tr>
+<tr id="a-templeton"><td>约翰·邓普顿</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d">0%</td></tr>
+<tr id="a-musk"><td>埃隆·马斯克</td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td></tr>
+<tr id="a-kahneman"><td>丹尼尔·卡尼曼</td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td></tr>
+<tr id="a-rogers"><td>吉姆·罗杰斯</td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td></tr>
+<tr id="a-rickover"><td>海曼·里科弗</td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td></tr>
+</tbody></table>
+<p class="muted">同一份汇总另存为 <code>ledger-by-author.json</code>（含按到期年份的分组）。</p>
+
+<h2>引用 <button type="button" id="cpBib" style="margin-left:8px;font-size:11.5px;font-weight:400;background:#141c28;color:#8fa3bb;border:1px solid #263243;border-radius:6px;padding:3px 9px;cursor:pointer">复制 BibTeX</button></h2>
+<pre id="bibBlock">@misc{investors_club_ledger_20261220,
   author = {{传奇投资大师俱乐部}},
   title  = {公开判断台账 (Open Forecast Ledger)},
   year   = {2026},
@@ -84,5 +136,19 @@ footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid va
 <h2>口径与边界</h2>
 <p class="muted">这些判断是公开内容里的观点摘录，属于虚构角色扮演式评论的衍生产物，<b>不构成投资建议</b>。判定只用公开行情（东方财富/腾讯/新浪日线），到期次日结算；「早期判定（v0.5 前）」的条目标注了 <code>criteria.type = none</code>，表示当时没有留判定口径，只有结论。</p>
 
-<footer>数据许可 CC BY 4.0 · 来源 <a href="https://unclekfckfc.github.io/investors-club/">传奇投资大师俱乐部</a> · 本页由构建脚本生成（2026-12-20）</footer>
-</div></body></html>
+<footer>数据许可 CC BY 4.0 · 来源 <a href="https://unclekfckfc.github.io/investors-club/">传奇投资大师俱乐部</a> · <a href="cooperation.html">合作与数据使用 →</a> · 纠错 / 合作：<a href="https://github.com/unclekfckfc/investors-club/issues">GitHub Issues</a> · <a href="cooperation.html#sponsor">赞助 →</a> · 本页由构建脚本生成（2026-12-20）</footer>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('cpBib');
+  if (!b || !navigator.clipboard) return;
+  b.addEventListener('click', function () {
+    var t = document.getElementById('bibBlock').innerText;
+    navigator.clipboard.writeText(t).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制 BibTeX'; }, 1500);
+    });
+  });
+})();
+</script>
+</body></html>
