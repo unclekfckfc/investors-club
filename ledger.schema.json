@@ -72,6 +72,35 @@
     }
    }
   },
+  "calibration": {
+   "type": "object",
+   "properties": {
+    "nConf": {
+     "type": "integer"
+    },
+    "brier": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "buckets": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "windowShort": {
+     "type": "object"
+    },
+    "windowLong": {
+     "type": "object"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
   "entries": {
    "type": "array",
    "items": {
