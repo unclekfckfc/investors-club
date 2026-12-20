@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-20",
+ "generatedAt": "2026-12-21",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -14,7 +14,8 @@
   "pending": "待验证",
   "due": "到期未判",
   "decided": "已结算 = hit + miss",
-  "hitRate": "hit / decided（0-1）"
+  "hitRate": "hit / decided（0-1）",
+  "brier": "该作者带 conf 已结算条目的 Brier 分（null = 无可算样本）"
  },
  "authors": [
   {
@@ -26,7 +27,20 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": 1
+   "hitRate": 1,
+   "brier": null
+  },
+  {
+   "author": "oneill",
+   "authorName": "杰拉德·奥尼尔",
+   "total": 3,
+   "decided": 3,
+   "hit": 0,
+   "miss": 3,
+   "pending": 0,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
   },
   {
    "author": "dalio",
@@ -37,18 +51,8 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": 1
-  },
-  {
-   "author": "oneill",
-   "authorName": "杰拉德·奥尼尔",
-   "total": 3,
-   "decided": 2,
-   "hit": 0,
-   "miss": 2,
-   "pending": 0,
-   "due": 1,
-   "hitRate": 0
+   "hitRate": 1,
+   "brier": null
   },
   {
    "author": "wood",
@@ -59,7 +63,8 @@
    "miss": 1,
    "pending": 2,
    "due": 0,
-   "hitRate": 0
+   "hitRate": 0,
+   "brier": 0.36
   },
   {
    "author": "soros",
@@ -70,7 +75,8 @@
    "miss": 0,
    "pending": 2,
    "due": 0,
-   "hitRate": 1
+   "hitRate": 1,
+   "brier": null
   },
   {
    "author": "jensen",
@@ -81,7 +87,8 @@
    "miss": 0,
    "pending": 2,
    "due": 0,
-   "hitRate": null
+   "hitRate": null,
+   "brier": null
   },
   {
    "author": "simons",
@@ -92,7 +99,8 @@
    "miss": 1,
    "pending": 0,
    "due": 0,
-   "hitRate": 0
+   "hitRate": 0,
+   "brier": null
   },
   {
    "author": "templeton",
@@ -103,7 +111,8 @@
    "miss": 1,
    "pending": 0,
    "due": 0,
-   "hitRate": 0
+   "hitRate": 0,
+   "brier": 0.36
   },
   {
    "author": "musk",
@@ -114,7 +123,8 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": null
+   "hitRate": null,
+   "brier": null
   },
   {
    "author": "kahneman",
@@ -125,7 +135,8 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": null
+   "hitRate": null,
+   "brier": null
   },
   {
    "author": "rogers",
@@ -136,7 +147,8 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": null
+   "hitRate": null,
+   "brier": null
   },
   {
    "author": "rickover",
@@ -147,13 +159,14 @@
    "miss": 0,
    "pending": 1,
    "due": 0,
-   "hitRate": null
+   "hitRate": null,
+   "brier": null
   }
  ],
  "byDueYear": {
   "2026": {
    "total": 22,
-   "decided": 12,
+   "decided": 13,
    "hit": 7
   },
   "2027": {
