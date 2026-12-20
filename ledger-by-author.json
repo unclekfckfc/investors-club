@@ -51,6 +51,17 @@
    "hitRate": 0
   },
   {
+   "author": "wood",
+   "authorName": "凯茜·伍德",
+   "total": 3,
+   "decided": 1,
+   "hit": 0,
+   "miss": 1,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 0
+  },
+  {
    "author": "soros",
    "authorName": "乔治·索罗斯",
    "total": 3,
@@ -60,17 +71,6 @@
    "pending": 2,
    "due": 0,
    "hitRate": 1
-  },
-  {
-   "author": "wood",
-   "authorName": "凯茜·伍德",
-   "total": 2,
-   "decided": 1,
-   "hit": 0,
-   "miss": 1,
-   "pending": 1,
-   "due": 0,
-   "hitRate": 0
   },
   {
    "author": "jensen",
@@ -152,7 +152,7 @@
  ],
  "byDueYear": {
   "2026": {
-   "total": 21,
+   "total": 22,
    "decided": 12,
    "hit": 7
   },
