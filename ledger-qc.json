@@ -1,6 +1,6 @@
 {
  "name": "传奇投资大师俱乐部 · 公开判断台账数据质量报告",
- "generatedAt": "2026-12-20",
+ "generatedAt": "2026-12-21",
  "total": 25,
  "passed": true,
  "failed": 0,
@@ -31,7 +31,5 @@
    "examples": []
   }
  ],
- "warnings": [
-  "oneill-2026-11-10-08（到期 2026-11-24，状态 due）"
- ]
+ "warnings": []
 }
