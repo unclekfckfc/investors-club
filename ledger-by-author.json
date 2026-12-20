@@ -31,6 +31,18 @@
    "brier": null
   },
   {
+   "author": "dalio",
+   "authorName": "瑞·达利欧",
+   "total": 4,
+   "decided": 2,
+   "hit": 2,
+   "miss": 0,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 1,
+   "brier": null
+  },
+  {
    "author": "oneill",
    "authorName": "杰拉德·奥尼尔",
    "total": 3,
@@ -41,18 +53,6 @@
    "due": 0,
    "hitRate": 0,
    "brier": 0.36
-  },
-  {
-   "author": "dalio",
-   "authorName": "瑞·达利欧",
-   "total": 3,
-   "decided": 2,
-   "hit": 2,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": 1,
-   "brier": null
   },
   {
    "author": "wood",
@@ -81,11 +81,11 @@
   {
    "author": "jensen",
    "authorName": "黄仁勋",
-   "total": 2,
+   "total": 3,
    "decided": 0,
    "hit": 0,
    "miss": 0,
-   "pending": 2,
+   "pending": 3,
    "due": 0,
    "hitRate": null,
    "brier": null
@@ -165,7 +165,7 @@
  ],
  "byDueYear": {
   "2026": {
-   "total": 22,
+   "total": 24,
    "decided": 13,
    "hit": 7
   },
