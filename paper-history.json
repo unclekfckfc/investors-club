@@ -1,0 +1,631 @@
+{
+ "name": "传奇投资大师俱乐部 · 纸面组合净值（Paper Portfolio NAV）",
+ "asOf": "2026-12-18",
+ "capital": 1000000,
+ "note": "由 paper.js 的同一套规则逐日重算，且每条仓位在判断到期日按收盘平仓（与账本结算同步）：单笔风险 2%、四层敞口上限、双边滑点 5bp + 年化 3% 融资、美元资产按当日 USDCNH 折算；基准为创业板指。仅模拟，不构成投资建议。",
+ "stats": {
+  "start": "2026-10-28",
+  "end": "2026-12-18",
+  "nDays": 38,
+  "startEquity": 1000000,
+  "endEquity": 1111407,
+  "totalReturnPct": 11.14,
+  "maxDrawdownPct": 3.06,
+  "sharpe": 4.52,
+  "winDaysPct": 62.16,
+  "benchmarkPct": -11.25,
+  "excessPct": 22.39,
+  "closedCount": 10,
+  "openCount": 10
+ },
+ "days": [
+  {
+   "d": "2026-10-28",
+   "equity": 999750,
+   "pnl": -250,
+   "retPct": -0.0002,
+   "open": 1
+  },
+  {
+   "d": "2026-10-29",
+   "equity": 1010847,
+   "pnl": 10847,
+   "retPct": 0.0108,
+   "open": 1
+  },
+  {
+   "d": "2026-10-30",
+   "equity": 1020691,
+   "pnl": 20691,
+   "retPct": 0.0207,
+   "open": 1
+  },
+  {
+   "d": "2026-11-02",
+   "equity": 1016353,
+   "pnl": 16353,
+   "retPct": 0.0164,
+   "open": 1
+  },
+  {
+   "d": "2026-11-03",
+   "equity": 1022694,
+   "pnl": 22694,
+   "retPct": 0.0227,
+   "open": 1
+  },
+  {
+   "d": "2026-11-04",
+   "equity": 1008149,
+   "pnl": 8149,
+   "retPct": 0.0081,
+   "open": 1
+  },
+  {
+   "d": "2026-11-05",
+   "equity": 1006034,
+   "pnl": 6034,
+   "retPct": 0.006,
+   "open": 1
+  },
+  {
+   "d": "2026-11-06",
+   "equity": 1015401,
+   "pnl": 15401,
+   "retPct": 0.0154,
+   "open": 2
+  },
+  {
+   "d": "2026-11-09",
+   "equity": 1021546,
+   "pnl": 21546,
+   "retPct": 0.0215,
+   "open": 3
+  },
+  {
+   "d": "2026-11-10",
+   "equity": 1020413,
+   "pnl": 20413,
+   "retPct": 0.0204,
+   "open": 4
+  },
+  {
+   "d": "2026-11-11",
+   "equity": 1007104,
+   "pnl": 7104,
+   "retPct": 0.0071,
+   "open": 5
+  },
+  {
+   "d": "2026-11-12",
+   "equity": 1012040,
+   "pnl": 12040,
+   "retPct": 0.012,
+   "open": 6
+  },
+  {
+   "d": "2026-11-13",
+   "equity": 1016286,
+   "pnl": 16286,
+   "retPct": 0.0163,
+   "open": 7
+  },
+  {
+   "d": "2026-11-16",
+   "equity": 1032641,
+   "pnl": 32641,
+   "retPct": 0.0326,
+   "open": 8
+  },
+  {
+   "d": "2026-11-17",
+   "equity": 1031789,
+   "pnl": 31789,
+   "retPct": 0.0318,
+   "open": 8
+  },
+  {
+   "d": "2026-11-18",
+   "equity": 1032462,
+   "pnl": 32462,
+   "retPct": 0.0325,
+   "open": 9
+  },
+  {
+   "d": "2026-11-19",
+   "equity": 1034692,
+   "pnl": 34692,
+   "retPct": 0.0347,
+   "open": 9
+  },
+  {
+   "d": "2026-11-20",
+   "equity": 1057646,
+   "pnl": 57646,
+   "retPct": 0.0576,
+   "open": 9
+  },
+  {
+   "d": "2026-11-23",
+   "equity": 1026485,
+   "pnl": 26485,
+   "retPct": 0.0265,
+   "open": 9
+  },
+  {
+   "d": "2026-11-24",
+   "equity": 1033599,
+   "pnl": 33599,
+   "retPct": 0.0336,
+   "open": 9
+  },
+  {
+   "d": "2026-11-25",
+   "equity": 1036901,
+   "pnl": 36901,
+   "retPct": 0.0369,
+   "open": 10
+  },
+  {
+   "d": "2026-11-26",
+   "equity": 1036717,
+   "pnl": 36717,
+   "retPct": 0.0367,
+   "open": 10
+  },
+  {
+   "d": "2026-11-27",
+   "equity": 1032843,
+   "pnl": 32843,
+   "retPct": 0.0328,
+   "open": 7
+  },
+  {
+   "d": "2026-11-30",
+   "equity": 1041382,
+   "pnl": 41382,
+   "retPct": 0.0414,
+   "open": 7
+  },
+  {
+   "d": "2026-12-01",
+   "equity": 1025267,
+   "pnl": 25267,
+   "retPct": 0.0253,
+   "open": 7
+  },
+  {
+   "d": "2026-12-02",
+   "equity": 1033790,
+   "pnl": 33790,
+   "retPct": 0.0338,
+   "open": 7
+  },
+  {
+   "d": "2026-12-03",
+   "equity": 1038481,
+   "pnl": 38481,
+   "retPct": 0.0385,
+   "open": 7
+  },
+  {
+   "d": "2026-12-04",
+   "equity": 1059237,
+   "pnl": 59237,
+   "retPct": 0.0592,
+   "open": 7
+  },
+  {
+   "d": "2026-12-07",
+   "equity": 1072153,
+   "pnl": 72153,
+   "retPct": 0.0722,
+   "open": 7
+  },
+  {
+   "d": "2026-12-08",
+   "equity": 1068354,
+   "pnl": 68354,
+   "retPct": 0.0684,
+   "open": 7
+  },
+  {
+   "d": "2026-12-09",
+   "equity": 1066835,
+   "pnl": 66835,
+   "retPct": 0.0668,
+   "open": 6
+  },
+  {
+   "d": "2026-12-10",
+   "equity": 1075063,
+   "pnl": 75063,
+   "retPct": 0.0751,
+   "open": 7
+  },
+  {
+   "d": "2026-12-11",
+   "equity": 1078164,
+   "pnl": 78164,
+   "retPct": 0.0782,
+   "open": 8
+  },
+  {
+   "d": "2026-12-14",
+   "equity": 1098692,
+   "pnl": 98692,
+   "retPct": 0.0987,
+   "open": 9
+  },
+  {
+   "d": "2026-12-15",
+   "equity": 1100034,
+   "pnl": 100034,
+   "retPct": 0.1,
+   "open": 9
+  },
+  {
+   "d": "2026-12-16",
+   "equity": 1096634,
+   "pnl": 96634,
+   "retPct": 0.0966,
+   "open": 7
+  },
+  {
+   "d": "2026-12-17",
+   "equity": 1114662,
+   "pnl": 114662,
+   "retPct": 0.1147,
+   "open": 8
+  },
+  {
+   "d": "2026-12-18",
+   "equity": 1111407,
+   "pnl": 111407,
+   "retPct": 0.1114,
+   "open": 10
+  }
+ ],
+ "trades": [
+  {
+   "id": "p1",
+   "date": "2026-10-28",
+   "symbol": "sz399006",
+   "name": "创业板指",
+   "dir": -1,
+   "state": "closed",
+   "entry": 2634.76,
+   "stop": 2634.76,
+   "stopDist": 0.08,
+   "exitDate": "2026-11-27",
+   "exitClose": 2443.96,
+   "realizedPnl": 6210,
+   "holdDays": 30,
+   "thesis": "鹰派暂停≠宽松，反弹难以持续",
+   "rule": "到期不高于 2634.76 即成立"
+  },
+  {
+   "id": "p2",
+   "date": "2026-11-06",
+   "symbol": "usNVDA",
+   "name": "英伟达",
+   "dir": -1,
+   "state": "closed",
+   "entry": 186.64,
+   "stop": 186.64,
+   "stopDist": 0.08,
+   "exitDate": "2026-12-16",
+   "exitClose": 123.28,
+   "realizedPnl": 35044,
+   "holdDays": 40,
+   "thesis": "AI 硬件难言见底，期间会出现更便宜的价格",
+   "rule": "窗口内最低收盘低于 186.64 即成立"
+  },
+  {
+   "id": "p3",
+   "date": "2026-11-09",
+   "symbol": "hf_OIL",
+   "name": "原油",
+   "dir": -1,
+   "state": "open",
+   "entry": 92.26,
+   "stop": 100,
+   "stopDist": 0.0839,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "供给过剩压过地缘溢价",
+   "rule": "到期低于 100 即成立"
+  },
+  {
+   "id": "p4",
+   "date": "2026-11-10",
+   "symbol": "usNVDA",
+   "name": "英伟达",
+   "dir": -1,
+   "state": "closed",
+   "entry": 168.89,
+   "stop": 184.12,
+   "stopDist": 0.0902,
+   "exitDate": "2026-12-15",
+   "exitClose": 119.22,
+   "realizedPnl": 27372,
+   "holdDays": 35,
+   "thesis": "反弹不能持续，反弹高点不过前高",
+   "rule": "窗口内最低收盘不高于 184.12 即成立"
+  },
+  {
+   "id": "p5",
+   "date": "2026-11-11",
+   "symbol": "usIXIC",
+   "name": "纳斯达克",
+   "dir": -1,
+   "state": "closed",
+   "entry": 25466.19,
+   "stop": 25000,
+   "stopDist": 0.08,
+   "exitDate": "2026-12-09",
+   "exitClose": 24063.38,
+   "realizedPnl": 6653,
+   "holdDays": 28,
+   "thesis": "利率预期不回落，指数守不住 25000",
+   "rule": "窗口内最低收盘低于 25000 即成立"
+  },
+  {
+   "id": "p6",
+   "date": "2026-11-12",
+   "symbol": "usNVDA",
+   "name": "英伟达",
+   "dir": -1,
+   "state": "closed",
+   "entry": 166.19,
+   "stop": 150,
+   "stopDist": 0.0974,
+   "exitDate": "2026-12-11",
+   "exitClose": 127.53,
+   "realizedPnl": 17239,
+   "holdDays": 29,
+   "thesis": "估值压缩未完成，还有一段下跌",
+   "rule": "窗口内最低收盘低于 150 即成立"
+  },
+  {
+   "id": "p7",
+   "date": "2026-11-13",
+   "symbol": "usNVDA",
+   "name": "英伟达",
+   "dir": 1,
+   "state": "closed",
+   "entry": 162.85,
+   "stop": 175,
+   "stopDist": 0.0746,
+   "exitDate": "2026-11-27",
+   "exitClose": 150.49,
+   "realizedPnl": -5460,
+   "holdDays": 14,
+   "thesis": "跌到位了，反弹看 175",
+   "rule": "窗口内最高收盘不低于 175 即成立"
+  },
+  {
+   "id": "p8",
+   "date": "2026-11-15",
+   "symbol": "105.IBIT",
+   "name": "比特币 ETF",
+   "dir": -1,
+   "state": "closed",
+   "entry": 35.36,
+   "stop": 36,
+   "stopDist": 0.08,
+   "exitDate": "2026-11-27",
+   "exitClose": 33.86,
+   "realizedPnl": 3928,
+   "holdDays": 9,
+   "thesis": "加密情绪转弱，IBIT 跌破 36",
+   "rule": "窗口内最低收盘低于 36 即成立（2026-11-18 首次收盘 35.36 < 36 触发入场）"
+  },
+  {
+   "id": "p9",
+   "date": "2026-11-16",
+   "symbol": "hkHSTECH",
+   "name": "恒生科技",
+   "dir": 1,
+   "state": "closed",
+   "entry": 3801.64,
+   "stop": 4200,
+   "stopDist": 0.1048,
+   "exitDate": "2026-12-16",
+   "exitClose": 3556.93,
+   "realizedPnl": -4262,
+   "holdDays": 30,
+   "thesis": "极度悲观点已现：两年 1% 分位叠加券商上调评级，一",
+   "rule": "到期不低于 4200 即成立（自动折算）"
+  },
+  {
+   "id": "p10",
+   "date": "2026-11-25",
+   "symbol": "usXBI",
+   "name": "生物科技 ETF XBI",
+   "dir": 1,
+   "state": "closed",
+   "entry": 156.6,
+   "stop": 170,
+   "stopDist": 0.0856,
+   "exitDate": "2026-12-16",
+   "exitClose": 156.5,
+   "realizedPnl": 378,
+   "holdDays": 21,
+   "thesis": "加息落地前最坏消息已被定价：一个月内 XBI 将站上",
+   "rule": "到期不低于 170 即成立（自动折算）"
+  },
+  {
+   "id": "p11",
+   "date": "2026-12-10",
+   "symbol": "usRKLB",
+   "name": "Rocket Lab",
+   "dir": 1,
+   "state": "open",
+   "entry": 56.67,
+   "stop": 62,
+   "stopDist": 0.0941,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "太空经济的分化是结构性的：2027年3月上旬前Roc",
+   "rule": "到期不低于 62 即成立（自动折算）"
+  },
+  {
+   "id": "p12",
+   "date": "2026-12-11",
+   "symbol": "usLMT",
+   "name": "洛克希德",
+   "dir": -1,
+   "state": "closed",
+   "entry": 610.34,
+   "stop": 600,
+   "stopDist": 0.08,
+   "exitDate": "2026-12-18",
+   "exitClose": 601.16,
+   "realizedPnl": 915,
+   "holdDays": 7,
+   "thesis": "防务订单救不了分母：即便日本五年 65–70 万亿日",
+   "rule": "到期低于 600 即成立（自动折算）"
+  },
+  {
+   "id": "p13",
+   "date": "2026-12-13",
+   "symbol": "100.SPX",
+   "name": "标普 500",
+   "dir": 1,
+   "state": "open",
+   "entry": 7066.17,
+   "stop": 6858.47,
+   "stopDist": 0.08,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断",
+   "rule": "到期不低于 6858.47 即成立（自动折算）"
+  },
+  {
+   "id": "p14",
+   "date": "2026-12-14",
+   "symbol": "hf_HG",
+   "name": "COMEX 铜",
+   "dir": 1,
+   "state": "open",
+   "entry": 529.85,
+   "stop": 530.2,
+   "stopDist": 0.08,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，",
+   "rule": "到期不低于 530.2 即成立（自动折算）"
+  },
+  {
+   "id": "p15",
+   "date": "2026-12-15",
+   "symbol": "usCEG",
+   "name": "星座能源 CEG",
+   "dir": 1,
+   "state": "open",
+   "entry": 242.28,
+   "stop": 220,
+   "stopDist": 0.092,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "「油价跌＝能源全跌」是叙事不是估值：至 2026-1",
+   "rule": "到期不低于 220 即成立（自动折算）"
+  },
+  {
+   "id": "p16",
+   "date": "2026-12-16",
+   "symbol": "usFSLR",
+   "name": "第一太阳能 FSLR",
+   "dir": 1,
+   "state": "open",
+   "entry": 140.54,
+   "stop": 130,
+   "stopDist": 0.075,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "光伏出清未完成，但坏消息已打进价格：到2026-12",
+   "rule": "到期不低于 130 即成立（自动折算）"
+  },
+  {
+   "id": "p17",
+   "date": "2026-12-17",
+   "symbol": "usCCJ",
+   "name": "卡梅科 CCJ",
+   "dir": 1,
+   "state": "open",
+   "entry": 67.82,
+   "stop": 60,
+   "stopDist": 0.1153,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "电力账最后记在铀上：到 2026-12-24 收盘，",
+   "rule": "到期不低于 60 即成立（自动折算）"
+  },
+  {
+   "id": "p18",
+   "date": "2026-12-18",
+   "symbol": "usMP",
+   "name": "MP 稀土",
+   "dir": 1,
+   "state": "open",
+   "entry": 35.11,
+   "stop": 36,
+   "stopDist": 0.08,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "材料涨价有两个买主，但稀土只有在需求定价时才涨：到 ",
+   "rule": "到期不低于 36 即成立（自动折算）"
+  },
+  {
+   "id": "p19",
+   "date": "2026-12-19",
+   "symbol": "usTSM",
+   "name": "台积电",
+   "dir": 1,
+   "state": "open",
+   "entry": 355.06,
+   "stop": 340,
+   "stopDist": 0.0424,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "成本能转嫁，估值才站得住：到 2026-12-24 ",
+   "rule": "到期不低于 340 即成立（自动折算）"
+  },
+  {
+   "id": "p20",
+   "date": "2026-12-20",
+   "symbol": "usXBI",
+   "name": "生物科技 ETF XBI",
+   "dir": 1,
+   "state": "open",
+   "entry": 158.43,
+   "stop": 150,
+   "stopDist": 0.0532,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "把日历当拐点是上次落空的原因：到 2026-12-2",
+   "rule": "到期不低于 150 即成立（自动折算）"
+  }
+ ]
+}
