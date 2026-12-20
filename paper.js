@@ -22,8 +22,8 @@ window.__PAPER__ = {
   fx: {
     base: 'CNY',
     pair: 'USDCNH',
-    src: '东方财富 133.USDCNH 日线（离岸人民币）',
-    asOf: '2026-12-18',
+    src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
+    asOf: '2026-12-21',
     rates: {
      
           "2026-09-21": 6.6928,
@@ -90,7 +90,8 @@ window.__PAPER__ = {
           "2026-12-15": 6.7067,
           "2026-12-16": 6.7188,
           "2026-12-17": 6.7133,
-          "2026-12-18": 6.7122
+          "2026-12-18": 6.7122,
+          "2026-12-21": 6.7097
     
     }
   },
@@ -238,7 +239,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p3', m: 'druckenmiller', date: '2026-11-09', symbol: 'hf_OIL', name: '原油', dir: -1,
-      entry: 92.26, stop: 100, mark: 88.33, entrySrc: 'sina:2026-11-09',
+      entry: 92.26, stop: 100, mark: 88.32, entrySrc: 'sina:2026-11-09',
       thesis: '供给过剩压过地缘溢价', ruleText: '到期低于 100 即成立'
     },
     {
@@ -293,7 +294,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p14', m: 'rogers', date: '2026-12-14', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 529.85, stop: 530.2, mark: 546.28, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
+      entry: 529.85, stop: 530.2, mark: 548.89, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
       thesis: '铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，', ruleText: '到期不低于 530.2 即成立（自动折算）'
     },
     {
@@ -325,6 +326,16 @@ window.__PAPER__ = {
       id: 'p20', m: 'wood', date: '2026-12-20', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
       entry: 158.43, stop: 150, mark: 158.43, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
       thesis: '把日历当拐点是上次落空的原因：到 2026-12-2', ruleText: '到期不低于 150 即成立（自动折算）'
+    },
+    {
+      id: 'p21', m: 'jensen', date: '2026-12-21', symbol: 'usNVDA', name: 'usNVDA', dir: 1,
+      entry: 141.22, stop: 130, mark: 141.22, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      thesis: '越界的是权限不是算力：到 2026-12-31 收盘', ruleText: '到期不低于 130 即成立（自动折算）'
+    },
+    {
+      id: 'p22', m: 'dalio', date: '2026-12-21', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
+      entry: 548.55, stop: 520, mark: 548.55, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
+      thesis: '铜价先替 AI 说了句话：到 2026-12-31 ', ruleText: '到期不低于 520 即成立（自动折算）'
     }
   ],
   sources: {
