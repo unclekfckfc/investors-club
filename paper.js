@@ -97,7 +97,7 @@ window.__PAPER__ = {
   // 容量：单笔名义 ≤ advCapPct × 近 20 日日均成交额（本币），防止纸面收益来自无法成交的规模
   liquidity: {
     advCapPct: 0.01,
-    asOf: '2026-12-10',
+    asOf: '2026-12-20',
     symbols: {
         "sz399006": {
             "adv": null,
@@ -105,16 +105,19 @@ window.__PAPER__ = {
             "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
         },
         "usNVDA": {
-            "adv": null,
-            "tradable": true,
-            "note": "无成交额数据，容量未校验"
-        },
-        "hf_OIL": {
-            "adv": 23500459001,
+            "adv": 46894261029,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-10",
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "hf_OIL": {
+            "adv": 23971617922,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
             "src": "新浪全球期货日线（收盘×成交量×合约乘数×1000）"
         },
         "usIXIC": {
@@ -123,9 +126,91 @@ window.__PAPER__ = {
             "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
         },
         "105.IBIT": {
+            "adv": 2548255023,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "hkHSTECH": {
+            "adv": null,
+            "tradable": false,
+            "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
+        },
+        "usXBI": {
+            "adv": 1300220352,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usRKLB": {
+            "adv": 917211870,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usLMT": {
+            "adv": 725025890,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "100.SPX": {
+            "adv": null,
+            "tradable": false,
+            "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
+        },
+        "hf_HG": {
             "adv": null,
             "tradable": true,
             "note": "无成交额数据，容量未校验"
+        },
+        "usCEG": {
+            "adv": 1082722592,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usFSLR": {
+            "adv": 378845533,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usCCJ": {
+            "adv": 209938412,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usMP": {
+            "adv": 256546882,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usTSM": {
+            "adv": 5726935298,
+            "ccy": "USD",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-18",
+            "src": "腾讯日线（收盘×成交量）"
         }
     }
   },
@@ -178,8 +263,68 @@ window.__PAPER__ = {
     },
     {
       id: 'p8', m: 'soros', date: '2026-11-15', symbol: '105.IBIT', name: '比特币 ETF', dir: -1,
-      entry: null, stop: 36, mark: null, waiting: true,
-      thesis: '加密情绪转弱，IBIT 跌破 36', ruleText: '窗口内最低收盘低于 36 即成立（from 2026-11-16 入场）'
+      entry: 35.36, stop: 36, mark: 25.82, entryDate: '2026-11-18', entrySrc: 'tencent:2026-11-18',
+      thesis: '加密情绪转弱，IBIT 跌破 36', ruleText: '窗口内最低收盘低于 36 即成立（2026-11-18 首次收盘 35.36 < 36 触发入场）'
+    },
+    {
+      id: 'p9', m: 'templeton', date: '2026-11-16', symbol: 'hkHSTECH', name: '恒生科技', dir: 1,
+      entry: 3801.64, stop: 4200, mark: 3552.74, entryDate: '2026-11-16', entrySrc: 'tencent:2026-11-16',
+      thesis: '极度悲观点已现：两年 1% 分位叠加券商上调评级，一', ruleText: '到期不低于 4200 即成立（自动折算）'
+    },
+    {
+      id: 'p10', m: 'wood', date: '2026-11-25', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
+      entry: 156.6, stop: 170, mark: 158.43, entryDate: '2026-11-25', entrySrc: 'tencent:2026-11-25',
+      thesis: '加息落地前最坏消息已被定价：一个月内 XBI 将站上', ruleText: '到期不低于 170 即成立（自动折算）'
+    },
+    {
+      id: 'p11', m: 'musk', date: '2026-12-10', symbol: 'usRKLB', name: 'Rocket Lab', dir: 1,
+      entry: 56.67, stop: 62, mark: 59.93, entryDate: '2026-12-10', entrySrc: 'tencent:2026-12-10',
+      thesis: '太空经济的分化是结构性的：2027年3月上旬前Roc', ruleText: '到期不低于 62 即成立（自动折算）'
+    },
+    {
+      id: 'p12', m: 'oneill', date: '2026-12-11', symbol: 'usLMT', name: '洛克希德', dir: -1,
+      entry: 610.34, stop: 600, mark: 601.16, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
+      thesis: '防务订单救不了分母：即便日本五年 65–70 万亿日', ruleText: '到期低于 600 即成立（自动折算）'
+    },
+    {
+      id: 'p13', m: 'kahneman', date: '2026-12-13', symbol: '100.SPX', name: '标普 500', dir: 1,
+      entry: 7066.17, stop: 6858.47, mark: 7301.33, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
+      thesis: '「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断', ruleText: '到期不低于 6858.47 即成立（自动折算）'
+    },
+    {
+      id: 'p14', m: 'rogers', date: '2026-12-14', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
+      entry: 529.85, stop: 530.2, mark: 546.28, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
+      thesis: '铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，', ruleText: '到期不低于 530.2 即成立（自动折算）'
+    },
+    {
+      id: 'p15', m: 'soros', date: '2026-12-15', symbol: 'usCEG', name: '星座能源 CEG', dir: 1,
+      entry: 242.28, stop: 220, mark: 273.67, entryDate: '2026-12-15', entrySrc: 'tencent:2026-12-15',
+      thesis: '「油价跌＝能源全跌」是叙事不是估值：至 2026-1', ruleText: '到期不低于 220 即成立（自动折算）'
+    },
+    {
+      id: 'p16', m: 'soros', date: '2026-12-16', symbol: 'usFSLR', name: '第一太阳能 FSLR', dir: 1,
+      entry: 140.54, stop: 130, mark: 149.51, entryDate: '2026-12-16', entrySrc: 'tencent:2026-12-16',
+      thesis: '光伏出清未完成，但坏消息已打进价格：到2026-12', ruleText: '到期不低于 130 即成立（自动折算）'
+    },
+    {
+      id: 'p17', m: 'rickover', date: '2026-12-17', symbol: 'usCCJ', name: '卡梅科 CCJ', dir: 1,
+      entry: 67.82, stop: 60, mark: 67.8, entryDate: '2026-12-17', entrySrc: 'tencent:2026-12-17',
+      thesis: '电力账最后记在铀上：到 2026-12-24 收盘，', ruleText: '到期不低于 60 即成立（自动折算）'
+    },
+    {
+      id: 'p18', m: 'dalio', date: '2026-12-18', symbol: 'usMP', name: 'MP 稀土', dir: 1,
+      entry: 35.11, stop: 36, mark: 35.11, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      thesis: '材料涨价有两个买主，但稀土只有在需求定价时才涨：到 ', ruleText: '到期不低于 36 即成立（自动折算）'
+    },
+    {
+      id: 'p19', m: 'jensen', date: '2026-12-19', symbol: 'usTSM', name: '台积电', dir: 1,
+      entry: 355.06, stop: 340, mark: 355.06, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      thesis: '成本能转嫁，估值才站得住：到 2026-12-24 ', ruleText: '到期不低于 340 即成立（自动折算）'
+    },
+    {
+      id: 'p20', m: 'wood', date: '2026-12-20', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
+      entry: 158.43, stop: 150, mark: 158.43, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      thesis: '把日历当拐点是上次落空的原因：到 2026-12-2', ruleText: '到期不低于 150 即成立（自动折算）'
     }
   ],
   sources: {
