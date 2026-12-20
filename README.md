@@ -6,6 +6,8 @@
 
 在线浏览：<https://unclekfckfc.github.io/investors-club/ledger.html>
 
+> **English**: Open Forecast Ledger is a daily-updated, CC BY 4.0 dataset of dated investment claims, each with machine-checkable criteria (symbol / operator / threshold / window). Claims are auto-settled the day after the due date against public market data; verdicts and evidence are kept on record and never rewritten. Browse `ledger.html` · Datasheet `DATASET.md` · Download `ledger.json` / `ledger.csv`.
+
 ## 数据文件
 
 | 文件 | 说明 |
@@ -15,7 +17,8 @@
 | `ledger.schema.json` | JSON Schema（draft-07），可校验你的解析脚本 |
 | `ledger-by-author.json` | 按作者 / 按到期年份的汇总与命中率 |
 | `ledger-history.json` | 每日统计时间线（total / decided / hit / miss / hitRate） |
-| `ledger-qc.json` | 数据质量报告（5 项检查 + `warnings` 逾期未结算告警；当前 5 项全过，含 1 条逾期告警） |
+| `paper-history.json` | 纸面组合逐日净值（days / stats / trades）：账本判断按规则折算模拟仓位，含成本与汇率，仅模拟非投资建议 |
+| `ledger-qc.json` | 数据质量报告（5 项检查 + `warnings` 逾期未结算告警，以文件实时内容为准） |
 | `ledger-feed.xml` | 结算动态 RSS（到期判断的命中/落空与依据） |
 
 ## 站点其它页面
