@@ -7,11 +7,11 @@
  "days": [
   {
    "date": "2026-12-20",
-   "total": 24,
+   "total": 25,
    "decided": 12,
    "hit": 7,
    "miss": 5,
-   "pending": 11,
+   "pending": 12,
    "due": 1,
    "hitRate": 0.583
   }
