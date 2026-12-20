@@ -2,19 +2,58 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-20",
- "asOf": "2026-12-20",
+ "generatedAt": "2026-12-21",
+ "asOf": "2026-12-21",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
   "total": 25,
-  "decided": 12,
+  "decided": 13,
   "hit": 7,
-  "miss": 5,
+  "miss": 6,
   "pending": 12,
-  "due": 1,
-  "hitRate": 0.583
+  "due": 0,
+  "hitRate": 0.538,
+  "calibration": {
+   "nConf": 3,
+   "brier": 0.36,
+   "buckets": [
+    {
+     "range": "0.5–0.6",
+     "n": 0,
+     "meanConf": null,
+     "hitRate": null
+    },
+    {
+     "range": "0.6–0.7",
+     "n": 3,
+     "meanConf": 0.6,
+     "hitRate": 0
+    },
+    {
+     "range": "0.7–0.8",
+     "n": 0,
+     "meanConf": null,
+     "hitRate": null
+    },
+    {
+     "range": "0.8–0.9",
+     "n": 0,
+     "meanConf": null,
+     "hitRate": null
+    }
+   ],
+   "windowShort": {
+    "n": 10,
+    "hitRate": 0.4
+   },
+   "windowLong": {
+    "n": 3,
+    "hitRate": 1
+   },
+   "note": "Brier = (conf − 结果)² 的均值（hit=1 / miss=0），越低越好；仅统计携带 conf 的已结算条目。窗口 = due − date 天数，≤30 天为短窗口。"
+  }
  },
  "fields": {
   "id": "条目编号（作者-日期-序号）",
@@ -150,13 +189,12 @@
    "date": "2026-11-10",
    "due": "2026-11-24",
    "claim": "这不是熊市反弹而是新一轮行情起点:两周内Wind电路板指数将突破本轮反弹高点、继续上行",
-   "status": "due",
-   "verdict": "2026-11-24 到期：Wind 电路板指数无公开可查口径，本机行情池无对应标的，无法核验，按纪律改记 due（据本机 check-verdict 人工复核）",
+   "status": "miss",
+   "verdict": "2026-11-24 结算（人工口径，2026-12-20 复核）：据申万宏源研究官网指数 API，申万三级「印制电路板」指数（850822）前高为 2026-10-13 收盘 16815.24（10-13 至 11-10 窗口最高收盘），判定日 2026-11-24 收盘 10579.48 < 16815.24，突破不成立 → 落空。存证：backups/verdicts/oneill-2026-11-10-08-sw850822.json 与同名 .png（官网 API 响应截图）。东财 PCB 板块 BK1340 已定位但 kline 接口当日被拦，故用口径允许的第二备用源申万指数。",
    "criteria": {
     "type": "manual",
     "text": "数据源：Wind 终端（备用：申万印制电路板指数或东方财富 PCB 板块）；指标：区间最高收盘；口径：前高取 2026-10-13 至 2026-11-10 的区间最高收盘，判定日收盘高于前高视为突破；判定日 2026-11-24 收盘后，须截图存档 backups/verdicts/ 并在 verdict 写明日期与点位。"
-   },
-   "unverifiable": true
+   }
   },
   {
    "id": "druckenmiller-2026-11-10-09",
