@@ -27,7 +27,7 @@
     '  --bg:#f7f2e7; --bg2:#efe7d6;',
     '  --panel:#fffdf8; --panel2:#f7f1e3; --panel3:#ede4ce;',
     '  --card:#fffdf8; --line:#d8cbb0;',
-    '  --cream:#2b2418; --muted:#6f6452;',
+    '  --cream:#2b2418; --text:#2b2418; --muted:#6f6452;',
     '  --gold:#9a6f12; --brass:#8a682c; --brass2:#9b7a3c; --brass3:#5d4213;',
     '  --wood:#b08a5f; --wood2:#8f7245; --wood3:#dccdb0;',
     '  --up:#2f7d52; --dn:#b3452e; --green:#2f7d52; --red:#b3452e; --blue:#3b6fa0;',
