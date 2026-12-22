@@ -16,6 +16,7 @@
 - [2026 年度对账榜 · Annual leaderboard](https://unclekfckfc.github.io/investors-club/annual.html): 2026 season — per-author record + the year's misses
 - [投资大师预测准不准 · Accuracy](https://unclekfckfc.github.io/investors-club/accuracy.html): the settled ledger — 13 settled, 7 hits / 6 misses (54%)
 - [黄金 4000 美元案例 · Case: Gold 4000](https://unclekfckfc.github.io/investors-club/case-gold-4000.html): same day, same due date — one hit, one miss
+- [怎样做一份判断台账 · How-to](https://unclekfckfc.github.io/investors-club/how-to-ledger.html): the 5 fields + downloadable template
 - [English one-pager](https://unclekfckfc.github.io/investors-club/en.html): the same dataset in one English page
 - Per-author pages: 13 pages `author-<id>.html` (e.g. [author-dalio.html](https://unclekfckfc.github.io/investors-club/author-dalio.html)) — one author's claims, verdicts and hit rate
 
