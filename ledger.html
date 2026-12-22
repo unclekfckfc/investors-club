@@ -115,6 +115,7 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 </tbody></table>
 
 <h2>条目</h2>
+<div style="margin:8px 0 0"><input id="lq" type="search" placeholder="筛选：作者 / 标的 / 关键词…" style="width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:13px"><span class="muted" id="lqCount" style="margin-left:8px;font-size:12px"></span></div>
 <table class="t-main"><thead><tr><th>发布</th><th>作者</th><th>判断</th><th>到期</th><th>结果</th></tr></thead><tbody>
 <tr id="e-soros-2026-12-22-29"><td class="d">2026-12-22</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">自动化是叙事，但价格先动：到 2027-01-15，汇川技术（sz300124）不会跌破 50 元（12-21 收 57.36，近一年低点 49.07）</td><td class="d">2027-01-15</td><td><span class="bd pend">待验证</span></td></tr>
 <tr id="e-welch-2026-12-22-28"><td class="d">2026-12-22</td><td><a href="#a-welch" style="color:inherit;text-decoration:none">杰克·韦尔奇</a></td><td class="c">减重的账最后记在自动化上：到 2026-12-29 收盘，罗克韦尔（usROK）不会跌破 370 美元（12-21 收 398.02）</td><td class="d">2026-12-29</td><td><span class="bd pend">待验证</span></td></tr>
@@ -191,6 +192,16 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
       setTimeout(function () { b.textContent = '复制 BibTeX'; }, 1500);
     });
   });
+})();
+(function () {
+  var q = document.getElementById('lq'); if (!q) return;
+  var rows = [].slice.call(document.querySelectorAll('.t-main tbody tr'));
+  function run() {
+    var v = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) { var hit = !v || r.textContent.toLowerCase().indexOf(v) >= 0; r.style.display = hit ? '' : 'none'; if (hit) n++; });
+    var c = document.getElementById('lqCount'); if (c) c.textContent = v ? (n + ' / ' + rows.length) : '';
+  }
+  q.addEventListener('input', run);
 })();
 </script>
 </body></html>
