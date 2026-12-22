@@ -1,22 +1,22 @@
 {
  "name": "传奇投资大师俱乐部 · 纸面组合净值（Paper Portfolio NAV）",
- "asOf": "2026-12-21",
+ "asOf": "2026-12-22",
  "capital": 1000000,
  "note": "由 paper.js 的同一套规则逐日重算，且每条仓位在判断到期日按收盘平仓（与账本结算同步）：单笔风险 2%、四层敞口上限、双边滑点 5bp + 年化 3% 融资、美元资产按当日 USDCNH 折算；基准为创业板指。仅模拟，不构成投资建议。",
  "stats": {
   "start": "2026-10-28",
-  "end": "2026-12-21",
-  "nDays": 39,
+  "end": "2026-12-22",
+  "nDays": 40,
   "startEquity": 1000000,
-  "endEquity": 1110267,
-  "totalReturnPct": 11.03,
-  "maxDrawdownPct": 3.05,
-  "sharpe": 4.41,
-  "winDaysPct": 63.16,
-  "benchmarkPct": -10.23,
-  "excessPct": 21.26,
-  "closedCount": 10,
-  "openCount": 14
+  "endEquity": 1104637,
+  "totalReturnPct": 10.46,
+  "maxDrawdownPct": 3.06,
+  "sharpe": 4.11,
+  "winDaysPct": 61.54,
+  "benchmarkPct": -13.28,
+  "excessPct": 23.74,
+  "closedCount": 11,
+  "openCount": 13
  },
  "days": [
   {
@@ -70,226 +70,233 @@
   },
   {
    "d": "2026-11-06",
-   "equity": 1015803,
-   "pnl": 15803,
-   "retPct": 0.0158,
+   "equity": 1015401,
+   "pnl": 15401,
+   "retPct": 0.0154,
    "open": 2
   },
   {
    "d": "2026-11-09",
-   "equity": 1021862,
-   "pnl": 21862,
-   "retPct": 0.0219,
+   "equity": 1021546,
+   "pnl": 21546,
+   "retPct": 0.0215,
    "open": 3
   },
   {
    "d": "2026-11-10",
-   "equity": 1020793,
-   "pnl": 20793,
-   "retPct": 0.0208,
+   "equity": 1020413,
+   "pnl": 20413,
+   "retPct": 0.0204,
    "open": 4
   },
   {
    "d": "2026-11-11",
-   "equity": 1007472,
-   "pnl": 7472,
-   "retPct": 0.0075,
+   "equity": 1007104,
+   "pnl": 7104,
+   "retPct": 0.0071,
    "open": 5
   },
   {
    "d": "2026-11-12",
-   "equity": 1012428,
-   "pnl": 12428,
-   "retPct": 0.0124,
+   "equity": 1012040,
+   "pnl": 12040,
+   "retPct": 0.012,
    "open": 6
   },
   {
    "d": "2026-11-13",
-   "equity": 1016451,
-   "pnl": 16451,
-   "retPct": 0.0165,
+   "equity": 1016286,
+   "pnl": 16286,
+   "retPct": 0.0163,
    "open": 7
   },
   {
    "d": "2026-11-16",
-   "equity": 1032799,
-   "pnl": 32799,
-   "retPct": 0.0328,
+   "equity": 1032641,
+   "pnl": 32641,
+   "retPct": 0.0326,
    "open": 8
   },
   {
    "d": "2026-11-17",
-   "equity": 1031947,
-   "pnl": 31947,
-   "retPct": 0.0319,
+   "equity": 1031789,
+   "pnl": 31789,
+   "retPct": 0.0318,
    "open": 8
   },
   {
    "d": "2026-11-18",
-   "equity": 1032614,
-   "pnl": 32614,
-   "retPct": 0.0326,
+   "equity": 1032462,
+   "pnl": 32462,
+   "retPct": 0.0325,
    "open": 9
   },
   {
    "d": "2026-11-19",
-   "equity": 1034837,
-   "pnl": 34837,
-   "retPct": 0.0348,
+   "equity": 1034692,
+   "pnl": 34692,
+   "retPct": 0.0347,
    "open": 9
   },
   {
    "d": "2026-11-20",
-   "equity": 1057773,
-   "pnl": 57773,
-   "retPct": 0.0578,
+   "equity": 1057646,
+   "pnl": 57646,
+   "retPct": 0.0576,
    "open": 9
   },
   {
    "d": "2026-11-23",
-   "equity": 1026650,
-   "pnl": 26650,
-   "retPct": 0.0267,
+   "equity": 1026485,
+   "pnl": 26485,
+   "retPct": 0.0265,
    "open": 9
   },
   {
    "d": "2026-11-24",
-   "equity": 1033758,
-   "pnl": 33758,
-   "retPct": 0.0338,
+   "equity": 1033599,
+   "pnl": 33599,
+   "retPct": 0.0336,
    "open": 9
   },
   {
    "d": "2026-11-25",
-   "equity": 1037053,
-   "pnl": 37053,
-   "retPct": 0.0371,
-   "open": 10
-  },
-  {
-   "d": "2026-11-26",
-   "equity": 1036869,
-   "pnl": 36869,
+   "equity": 1036901,
+   "pnl": 36901,
    "retPct": 0.0369,
    "open": 10
   },
   {
+   "d": "2026-11-26",
+   "equity": 1036717,
+   "pnl": 36717,
+   "retPct": 0.0367,
+   "open": 10
+  },
+  {
    "d": "2026-11-27",
-   "equity": 1032996,
-   "pnl": 32996,
-   "retPct": 0.033,
+   "equity": 1032843,
+   "pnl": 32843,
+   "retPct": 0.0328,
    "open": 7
   },
   {
    "d": "2026-11-30",
-   "equity": 1041628,
-   "pnl": 41628,
-   "retPct": 0.0416,
+   "equity": 1041382,
+   "pnl": 41382,
+   "retPct": 0.0414,
    "open": 7
   },
   {
    "d": "2026-12-01",
-   "equity": 1025526,
-   "pnl": 25526,
-   "retPct": 0.0255,
+   "equity": 1025267,
+   "pnl": 25267,
+   "retPct": 0.0253,
    "open": 7
   },
   {
    "d": "2026-12-02",
-   "equity": 1033690,
-   "pnl": 33690,
-   "retPct": 0.0337,
+   "equity": 1033790,
+   "pnl": 33790,
+   "retPct": 0.0338,
    "open": 7
   },
   {
    "d": "2026-12-03",
-   "equity": 1038382,
-   "pnl": 38382,
-   "retPct": 0.0384,
+   "equity": 1038481,
+   "pnl": 38481,
+   "retPct": 0.0385,
    "open": 7
   },
   {
    "d": "2026-12-04",
-   "equity": 1059137,
-   "pnl": 59137,
-   "retPct": 0.0591,
+   "equity": 1059237,
+   "pnl": 59237,
+   "retPct": 0.0592,
    "open": 7
   },
   {
    "d": "2026-12-07",
-   "equity": 1072054,
-   "pnl": 72054,
-   "retPct": 0.0721,
+   "equity": 1072153,
+   "pnl": 72153,
+   "retPct": 0.0722,
    "open": 7
   },
   {
    "d": "2026-12-08",
-   "equity": 1068254,
-   "pnl": 68254,
-   "retPct": 0.0683,
+   "equity": 1068354,
+   "pnl": 68354,
+   "retPct": 0.0684,
    "open": 7
   },
   {
    "d": "2026-12-09",
-   "equity": 1066736,
-   "pnl": 66736,
-   "retPct": 0.0667,
+   "equity": 1066835,
+   "pnl": 66835,
+   "retPct": 0.0668,
    "open": 6
   },
   {
    "d": "2026-12-10",
-   "equity": 1074963,
-   "pnl": 74963,
-   "retPct": 0.075,
+   "equity": 1075063,
+   "pnl": 75063,
+   "retPct": 0.0751,
    "open": 7
   },
   {
    "d": "2026-12-11",
-   "equity": 1078065,
-   "pnl": 78065,
-   "retPct": 0.0781,
+   "equity": 1078164,
+   "pnl": 78164,
+   "retPct": 0.0782,
    "open": 8
   },
   {
    "d": "2026-12-14",
-   "equity": 1098593,
-   "pnl": 98593,
-   "retPct": 0.0986,
+   "equity": 1098692,
+   "pnl": 98692,
+   "retPct": 0.0987,
    "open": 9
   },
   {
    "d": "2026-12-15",
-   "equity": 1099934,
-   "pnl": 99934,
-   "retPct": 0.0999,
+   "equity": 1100034,
+   "pnl": 100034,
+   "retPct": 0.1,
    "open": 9
   },
   {
    "d": "2026-12-16",
-   "equity": 1096535,
-   "pnl": 96535,
-   "retPct": 0.0965,
+   "equity": 1096634,
+   "pnl": 96634,
+   "retPct": 0.0966,
    "open": 7
   },
   {
    "d": "2026-12-17",
-   "equity": 1114563,
-   "pnl": 114563,
-   "retPct": 0.1146,
+   "equity": 1114662,
+   "pnl": 114662,
+   "retPct": 0.1147,
    "open": 8
   },
   {
    "d": "2026-12-18",
-   "equity": 1108978,
-   "pnl": 108978,
-   "retPct": 0.109,
+   "equity": 1109078,
+   "pnl": 109078,
+   "retPct": 0.1091,
    "open": 11
   },
   {
    "d": "2026-12-21",
-   "equity": 1110267,
-   "pnl": 110267,
-   "retPct": 0.1103,
+   "equity": 1110366,
+   "pnl": 110366,
+   "retPct": 0.1104,
+   "open": 13
+  },
+  {
+   "d": "2026-12-22",
+   "equity": 1104637,
+   "pnl": 104637,
+   "retPct": 0.1046,
    "open": 13
   }
  ],
@@ -407,8 +414,8 @@
    "stop": 175,
    "stopDist": 0.0746,
    "exitDate": "2026-11-27",
-   "exitClose": 150.25,
-   "realizedPnl": -5559,
+   "exitClose": 150.49,
+   "realizedPnl": -5460,
    "holdDays": 14,
    "thesis": "跌到位了，反弹看 175",
    "rule": "窗口内最高收盘不低于 175 即成立"
@@ -538,14 +545,14 @@
    "symbol": "usCEG",
    "name": "星座能源 CEG",
    "dir": 1,
-   "state": "open",
+   "state": "closed",
    "entry": 242.28,
    "stop": 220,
    "stopDist": 0.092,
-   "exitDate": null,
-   "exitClose": null,
-   "realizedPnl": null,
-   "holdDays": null,
+   "exitDate": "2026-12-22",
+   "exitClose": 279.81,
+   "realizedPnl": 6680,
+   "holdDays": 7,
    "thesis": "「油价跌＝能源全跌」是叙事不是估值：至 2026-1",
    "rule": "到期不低于 220 即成立（自动折算）"
   },
