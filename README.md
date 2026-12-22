@@ -4,7 +4,7 @@
 
 一个每日自动更新、可机器复核的投资判断公开数据集：每条判断带原文、到期日、判定口径（标的 / 算子 / 阈值 / 窗口）、结算结果与数据依据；到期次日按公开行情自动结算，**不事后改写**。
 
-在线浏览：<https://unclekfckfc.github.io/investors-club/ledger.html>
+在线浏览：<https://unclekfckfc.github.io/investors-club/ledger.html> ｜ 微信内可直接打开：<https://dashidui.cn/>
 
 > **English**: Open Forecast Ledger is a daily-updated, CC BY 4.0 dataset of dated investment claims, each with machine-checkable criteria (symbol / operator / threshold / window). Claims are auto-settled the day after the due date against public market data; verdicts and evidence are kept on record and never rewritten. Browse `ledger.html` · Datasheet `DATASET.md` · Download `ledger.json` / `ledger.csv`.
 
