@@ -36,6 +36,8 @@
 | `ledger.html` | 公开判断台账（数据集落地页） |
 | `cooperation.html` | 合作与数据使用 |
 | `wrong.html` | 我们错了什么（2026 Q4 错题本） |
+| `en.html` | English one-pager（英文摘要页） |
+| `author-<id>.html` | 作者页 ×13：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
 
 ## 数据说明与引用
 
