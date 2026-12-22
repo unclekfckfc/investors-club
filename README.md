@@ -40,6 +40,7 @@
 | `pro.html` | 会员订阅（¥19/月：周报 + 数据包 + 定制导出） |
 | `member/weekly-latest.md` | 会员周报（本周结算 / 下周到期 / 累计） |
 | `annual.html` | 2026 年度对账榜（大师战绩 + 年度错题） |
+| `accuracy.html` | 搜索着陆页：投资大师预测准不准？（口径 + 总账 + 样本边界） |
 | `member/2026-12/` | 会员月度快照包（ledger 全量快照 + 复算说明） |
 | `author-<id>.html` | 作者页 ×13：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
 
