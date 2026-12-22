@@ -33,6 +33,9 @@
 | `club.html` | 完整版（全部视图） |
 | `archive.html` | 往期全部，自带搜索 |
 | `feed.xml` | RSS 订阅 |
+| `ledger.html` | 公开判断台账（数据集落地页） |
+| `cooperation.html` | 合作与数据使用 |
+| `wrong.html` | 我们错了什么（2026 Q4 错题本） |
 
 ## 数据说明与引用
 
