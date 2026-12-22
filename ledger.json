@@ -9,15 +9,15 @@
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
   "total": 29,
-  "decided": 13,
-  "hit": 7,
+  "decided": 14,
+  "hit": 8,
   "miss": 6,
-  "pending": 16,
+  "pending": 15,
   "due": 0,
-  "hitRate": 0.538,
+  "hitRate": 0.571,
   "calibration": {
-   "nConf": 3,
-   "brier": 0.36,
+   "nConf": 4,
+   "brier": 0.31,
    "buckets": [
     {
      "range": "0.5–0.6",
@@ -27,9 +27,9 @@
     },
     {
      "range": "0.6–0.7",
-     "n": 3,
+     "n": 4,
      "meanConf": 0.6,
-     "hitRate": 0
+     "hitRate": 0.25
     },
     {
      "range": "0.7–0.8",
@@ -45,8 +45,8 @@
     }
    ],
    "windowShort": {
-    "n": 10,
-    "hitRate": 0.4
+    "n": 11,
+    "hitRate": 0.455
    },
    "windowLong": {
     "n": 3,
@@ -465,8 +465,8 @@
    "date": "2026-12-15",
    "due": "2026-12-22",
    "claim": "「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.93）",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2026-12-23 usCEG 报 279.81，>= 220 成立（口径：星座能源（纳斯达克 CEG，腾讯 usCEG.OQ 日线）；到期日收盘不低于 220 即「叙事差未变成估值破坏」成立；发帖日 2026-12-14 收 235.70，52 周区间 225.93–366.25）",
    "criteria": {
     "type": "rule",
     "symbol": "usCEG",
