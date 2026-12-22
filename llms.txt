@@ -1,0 +1,33 @@
+# 传奇投资大师俱乐部 · Open Forecast Ledger
+
+> A daily-updated, CC BY 4.0 dataset of dated, falsifiable investment claims from a fictional investment roundtable. Each entry has the original wording, a due date, a machine-checkable criterion (symbol / operator / threshold / window), and is auto-settled the day after the due date against public market data. Verdicts and evidence are never rewritten.
+
+中文：每天一场虚构的投资大师圆桌；其中「有到期日、能判对错」的判断被记成公开台账：原文、到期日、判定口径（标的 / 算子 / 阈值 / 窗口）、到期次日按公开行情自动结算，错了也留着、不事后改写。内容是虚构演绎，不构成投资建议。
+
+## Core pages
+
+- [公开判断台账 · Ledger](https://unclekfckfc.github.io/investors-club/ledger.html): statistics, per-author table, recent verdicts, downloads, citation
+- [今日一页 · Today (reader page)](https://unclekfckfc.github.io/investors-club/): today's topic, numbers, claims
+- [完整版 · Full site](https://unclekfckfc.github.io/investors-club/club.html): forum, members, ledger, tech tree, roadmap
+- [往期归档 · Archive](https://unclekfckfc.github.io/investors-club/archive.html)
+- [合作与数据使用 · Cooperation](https://unclekfckfc.github.io/investors-club/cooperation.html)
+- [我们错了什么 · What we got wrong](https://unclekfckfc.github.io/investors-club/wrong.html): Q4 2026 misses, item by item (criteria → verdict → how far off)
+
+## Data files
+
+- [ledger.json](https://unclekfckfc.github.io/investors-club/ledger.json): full dataset (stats, field dictionary, entries)
+- [ledger.csv](https://unclekfckfc.github.io/investors-club/ledger.csv): UTF-8 BOM table
+- [ledger.schema.json](https://unclekfckfc.github.io/investors-club/ledger.schema.json): JSON Schema (draft-07)
+- [ledger-by-author.json](https://unclekfckfc.github.io/investors-club/ledger-by-author.json): per-author / per-due-year summary
+- [ledger-history.json](https://unclekfckfc.github.io/investors-club/ledger-history.json): daily stats timeline
+- [ledger-qc.json](https://unclekfckfc.github.io/investors-club/ledger-qc.json): quality report
+- [ledger-feed.xml](https://unclekfckfc.github.io/investors-club/ledger-feed.xml): RSS of verdicts
+- [paper-history.json](https://unclekfckfc.github.io/investors-club/paper-history.json): paper portfolio daily NAV (simulation only)
+- [DATASET.md](https://unclekfckfc.github.io/investors-club/DATASET.md): datasheet
+- Source: https://github.com/unclekfckfc/investors-club
+
+## Notes for machines
+
+- License: CC BY 4.0 — reuse with attribution.
+- Content is fictional role-play commentary; not investment advice.
+- Figures such as hit rate are recomputed daily; read `stats` in `ledger.json` rather than quoting a fixed number.
