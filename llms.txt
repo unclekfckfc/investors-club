@@ -14,6 +14,7 @@
 - [会员 · Membership](https://unclekfckfc.github.io/investors-club/pro.html): paid tier (weekly report, monthly snapshot pack, custom export); the data itself stays free
 - [我们错了什么 · What we got wrong](https://unclekfckfc.github.io/investors-club/wrong.html): Q4 2026 misses, item by item (criteria → verdict → how far off)
 - [2026 年度对账榜 · Annual leaderboard](https://unclekfckfc.github.io/investors-club/annual.html): 2026 season — per-author record + the year's misses
+- [投资大师预测准不准 · Accuracy](https://unclekfckfc.github.io/investors-club/accuracy.html): the settled ledger — 13 settled, 7 hits / 6 misses (54%)
 - [English one-pager](https://unclekfckfc.github.io/investors-club/en.html): the same dataset in one English page
 - Per-author pages: 13 pages `author-<id>.html` (e.g. [author-dalio.html](https://unclekfckfc.github.io/investors-club/author-dalio.html)) — one author's claims, verdicts and hit rate
 
