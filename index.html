@@ -96,9 +96,9 @@ footer a{color:var(--brass);text-decoration:none}
 }
 </style>
 <script>window.__PH__={"start":"2026-10-28","end":"2026-12-21","nDays":39,"startEquity":1000000,"endEquity":1110267,"totalReturnPct":11.03,"maxDrawdownPct":3.05,"sharpe":4.41,"winDaysPct":63.16,"benchmarkPct":-10.23,"excessPct":21.26,"closedCount":10,"openCount":14};</script></head>
-<body data-build="2026-12-22T173936" data-auto="AUTO|1505">
+<body data-build="2026-12-22T200556" data-auto="AUTO|1505">
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
-<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-22 内容已生成 · 引擎 2026-12-22 17:39 构建</div>
+<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-22 内容已生成 · 引擎 2026-12-22 20:05 构建</div>
 <div class="wrap">
   <div class="top">
     <div class="brand">传奇投资大师俱乐部</div>
@@ -130,6 +130,10 @@ footer a{color:var(--brass);text-decoration:none}
   <div class="kicker">今天的判断</div>
   <div class="card" id="bToday"></div>
   <div id="bSrcLink" style="font-size:11.5px;margin:6px 0 0;color:#7d7160"></div>
+
+  <div class="kicker" id="bRecentK">最近结算</div>
+  <div class="card" id="bRecent"></div>
+  <div id="bRecentLink" style="font-size:11.5px;margin:6px 0 0;color:#7d7160">全部结算与依据：<a href="ledger.html" style="color:var(--brass);text-decoration:none">公开判断台账 →</a></div>
 
   <div class="kicker">账本与接下来</div>
   <div class="card" id="bBook"></div>
@@ -164,7 +168,7 @@ footer a{color:var(--brass);text-decoration:none}
   </footer>
 </div>
 
-<script src="daily-brief.js?v=dbec703b"></script>
+<script src="daily-brief.js?v=62e1b6f5"></script>
 <script src="book.js?v=e36574c3"></script>
 <script src="paper.js?v=cbeaa0a1"></script>
 <script src="future-index.js?v=b80799d6"></script>
@@ -316,6 +320,20 @@ function symName(c){return (SYM&&SYM[c])||c}
   }
   el('bBook').innerHTML=html;
 
+  /* 最近结算：最近 3 条到期结算（错也留着） */
+  var doneR=BOOK.filter(function(x){return x.status==='hit'||x.status==='miss'});
+  doneR.sort(function(a,b){return String(b.due)>String(a.due)?1:-1});
+  if(doneR.length){
+    el('bRecent').innerHTML=doneR.slice(0,3).map(function(x){
+      return '<div class="row"><span class="when">'+esc(x.due)+'</span><span>'
+        +(x.status==='hit'?'<b style="color:var(--up)">命中</b>':'<b style="color:var(--dn)">落空</b>')
+        +' · '+esc(clip(x.claim,30))
+        +(x.verdict?' <span style="color:#7d7160;font-size:11.5px">'+esc(clip(x.verdict,28))+'</span>':'')+'</span></div>';
+    }).join('');
+  }else{
+    el('bRecentK').style.display='none';el('bRecent').style.display='none';el('bRecentLink').style.display='none';
+  }
+
   /* 今天一句话：按日期确定性地从语录池取一条，不随机跳变 */
   var ids=Object.keys(QUOTES);ids.sort();
   var qi=ids.length?((function(){var h=0,str=TODAY;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))%9973;return h%ids.length})()):-1;
@@ -450,6 +468,6 @@ function symName(c){return (SYM&&SYM[c])||c}
   });
 })();
 </script>
-<script>(function(){var PAGE="2026-12-22T173936";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-22T200556";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
