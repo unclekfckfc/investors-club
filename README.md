@@ -6,6 +6,10 @@
 
 在线浏览：<https://unclekfckfc.github.io/investors-club/ledger.html> ｜ 微信内可直接打开：<https://dashidui.cn/>
 
+版本：**v1.0**（2026-12-22）· [Release notes](https://github.com/unclekfckfc/investors-club/releases/tag/v1.0)
+
+机器 / LLM 入口：[llms.txt](https://unclekfckfc.github.io/investors-club/llms.txt)
+
 > **English**: Open Forecast Ledger is a daily-updated, CC BY 4.0 dataset of dated investment claims, each with machine-checkable criteria (symbol / operator / threshold / window). Claims are auto-settled the day after the due date against public market data; verdicts and evidence are kept on record and never rewritten. Browse `ledger.html` · Datasheet `DATASET.md` · Download `ledger.json` / `ledger.csv`.
 
 ## 数据文件
