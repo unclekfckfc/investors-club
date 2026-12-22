@@ -11,6 +11,7 @@
 - [完整版 · Full site](https://unclekfckfc.github.io/investors-club/club.html): forum, members, ledger, tech tree, roadmap
 - [往期归档 · Archive](https://unclekfckfc.github.io/investors-club/archive.html)
 - [合作与数据使用 · Cooperation](https://unclekfckfc.github.io/investors-club/cooperation.html)
+- [会员 · Membership](https://unclekfckfc.github.io/investors-club/pro.html): paid tier (weekly report, monthly snapshot pack, custom export); the data itself stays free
 - [我们错了什么 · What we got wrong](https://unclekfckfc.github.io/investors-club/wrong.html): Q4 2026 misses, item by item (criteria → verdict → how far off)
 - [English one-pager](https://unclekfckfc.github.io/investors-club/en.html): the same dataset in one English page
 - Per-author pages: 13 pages `author-<id>.html` (e.g. [author-dalio.html](https://unclekfckfc.github.io/investors-club/author-dalio.html)) — one author's claims, verdicts and hit rate
