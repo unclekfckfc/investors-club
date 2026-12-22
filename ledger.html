@@ -4,7 +4,7 @@
 <link rel="alternate" type="application/rss+xml" title="公开判断台账 · 结算动态" href="ledger-feed.xml">
 <meta name="description" content="可下载、可引用、可复核的投资判断公开台账：每条带到期日、判定口径与结算依据，由每日构建自动结算。">
 <meta property="og:title" content="公开判断台账 · Open Forecast Ledger">
-<meta property="og:description" content="29 条带到期日与判定口径的投资判断 · 已结算 13 · 命中率 54% · 可下载 ledger.json / CSV。">
+<meta property="og:description" content="29 条带到期日与判定口径的投资判断 · 已结算 14 · 命中率 57% · 可下载 ledger.json / CSV。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://unclekfckfc.github.io/investors-club/ledger.html">
 <meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share-ledger.png">
@@ -45,12 +45,12 @@ footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid va
 </head><body><div class="wrap">
 <h1>公开判断台账<small>OPEN FORECAST LEDGER</small></h1>
 <p class="sub">每一条带到期日、可判定的投资判断：原文 · 判定口径 · 到期日 · 结算结果与数据依据。每日构建自动结算，<b>不事后改写</b>。可下载、可引用、可复核。</p>
-<div class="kpi"><div><b>29</b><span>在账判断</span></div><div><b>13</b><span>已结算</span></div><div><b>7</b><span>命中</span></div><div><b>6</b><span>落空</span></div><div><b>54%</b><span>命中率</span></div><div><b>16</b><span>待验证</span></div></div>
+<div class="kpi"><div><b>29</b><span>在账判断</span></div><div><b>14</b><span>已结算</span></div><div><b>8</b><span>命中</span></div><div><b>6</b><span>落空</span></div><div><b>57%</b><span>命中率</span></div><div><b>15</b><span>待验证</span></div></div>
 <div style="margin:14px 0;padding:11px 14px;background:rgba(90,169,230,.08);border:1px solid rgba(90,169,230,.3);border-radius:10px;font-size:13px;line-height:1.8">📅 每个交易日 <b>08:10</b> 自动结算更新，错了也留着 · <a href="https://unclekfckfc.github.io/investors-club/">看今日大师圆桌 →</a> · <a href="ledger-feed.xml">RSS 订阅结算动态</a> · <a href="https://unclekfckfc.github.io/investors-club/club.html">完整俱乐部（30 大师圆桌 / 科技树 / 模拟组合）→</a></div>
 
 <h2>下载</h2>
 <div class="dl"><a href="ledger.json"><b>ledger.json</b> · 全量结构化数据</a><a href="ledger.csv"><b>ledger.csv</b> · 表格直用</a><a href="ledger.schema.json"><b>ledger.schema.json</b> · JSON Schema</a><a href="ledger-by-author.json"><b>ledger-by-author.json</b> · 按作者汇总</a><a href="ledger-history.json"><b>ledger-history.json</b> · 每日统计时间线</a><a href="paper-history.json"><b>paper-history.json</b> · 纸面净值+仓位流水</a></div>
-<p class="muted">数据每次构建自动重建（最近 2026-12-23）。字段说明写在 JSON 的 <code>fields</code> 里，Schema 可用来校验你的解析脚本。统计时间线自 2026-12-20 起共 4 天（<code>ledger-history.json</code>）。数据质量：5 项检查 · 全部通过（<code>ledger-qc.json</code>）。⚠ 已过到期日未结算 1 条：soros-2026-12-15-20（到期 2026-12-22，状态 pending）——口径见条目，行情源不可达时保持 due。</p>
+<p class="muted">数据每次构建自动重建（最近 2026-12-23）。字段说明写在 JSON 的 <code>fields</code> 里，Schema 可用来校验你的解析脚本。统计时间线自 2026-12-20 起共 4 天（<code>ledger-history.json</code>）。数据质量：5 项检查 · 全部通过（<code>ledger-qc.json</code>）。</p>
 
 <h2>怎么用</h2>
 <div class="two"><div><p><b>做研究</b>：按作者 / 时间 / 赛道切片，研究「专家公开判断」的命中率与偏差——每条都有可复核的原始口径，不是二手转述。</p><p><b>做产品</b>：直接读 <code>ledger.json</code>，做看板、做提醒、做回测对照。</p></div><div><p><b>做校验</b>：<code>criteria</code> 里写着算子、阈值和窗口，任何人拿公开行情都能自己复算一遍。</p><p><b>做引用</b>：见下方 BibTeX。</p></div></div>
@@ -67,13 +67,13 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <li>判定窗口长短（<code>due − date</code>）和命中率有关系吗？</li>
 </ul>
 
-<h2>纸面组合净值</h2><p class="muted">把账本里带规则的判断折算成模拟仓位：自发布日建仓、<b>判断到期日按收盘平仓</b>（与账本结算同步），未到期持仓逐日按收盘估值；单笔风险 2%、四层敞口上限、双边滑点 5bp + 年化 3% 融资、美元资产按当日 USDCNH 折算。起点 2026-10-28（100 万），至 2026-12-21 共 39 个交易日，已平仓 10 笔 / 在持 14 笔。</p><div class="kpi"><div><b>+11.03%</b><span>累计收益（39 日）</span></div><div><b>3.05%</b><span>最大回撤</span></div><div><b>4.41</b><span>夏普（年化）</span></div><div><b>63.16%</b><span>上涨日占比</span></div><div><b>+21.26%</b><span>超额（基准创业板指 -10.23%）</span></div></div><svg viewBox="0 0 600 80" preserveAspectRatio="none" style="width:100%;height:90px;display:block" role="img" aria-label="纸面组合净值曲线"><polyline points="0.0,74.0 15.8,67.6 31.6,62.0 47.4,64.5 63.2,60.8 78.9,69.2 94.7,70.4 110.5,64.8 126.3,61.3 142.1,61.9 157.9,69.6 173.7,66.7 189.5,64.4 205.3,55.0 221.1,55.5 236.8,55.1 252.6,53.8 268.4,40.6 284.2,58.5 300.0,54.5 315.8,52.6 331.6,52.7 347.4,54.9 363.2,49.9 378.9,59.2 394.7,54.5 410.5,51.8 426.3,39.9 442.1,32.4 457.9,34.6 473.7,35.5 489.5,30.8 505.3,29.0 521.1,17.2 536.8,16.4 552.6,18.4 568.4,8.0 584.2,11.2 600.0,10.5" fill="none" stroke="#5aa9e6" stroke-width="2"/></svg><p class="muted">原始逐日数据：<a href="paper-history.json"><code>paper-history.json</code></a>（days / stats / trades，含平仓流水与绩效指标，可下载复算）。样本仅 39 个交易日，夏普与超额不可外推；<b>仅模拟，不构成投资建议</b>。</p><h3 style="margin-top:22px">纸面仓位流水（24 笔）</h3><table class="t-trades"><thead><tr><th>标的</th><th>方向</th><th>建仓日</th><th>入场</th><th>止损</th><th>状态</th><th>平仓</th><th>已实现</th></tr></thead><tbody><tr><td>创业板指</td><td>空</td><td class="d">2026-10-28</td><td class="d">2634.76</td><td class="d">2634.76</td><td>已平仓</td><td class="d">2026-11-27 @ 2443.96</td><td class="d">+6210</td></tr>
+<h2>纸面组合净值</h2><p class="muted">把账本里带规则的判断折算成模拟仓位：自发布日建仓、<b>判断到期日按收盘平仓</b>（与账本结算同步），未到期持仓逐日按收盘估值；单笔风险 2%、四层敞口上限、双边滑点 5bp + 年化 3% 融资、美元资产按当日 USDCNH 折算。起点 2026-10-28（100 万），至 2026-12-22 共 40 个交易日，已平仓 11 笔 / 在持 13 笔。</p><div class="kpi"><div><b>+10.46%</b><span>累计收益（40 日）</span></div><div><b>3.06%</b><span>最大回撤</span></div><div><b>4.11</b><span>夏普（年化）</span></div><div><b>61.54%</b><span>上涨日占比</span></div><div><b>+23.74%</b><span>超额（基准创业板指 -13.28%）</span></div></div><svg viewBox="0 0 600 80" preserveAspectRatio="none" style="width:100%;height:90px;display:block" role="img" aria-label="纸面组合净值曲线"><polyline points="0.0,74.0 15.4,67.6 30.8,62.0 46.2,64.5 61.5,60.8 76.9,69.2 92.3,70.4 107.7,65.0 123.1,61.5 138.5,62.1 153.8,69.8 169.2,66.9 184.6,64.5 200.0,55.1 215.4,55.6 230.8,55.2 246.2,53.9 261.5,40.7 276.9,58.6 292.3,54.6 307.7,52.7 323.1,52.8 338.5,55.0 353.8,50.1 369.2,59.3 384.6,54.4 400.0,51.8 415.4,39.8 430.8,32.4 446.2,34.6 461.5,35.5 476.9,30.7 492.3,29.0 507.7,17.2 523.1,16.4 538.5,18.4 553.8,8.0 569.2,11.2 584.6,10.5 600.0,13.8" fill="none" stroke="#5aa9e6" stroke-width="2"/></svg><p class="muted">原始逐日数据：<a href="paper-history.json"><code>paper-history.json</code></a>（days / stats / trades，含平仓流水与绩效指标，可下载复算）。样本仅 40 个交易日，夏普与超额不可外推；<b>仅模拟，不构成投资建议</b>。</p><h3 style="margin-top:22px">纸面仓位流水（24 笔）</h3><table class="t-trades"><thead><tr><th>标的</th><th>方向</th><th>建仓日</th><th>入场</th><th>止损</th><th>状态</th><th>平仓</th><th>已实现</th></tr></thead><tbody><tr><td>创业板指</td><td>空</td><td class="d">2026-10-28</td><td class="d">2634.76</td><td class="d">2634.76</td><td>已平仓</td><td class="d">2026-11-27 @ 2443.96</td><td class="d">+6210</td></tr>
 <tr><td>英伟达</td><td>空</td><td class="d">2026-11-06</td><td class="d">186.64</td><td class="d">186.64</td><td>已平仓</td><td class="d">2026-12-16 @ 123.28</td><td class="d">+35044</td></tr>
 <tr><td>原油</td><td>空</td><td class="d">2026-11-09</td><td class="d">92.26</td><td class="d">100</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td>英伟达</td><td>空</td><td class="d">2026-11-10</td><td class="d">168.89</td><td class="d">184.12</td><td>已平仓</td><td class="d">2026-12-15 @ 119.22</td><td class="d">+27372</td></tr>
 <tr><td>纳斯达克</td><td>空</td><td class="d">2026-11-11</td><td class="d">25466.19</td><td class="d">25000</td><td>已平仓</td><td class="d">2026-12-09 @ 24063.38</td><td class="d">+6653</td></tr>
 <tr><td>英伟达</td><td>空</td><td class="d">2026-11-12</td><td class="d">166.19</td><td class="d">150</td><td>已平仓</td><td class="d">2026-12-11 @ 127.53</td><td class="d">+17239</td></tr>
-<tr><td>英伟达</td><td>多</td><td class="d">2026-11-13</td><td class="d">162.85</td><td class="d">175</td><td>已平仓</td><td class="d">2026-11-27 @ 150.25</td><td class="d">-5559</td></tr>
+<tr><td>英伟达</td><td>多</td><td class="d">2026-11-13</td><td class="d">162.85</td><td class="d">175</td><td>已平仓</td><td class="d">2026-11-27 @ 150.49</td><td class="d">-5460</td></tr>
 <tr><td>比特币 ETF</td><td>空</td><td class="d">2026-11-15</td><td class="d">35.36</td><td class="d">36</td><td>已平仓</td><td class="d">2026-11-27 @ 33.86</td><td class="d">+3928</td></tr>
 <tr><td>恒生科技</td><td>多</td><td class="d">2026-11-16</td><td class="d">3801.64</td><td class="d">4200</td><td>已平仓</td><td class="d">2026-12-16 @ 3556.93</td><td class="d">-4262</td></tr>
 <tr><td>生物科技 ETF XBI</td><td>多</td><td class="d">2026-11-25</td><td class="d">156.6</td><td class="d">170</td><td>已平仓</td><td class="d">2026-12-16 @ 156.5</td><td class="d">+378</td></tr>
@@ -81,7 +81,7 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <tr><td>洛克希德</td><td>空</td><td class="d">2026-12-11</td><td class="d">610.34</td><td class="d">600</td><td>已平仓</td><td class="d">2026-12-18 @ 601.16</td><td class="d">+835</td></tr>
 <tr><td>标普 500</td><td>多</td><td class="d">2026-12-13</td><td class="d">7066.17</td><td class="d">6858.47</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td>COMEX 铜</td><td>多</td><td class="d">2026-12-14</td><td class="d">529.85</td><td class="d">530.2</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
-<tr><td>星座能源 CEG</td><td>多</td><td class="d">2026-12-15</td><td class="d">242.28</td><td class="d">220</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
+<tr><td>星座能源 CEG</td><td>多</td><td class="d">2026-12-15</td><td class="d">242.28</td><td class="d">220</td><td>已平仓</td><td class="d">2026-12-22 @ 279.81</td><td class="d">+6680</td></tr>
 <tr><td>第一太阳能 FSLR</td><td>多</td><td class="d">2026-12-16</td><td class="d">140.54</td><td class="d">130</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td>卡梅科 CCJ</td><td>多</td><td class="d">2026-12-17</td><td class="d">67.82</td><td class="d">60</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td>MP 稀土</td><td>多</td><td class="d">2026-12-18</td><td class="d">35.11</td><td class="d">36</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
@@ -92,19 +92,20 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <tr><td>usROK</td><td>多</td><td class="d">2026-12-22</td><td class="d">398.02</td><td class="d">370</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td>sz300124</td><td>多</td><td class="d">2026-12-22</td><td class="d">57.76</td><td class="d">50</td><td>在持</td><td class="d">—</td><td class="d">—</td></tr></tbody></table>
 <h2>校准统计</h2>
-<p class="muted">Brier 分 =（自评置信度 − 结果）²的均值，越低越好，0.25 ≈ 硬币；仅统计带 <code>conf</code> 且已结算的 3 条。窗口 = 到期日 − 发布日，≤30 天为短窗口。口径与原始数字见 <code>ledger.json</code> 的 <code>stats.calibration</code>。</p>
-<div class="kpi"><div><b>0.36</b><span>Brier（n=3）</span></div><div><b>40%</b><span>短窗口命中率（n=10）</span></div><div><b>100%</b><span>长窗口命中率（n=3）</span></div></div>
+<p class="muted">Brier 分 =（自评置信度 − 结果）²的均值，越低越好，0.25 ≈ 硬币；仅统计带 <code>conf</code> 且已结算的 4 条。窗口 = 到期日 − 发布日，≤30 天为短窗口。口径与原始数字见 <code>ledger.json</code> 的 <code>stats.calibration</code>。</p>
+<div class="kpi"><div><b>0.31</b><span>Brier（n=4）</span></div><div><b>46%</b><span>短窗口命中率（n=11）</span></div><div><b>100%</b><span>长窗口命中率（n=3）</span></div></div>
 <table><thead><tr><th>自评置信度区间</th><th>条数</th><th>平均 conf</th><th>实际命中率</th></tr></thead><tbody>
 <tr><td class="d">0.5–0.6</td><td class="d">0</td><td class="d">—</td><td class="d">—</td></tr>
-<tr><td class="d">0.6–0.7</td><td class="d">3</td><td class="d">0.6</td><td class="d">0%</td></tr>
+<tr><td class="d">0.6–0.7</td><td class="d">4</td><td class="d">0.6</td><td class="d">25%</td></tr>
 <tr><td class="d">0.7–0.8</td><td class="d">0</td><td class="d">—</td><td class="d">—</td></tr>
 <tr><td class="d">0.8–0.9</td><td class="d">0</td><td class="d">—</td><td class="d">—</td></tr>
 </tbody></table>
-<p class="muted">样本仍小（已结算 13 条），数字随每日结算滚动更新；下结论前先看样本量。</p>
+<p class="muted">样本仍小（已结算 14 条），数字随每日结算滚动更新；下结论前先看样本量。</p>
 
 <h2>最近结算</h2>
 <p class="muted">按到期日倒序，最近 8 条已结算的判断——结果和依据来自到期次日用公开行情的自动判定。</p>
 <table class="t-recent"><thead><tr><th>到期</th><th>作者</th><th>判断与判定依据</th><th>结果</th></tr></thead><tbody>
+<tr><td class="d">2026-12-22</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-23 usCEG 报 279.81，&gt;= 220 成立（口径：星座能源（纳斯达克 CEG，腾讯 usCEG.OQ 日线）；到…</div></td><td><span class="bd hit">命中</span></td></tr>
 <tr><td class="d">2026-12-18</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-19 usLMT 窗口最低 601.16 @ 2026-12-18，&lt; 600 不成立（口径：窗口 2026-12-11 至…</div></td><td><span class="bd miss">落空</span></td></tr>
 <tr><td class="d">2026-12-16</td><td><a href="#a-wood" style="color:inherit;text-decoration:none">凯茜·伍德</a></td><td class="c">加息落地前最坏消息已被定价：一个月内 XBI 将站上 170 美元（自 11-24 收盘…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-17 usXBI 报 156.5，&gt;= 170 不成立</div></td><td><span class="bd miss">落空</span></td></tr>
 <tr><td class="d">2026-12-16</td><td><a href="#a-templeton" style="color:inherit;text-decoration:none">约翰·邓普顿</a></td><td class="c">极度悲观点已现：两年 1% 分位叠加券商上调评级，一个月内恒生科技指数将重回 4200 …<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-17 hkHSTECH 窗口最高 3801.64 @ 2026-11-16，&gt;= 4200 不成立（口径：窗口内任一交易日收…</div></td><td><span class="bd miss">落空</span></td></tr>
@@ -112,7 +113,6 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <tr><td class="d">2026-12-15</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">美联储12月议息落地前,AI硬件这轮反弹将回吐本轮涨幅的一半以上<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-16 usNVDA 窗口最低 119.22 @ 2026-12-15，&lt;= 184.12 成立（口径：本轮高点取 11-06…</div></td><td><span class="bd hit">命中</span></td></tr>
 <tr><td class="d">2026-12-12</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">即便董事会今天留人，一个月内英伟达仍会跌破 150 美元：治理折价不会因为一次投票而消失<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-13 usNVDA 窗口最低 125.53 @ 2026-11-20，&lt; 150 成立（口径：发帖日 11-10 收盘 16…</div></td><td><span class="bd hit">命中</span></td></tr>
 <tr><td class="d">2026-12-09</td><td><a href="#a-druckenmiller" style="color:inherit;text-decoration:none">斯坦利·德鲁肯米勒</a></td><td class="c">四周内(至12月9日)纳斯达克指数将跌破25000点,即自11月10日收盘25065.8…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情（腾讯 usIXIC 日线），窗口 2026-11-11~2026-12-09 内最低收盘 22617.73（2026-11-20），&lt; 25…</div></td><td><span class="bd hit">命中</span></td></tr>
-<tr><td class="d">2026-11-28</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">鹰派暂停≠宽松：流动性边际转向前，低估值资产（中国 AI 硬件）会被继续压制，反弹难以持…<div class="muted" style="font-size:11.5px;margin-top:2px">据公开行情，2026-12-10 sz399006 报 2339.31，&lt;= 2634.76 成立（口径：发帖日 2026-10-28 创业板指收盘 2…</div></td><td><span class="bd hit">命中</span></td></tr>
 </tbody></table>
 
 <h2>条目</h2>
@@ -127,7 +127,7 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <tr id="e-dalio-2026-12-18-23"><td class="d">2026-12-18</td><td><a href="#a-dalio" style="color:inherit;text-decoration:none">瑞·达利欧</a></td><td class="c">材料涨价有两个买主，但稀土只有在需求定价时才涨：到 2026-12-25 收盘，MP稀土（usMP）回到 36 美元上方</td><td class="d">2026-12-25</td><td><span class="bd pend">待验证</span></td></tr>
 <tr id="e-rickover-2026-12-17-22"><td class="d">2026-12-17</td><td><a href="#a-rickover" style="color:inherit;text-decoration:none">海曼·里科弗</a></td><td class="c">电力账最后记在铀上：到 2026-12-24 收盘，卡梅科（usCCJ）不跌破 60 美元（12-16 收 64.29，近一年收盘低点 58.00）</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
 <tr id="e-soros-2026-12-16-21"><td class="d">2026-12-16</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">光伏出清未完成，但坏消息已打进价格：到2026-12-23收盘，第一太阳能（FSLR）不会跌破130美元（12-15收138.19，距52周低点137.59…</td><td class="d">2026-12-23</td><td><span class="bd pend">待验证</span></td></tr>
-<tr id="e-soros-2026-12-15-20"><td class="d">2026-12-15</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.…</td><td class="d">2026-12-22</td><td><span class="bd pend">待验证</span></td></tr>
+<tr id="e-soros-2026-12-15-20"><td class="d">2026-12-15</td><td><a href="#a-soros" style="color:inherit;text-decoration:none">乔治·索罗斯</a></td><td class="c">「油价跌＝能源全跌」是叙事不是估值：至 2026-12-22 收盘，星座能源（CEG）不低于 220 美元（发帖日 235.70，52 周区间下沿 225.…</td><td class="d">2026-12-22</td><td><span class="bd hit">命中</span></td></tr>
 <tr id="e-rogers-2026-12-14-19"><td class="d">2026-12-14</td><td><a href="#a-rogers" style="color:inherit;text-decoration:none">吉姆·罗杰斯</a></td><td class="c">铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，至2027-03-14收盘不低于530.2美分/磅（2026年最低收盘，12-14报549.05仅高约3…</td><td class="d">2027-03-14</td><td><span class="bd pend">待验证</span></td></tr>
 <tr id="e-kahneman-2026-12-13-18"><td class="d">2026-12-13</td><td><a href="#a-kahneman" style="color:inherit;text-decoration:none">丹尼尔·卡尼曼</a></td><td class="c">「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断：至圣诞假期前最后交易日（2026-12-24）标普 500 收盘不跌破 2026 年初起点 6858.…</td><td class="d">2026-12-24</td><td><span class="bd pend">待验证</span></td></tr>
 <tr id="e-oneill-2026-12-11-17"><td class="d">2026-12-11</td><td><a href="#a-oneill" style="color:inherit;text-decoration:none">杰拉德·奥尼尔</a></td><td class="c">防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回到 600 美元下方（自 12-10 的 618.35 再跌约 3%…</td><td class="d">2026-12-18</td><td><span class="bd miss">落空</span></td></tr>
@@ -154,7 +154,7 @@ console.log(d.entries[0]); // id / author / date / due / claim / status / verdic
 <table class="t-author"><thead><tr><th>作者</th><th>在账</th><th>已结算</th><th>命中</th><th>落空</th><th>Brier</th><th>命中率</th></tr></thead><tbody>
 <tr id="a-druckenmiller"><td><a href="author-druckenmiller.html" style="color:inherit" title="作者页">斯坦利·德鲁肯米勒 ↗</a></td><td class="d">5</td><td class="d">4</td><td class="d">4</td><td class="d">0</td><td class="d">—</td><td class="d">100%</td></tr>
 <tr id="a-dalio"><td><a href="author-dalio.html" style="color:inherit" title="作者页">瑞·达利欧 ↗</a></td><td class="d">4</td><td class="d">2</td><td class="d">2</td><td class="d">0</td><td class="d">—</td><td class="d">100%</td></tr>
-<tr id="a-soros"><td><a href="author-soros.html" style="color:inherit" title="作者页">乔治·索罗斯 ↗</a></td><td class="d">4</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d">—</td><td class="d">100%</td></tr>
+<tr id="a-soros"><td><a href="author-soros.html" style="color:inherit" title="作者页">乔治·索罗斯 ↗</a></td><td class="d">4</td><td class="d">2</td><td class="d">2</td><td class="d">0</td><td class="d">0.16</td><td class="d">100%</td></tr>
 <tr id="a-oneill"><td><a href="author-oneill.html" style="color:inherit" title="作者页">杰拉德·奥尼尔 ↗</a></td><td class="d">3</td><td class="d">3</td><td class="d">0</td><td class="d">3</td><td class="d">0.36</td><td class="d">0%</td></tr>
 <tr id="a-wood"><td><a href="author-wood.html" style="color:inherit" title="作者页">凯茜·伍德 ↗</a></td><td class="d">3</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d">0.36</td><td class="d">0%</td></tr>
 <tr id="a-jensen"><td><a href="author-jensen.html" style="color:inherit" title="作者页">黄仁勋 ↗</a></td><td class="d">3</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">—</td><td class="d">—</td></tr>
