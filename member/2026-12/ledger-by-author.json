@@ -1,0 +1,190 @@
+{
+ "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
+ "id": "investors-club-forecast-ledger-by-author",
+ "version": "1.0",
+ "generatedAt": "2026-12-22",
+ "license": "CC BY 4.0",
+ "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
+ "fields": {
+  "author": "作者内部 id",
+  "authorName": "显示名",
+  "total": "在账判断数",
+  "hit": "命中",
+  "miss": "落空",
+  "pending": "待验证",
+  "due": "到期未判",
+  "decided": "已结算 = hit + miss",
+  "hitRate": "hit / decided（0-1）",
+  "brier": "该作者带 conf 已结算条目的 Brier 分（null = 无可算样本）"
+ },
+ "authors": [
+  {
+   "author": "druckenmiller",
+   "authorName": "斯坦利·德鲁肯米勒",
+   "total": 5,
+   "decided": 4,
+   "hit": 4,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": 1,
+   "brier": null
+  },
+  {
+   "author": "dalio",
+   "authorName": "瑞·达利欧",
+   "total": 4,
+   "decided": 2,
+   "hit": 2,
+   "miss": 0,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 1,
+   "brier": null
+  },
+  {
+   "author": "soros",
+   "authorName": "乔治·索罗斯",
+   "total": 4,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 3,
+   "due": 0,
+   "hitRate": 1,
+   "brier": null
+  },
+  {
+   "author": "oneill",
+   "authorName": "杰拉德·奥尼尔",
+   "total": 3,
+   "decided": 3,
+   "hit": 0,
+   "miss": 3,
+   "pending": 0,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
+  },
+  {
+   "author": "wood",
+   "authorName": "凯茜·伍德",
+   "total": 3,
+   "decided": 1,
+   "hit": 0,
+   "miss": 1,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
+  },
+  {
+   "author": "jensen",
+   "authorName": "黄仁勋",
+   "total": 3,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 3,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "simons",
+   "authorName": "吉姆·西蒙斯",
+   "total": 1,
+   "decided": 1,
+   "hit": 0,
+   "miss": 1,
+   "pending": 0,
+   "due": 0,
+   "hitRate": 0,
+   "brier": null
+  },
+  {
+   "author": "templeton",
+   "authorName": "约翰·邓普顿",
+   "total": 1,
+   "decided": 1,
+   "hit": 0,
+   "miss": 1,
+   "pending": 0,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
+  },
+  {
+   "author": "musk",
+   "authorName": "埃隆·马斯克",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "kahneman",
+   "authorName": "丹尼尔·卡尼曼",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "rogers",
+   "authorName": "吉姆·罗杰斯",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "rickover",
+   "authorName": "海曼·里科弗",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "welch",
+   "authorName": "杰克·韦尔奇",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  }
+ ],
+ "byDueYear": {
+  "2026": {
+   "total": 25,
+   "decided": 13,
+   "hit": 7
+  },
+  "2027": {
+   "total": 4,
+   "decided": 0,
+   "hit": 0
+  }
+ }
+}
