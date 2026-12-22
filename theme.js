@@ -1,28 +1,42 @@
-// 主题切换（深/浅）：默认跟随系统 prefers-color-scheme，可手动切换并记住（localStorage: ioc-theme）
+// 主题切换：默认跟随系统 prefers-color-scheme；可手动循环切换并记住（localStorage: ioc-theme）
+// 主题：dark（木/黄铜深色，默认）/ light（纸感浅色）/ terminal（终端绿）/ blueprint（蓝图）
 (function () {
   var KEY = 'ioc-theme';
+  var THEMES = ['dark', 'light', 'terminal', 'blueprint'];
+  var ICON = { dark: '🌙', light: '☀️', terminal: '💻', blueprint: '📐' };
+  var NAME = { dark: '深色', light: '浅色', terminal: '终端', blueprint: '蓝图' };
+  var META = { dark: '#141009', light: '#f7f2e7', terminal: '#050d08', blueprint: '#0b2545' };
+
   function pref() {
-    try { var s = localStorage.getItem(KEY); if (s === 'light' || s === 'dark') return s; } catch (e) {}
+    try { var s = localStorage.getItem(KEY); if (THEMES.indexOf(s) >= 0) return s; } catch (e) {}
     try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'; } catch (e) {}
     return 'dark';
   }
+  function nextOf(t) { var i = THEMES.indexOf(t); return THEMES[(i < 0 ? 0 : i + 1) % THEMES.length]; }
   function apply(t) {
-    t = t === 'light' ? 'light' : 'dark';
+    if (THEMES.indexOf(t) < 0) t = 'dark';
     document.documentElement.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#f7f2e7' : (m.getAttribute('data-orig') || '#141009'));
+    if (m) m.setAttribute('content', META[t] || '#141009');
     var b = document.getElementById('themeToggle');
-    if (b) { b.textContent = t === 'light' ? '🌙' : '☀️'; b.title = t === 'light' ? '切到深色' : '切到浅色'; }
+    if (b) {
+      b.textContent = ICON[t];
+      b.title = '主题：' + NAME[t] + '（点击切到' + NAME[nextOf(t)] + '）';
+      b.setAttribute('aria-label', '当前主题：' + NAME[t] + '，点击切换');
+    }
   }
   function toggle() {
-    var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    var t = nextOf(cur);
     try { localStorage.setItem(KEY, t); } catch (e) {}
     apply(t);
   }
   window.__iocToggleTheme = toggle;
+  window.__iocSetTheme = function (t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); };
 
-  // 浅色主题变量 + 关键覆盖（各页面 var 名不同，这里一并给）
+  // 各主题变量 + 关键硬编码覆盖（各页面 var 名不同，一并给）
   var CSS = [
+    // ---------- 浅色（纸感） ----------
     'html[data-theme="light"]{',
     '  --bg:#f7f2e7; --bg2:#efe7d6;',
     '  --panel:#fffdf8; --panel2:#f7f1e3; --panel3:#ede4ce;',
@@ -68,6 +82,95 @@
     'html[data-theme="light"] .risk{color:#a33b2e}',
     'html[data-theme="light"] .warn{color:#7a5a12;border-color:#a07a1c}',
     'html[data-theme="light"] .bad{color:#8f2a20;border-color:#a33b30}',
+
+    // ---------- 终端（黑底绿字） ----------
+    'html[data-theme="terminal"]{',
+    '  --bg:#050d08; --bg2:#08120b;',
+    '  --panel:#0a1a0f; --panel2:#0f2415; --panel3:#14301c;',
+    '  --card:#0a1a0f; --line:#1d4a2c;',
+    '  --cream:#8ef0a6; --text:#8ef0a6; --muted:#4f8a63;',
+    '  --gold:#7dff9b; --brass:#3fd06a; --brass2:#2f9e51; --brass3:#9dffb8;',
+    '  --wood:#1c3d2a; --wood2:#16301f; --wood3:#1d4a2c;',
+    '  --up:#5eff9a; --dn:#ff7b7b; --green:#5eff9a; --red:#ff7b7b; --blue:#5ad1ff;',
+    '  --ink:#04140a; --ink2:#08210f;',
+    '  --shadow:0 10px 26px rgba(0,0,0,.6);',
+    '}',
+    'html[data-theme="terminal"] body::before{opacity:.2}',
+    'html[data-theme="terminal"] #topbar{background:linear-gradient(180deg,#0b1a10,#071009)}',
+    'html[data-theme="terminal"] #tickerbar{background:#050d08;border-bottom-color:#1d4a2c}',
+    'html[data-theme="terminal"] #tagline-strip{background:rgba(60,220,120,.08)!important;color:#7de89a!important;border-bottom-color:rgba(60,220,120,.25)!important}',
+    'html[data-theme="terminal"] #fiction-bar{background:#1a0b0b;color:#ff9d9d;border-bottom-color:#3a1c1c}',
+    'html[data-theme="terminal"] #health-bar{background:#06210f!important;color:#7dff9b!important}',
+    'html[data-theme="terminal"] div[style*="#3a1212"]{background:#1a0b0b!important;color:#ff9d9d!important}',
+    'html[data-theme="terminal"] #guideBar{background:#08130b;border-bottom-color:#1d4a2c}',
+    'html[data-theme="terminal"] #guideBar .gstep{background:#0c1e12;border-color:#1d4a2c;color:#8ef0a6}',
+    'html[data-theme="terminal"] #guideBar .gstep:hover{background:#10281a;border-color:#3fd06a}',
+    'html[data-theme="terminal"] #guideBar .gchip{background:#0c1e12;border-color:#1d4a2c;color:#8ef0a6}',
+    'html[data-theme="terminal"] #guideBar .glabel{color:#4f8a63}',
+    'html[data-theme="terminal"] .titem, html[data-theme="terminal"] #threadDetail{border-color:#1d4a2c}',
+    'html[data-theme="terminal"] .post{border-bottom-color:#143020}',
+    'html[data-theme="terminal"] .pnote{border-color:#1d4a2c}',
+    'html[data-theme="terminal"] .post .pt, html[data-theme="terminal"] .post.mine .pt{color:#8ef0a6}',
+    'html[data-theme="terminal"] .pnote li{color:#79c48d}',
+    'html[data-theme="terminal"] .tk .up{color:#5eff9a}',
+    'html[data-theme="terminal"] .tk .dn{color:#ff7b7b}',
+    'html[data-theme="terminal"] .chip.warn{border-color:#7a5a1e;color:#e8c97a}',
+    'html[data-theme="terminal"] .chip.bad{border-color:#7a2b23;color:#ff9d9d}',
+    'html[data-theme="terminal"] .chip.due{color:#ff9d9d}',
+    'html[data-theme="terminal"] .chip.hit{color:#5eff9a}',
+    'html[data-theme="terminal"] .chip.miss{color:#ff7b7b}',
+    'html[data-theme="terminal"] .chg.up{color:#5eff9a}',
+    'html[data-theme="terminal"] .chg.dn{color:#ff7b7b}',
+    'html[data-theme="terminal"] .livechip{color:#5eff9a}',
+    'html[data-theme="terminal"] .realbadge{color:#5eff9a;border-color:#2f9e51}',
+    'html[data-theme="terminal"] .rm-state.ok, html[data-theme="terminal"] .rm-node.on{color:#5eff9a;border-color:#2f9e51}',
+    'html[data-theme="terminal"] .risk{color:#ff9d9d}',
+    'html[data-theme="terminal"] .warn{color:#e8c97a;border-color:#7a5a1e}',
+    'html[data-theme="terminal"] .bad{color:#ff9d9d;border-color:#7a2b23}',
+
+    // ---------- 蓝图（深蓝底 + 浅蓝线） ----------
+    'html[data-theme="blueprint"]{',
+    '  --bg:#0b2545; --bg2:#0f3057;',
+    '  --panel:#123a63; --panel2:#164470; --panel3:#1b4f80;',
+    '  --card:#123a63; --line:#3a6da3;',
+    '  --cream:#e8f2ff; --text:#e8f2ff; --muted:#9dbbd8;',
+    '  --gold:#ffd479; --brass:#9fc7ea; --brass2:#6f9cc4; --brass3:#d7e9fb;',
+    '  --wood:#1b4f80; --wood2:#164470; --wood3:#3a6da3;',
+    '  --up:#7ff0a8; --dn:#ff9d9d; --green:#7ff0a8; --red:#ff9d9d; --blue:#9fc7ea;',
+    '  --ink:#0b2545; --ink2:#123a63;',
+    '  --shadow:0 10px 26px rgba(0,0,0,.4);',
+    '}',
+    'html[data-theme="blueprint"] body::before{opacity:.25}',
+    'html[data-theme="blueprint"] #topbar{background:linear-gradient(180deg,#123a63,#0b2545)}',
+    'html[data-theme="blueprint"] #tickerbar{background:#0a1f3a;border-bottom-color:#3a6da3}',
+    'html[data-theme="blueprint"] #tagline-strip{background:rgba(159,199,234,.12)!important;color:#cfe3f7!important;border-bottom-color:rgba(159,199,234,.3)!important}',
+    'html[data-theme="blueprint"] #fiction-bar{background:#0d2a4a;color:#9fc7ea;border-bottom-color:#3a6da3}',
+    'html[data-theme="blueprint"] #health-bar{background:#0d3a2c!important;color:#9ff0c0!important}',
+    'html[data-theme="blueprint"] div[style*="#3a1212"]{background:#0d2a4a!important;color:#9fc7ea!important}',
+    'html[data-theme="blueprint"] #guideBar{background:#0d2a4a;border-bottom-color:#3a6da3}',
+    'html[data-theme="blueprint"] #guideBar .gstep{background:#123a63;border-color:#3a6da3;color:#d7e9fb}',
+    'html[data-theme="blueprint"] #guideBar .gchip{background:#123a63;border-color:#3a6da3;color:#cfe3f7}',
+    'html[data-theme="blueprint"] #guideBar .glabel{color:#9dbbd8}',
+    'html[data-theme="blueprint"] .titem, html[data-theme="blueprint"] #threadDetail{border-color:#3a6da3}',
+    'html[data-theme="blueprint"] .post{border-bottom-color:#2a5480}',
+    'html[data-theme="blueprint"] .pnote{border-color:#3a6da3}',
+    'html[data-theme="blueprint"] .post .pt, html[data-theme="blueprint"] .post.mine .pt{color:#e8f2ff}',
+    'html[data-theme="blueprint"] .pnote li{color:#cfe3f7}',
+    'html[data-theme="blueprint"] .tk .up{color:#7ff0a8}',
+    'html[data-theme="blueprint"] .tk .dn{color:#ff9d9d}',
+    'html[data-theme="blueprint"] .chip.due{color:#ffb3a7}',
+    'html[data-theme="blueprint"] .chip.hit{color:#7ff0a8}',
+    'html[data-theme="blueprint"] .chip.miss{color:#ff9d9d}',
+    'html[data-theme="blueprint"] .chg.up{color:#7ff0a8}',
+    'html[data-theme="blueprint"] .chg.dn{color:#ff9d9d}',
+    'html[data-theme="blueprint"] .livechip{color:#7ff0a8}',
+    'html[data-theme="blueprint"] .realbadge{color:#7ff0a8;border-color:#2f7a52}',
+    'html[data-theme="blueprint"] .rm-state.ok, html[data-theme="blueprint"] .rm-node.on{color:#7ff0a8;border-color:#2f7a52}',
+    'html[data-theme="blueprint"] .risk{color:#ffb3a7}',
+    'html[data-theme="blueprint"] .warn{color:#ffd479;border-color:#8a6a1e}',
+    'html[data-theme="blueprint"] .bad{color:#ffb3a7;border-color:#7a2b23}',
+
+    // ---------- 切换按钮 ----------
     '#themeToggle{position:fixed;right:14px;bottom:14px;z-index:3000;width:40px;height:40px;border-radius:50%;',
     '  border:1px solid var(--brass2,#a88a4f);background:var(--panel2,#2a2117);color:var(--brass3,#e8d5a8);',
     '  font-size:18px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:.85}',
@@ -85,7 +188,7 @@
       var b = document.createElement('button');
       b.id = 'themeToggle';
       b.type = 'button';
-      b.setAttribute('aria-label', '切换深/浅色主题');
+      b.setAttribute('aria-label', '切换主题');
       b.addEventListener('click', toggle);
       document.body.appendChild(b);
     }
