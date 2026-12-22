@@ -99,7 +99,7 @@ window.__PAPER__ = {
   // 容量：单笔名义 ≤ advCapPct × 近 20 日日均成交额（本币），防止纸面收益来自无法成交的规模
   liquidity: {
     advCapPct: 0.01,
-    asOf: '2026-12-20',
+    asOf: '2026-12-22',
     symbols: {
         "sz399006": {
             "adv": null,
@@ -107,19 +107,19 @@ window.__PAPER__ = {
             "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
         },
         "usNVDA": {
-            "adv": 46894261029,
+            "adv": 38810148946,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "hf_OIL": {
-            "adv": 23971617922,
+            "adv": 23214741394,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "新浪全球期货日线（收盘×成交量×合约乘数×1000）"
         },
         "usIXIC": {
@@ -128,11 +128,11 @@ window.__PAPER__ = {
             "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
         },
         "105.IBIT": {
-            "adv": 2548255023,
+            "adv": 2341284774,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "hkHSTECH": {
@@ -141,27 +141,27 @@ window.__PAPER__ = {
             "note": "指数，头部寸按 ETF/期货代理，容量不按指数成交额校验"
         },
         "usXBI": {
-            "adv": 1300220352,
+            "adv": 1235599141,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usRKLB": {
-            "adv": 917211870,
+            "adv": 931363253,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usLMT": {
-            "adv": 725025890,
+            "adv": 690023183,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "100.SPX": {
@@ -175,43 +175,56 @@ window.__PAPER__ = {
             "note": "无成交额数据，容量未校验"
         },
         "usCEG": {
-            "adv": 1082722592,
+            "adv": 1009300204,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usFSLR": {
-            "adv": 378845533,
+            "adv": 352281619,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usCCJ": {
-            "adv": 209938412,
+            "adv": 186035318,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usMP": {
-            "adv": 256546882,
+            "adv": 273903020,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         },
         "usTSM": {
-            "adv": 5726935298,
+            "adv": 4825966049,
             "ccy": "USD",
             "tradable": true,
             "days": 20,
-            "asOf": "2026-12-18",
+            "asOf": "2026-12-22",
+            "src": "腾讯日线（收盘×成交量）"
+        },
+        "usROK": {
+            "adv": null,
+            "tradable": true,
+            "note": "无成交额数据，容量未校验"
+        },
+        "sz300124": {
+            "adv": 15615768,
+            "ccy": "CNY",
+            "tradable": true,
+            "days": 20,
+            "asOf": "2026-12-22",
             "src": "腾讯日线（收盘×成交量）"
         }
     }
