@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="icon.svg"><script src="theme.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎样做一份判断台账：5 个要素 + 可下载模板（CC BY 4.0）</title>
+<meta name="description" content="把「我觉得」写成可结算的判断：原文、到期日、口径（标的/算子/阈值/窗口）、结果、依据 5 个要素；到期次日按公开行情自动结算，错了也留着。附 JSON/CSV/Schema 模板下载。">
+<meta property="og:title" content="怎样做一份判断台账：5 个要素 + 可下载模板">
+<meta property="og:description" content="5 个要素 + 不事后改写的结算流程 + 可下载模板（CC BY 4.0）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unclekfckfc.github.io/investors-club/how-to-ledger.html">
+<meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share-ledger.png">
+<link rel="canonical" href="https://unclekfckfc.github.io/investors-club/how-to-ledger.html">
+<style>:root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--blue:#6aa8d8;--green:#6fbf8f;--red:#d67a6a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#16222f,#0a0e15 62%);color:var(--text);font:14px/1.72 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 60px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:.04em}h1 small{color:var(--brass);font-size:11px;letter-spacing:.22em;margin-left:10px}
+.sub{color:var(--muted);font-size:13.5px;margin:6px 0 20px}
+h2{font-size:15px;margin:26px 0 8px}
+li{font-size:13.2px;margin:6px 0}
+.note{background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px;color:var(--muted);font-size:12.5px}
+pre{background:#0d131c;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.55}
+code{background:rgba(255,255,255,.06);border-radius:4px;padding:1px 5px;font-size:12px}
+a{color:var(--blue)}
+footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--brass);text-decoration:none}
+@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}}</style></head><body><div class="wrap">
+<h1>怎样做一份判断台账<small>HOW-TO</small></h1>
+<div class="sub">把「我觉得」写成可结算的判断：5 个要素、一条可复算的口径、到期次日核对。</div>
+
+<h2>一、一条判断的 5 个要素</h2>
+<ol>
+<li><b>原文 claim</b>：写清「什么标的、什么价位、看到哪天」。别写「看多黄金」——写成「到 11-09 收盘，COMEX 黄金不低于 4090 美元」。</li>
+<li><b>到期日 due</b>：到哪天收盘比。到期次日结算。</li>
+<li><b>口径 criteria</b>：标的 <code>symbol</code> / 算子 <code>op</code>（&gt;、&lt;、≥、≤）/ 阈值 <code>threshold</code> / 窗口 <code>until</code>，再加一句 <code>note</code> 解释。</li>
+<li><b>结果 status</b>：<code>pending</code>（待验证）/ <code>hit</code>（命中）/ <code>miss</code>（落空）。</li>
+<li><b>依据 verdict</b>：到期后按公开行情写的结算说明（含数据来源与日期）。</li>
+</ol>
+<div class="note">真实条目（<code>dalio-2026-10-28-04</code>，创业板指）长这样：</div>
+<pre>{
+ &quot;id&quot;: &quot;dalio-2026-10-28-04&quot;,
+ &quot;author&quot;: &quot;dalio&quot;,
+ &quot;date&quot;: &quot;2026-10-28&quot;,
+ &quot;due&quot;: &quot;2026-11-28&quot;,
+ &quot;claim&quot;: &quot;鹰派暂停≠宽松：流动性边际转向前，低估值资产（中国 AI 硬件）会被继续压制，反弹难以持续&quot;,
+ &quot;status&quot;: &quot;hit&quot;,
+ &quot;criteria&quot;: {
+  &quot;type&quot;: &quot;rule&quot;,
+  &quot;symbol&quot;: &quot;sz399006&quot;,
+  &quot;op&quot;: &quot;&lt;=&quot;,
+  &quot;threshold&quot;: 2634.76,
+  &quot;until&quot;: &quot;2026-11-28&quot;,
+  &quot;note&quot;: &quot;发帖日 2026-10-28 创业板指收盘 2634.76，到期不高于该点位即「反弹难持续」&quot;
+ },
+ &quot;verdict&quot;: &quot;据公开行情，2026-12-10 sz399006 报 2339.31，&lt;= 2634.76 成立（口径：发帖日 2026-10-28 创业板指收盘 2634.76，到期不高于该点位即「反弹难持续」）&quot;
+}</pre>
+
+<h2>二、不事后改写的结算流程</h2>
+<ol>
+<li>到期次日：取公开行情日线（东财 / 腾讯 / 新浪）。</li>
+<li>按 <code>criteria</code> 算：满足 <code>op</code> 与 <code>threshold</code> 即 hit，否则 miss。</li>
+<li>把结论与依据写进 <code>verdict</code>，记上数据日期与来源。</li>
+<li><b>错了也留着</b>：不删、不改结果；要改口径 → 新开一条，不回头改旧条目。</li>
+<li>全量数据公开：<code>ledger.json</code> 里每条都有 <code>criteria</code> + <code>verdict</code>，拿公开行情能自己复算。</li>
+</ol>
+
+<h2>三、下载与引用（CC BY 4.0）</h2>
+<div class="note">
+<p>当前台账：29 条在账 · 13 已结算 · 16 待验证。口径类型：rule 24 条、manual 3 条、none 2 条。</p>
+<p><a href="ledger.json" data-goatcounter-click="howto→ledger.json">ledger.json</a> · <a href="ledger.csv" data-goatcounter-click="howto→ledger.csv">ledger.csv</a> · <a href="ledger.schema.json" data-goatcounter-click="howto→schema">ledger.schema.json</a> · <a href="DATASET.md" data-goatcounter-click="howto→dataset">DATASET.md</a> · <a href="ledger.html" data-goatcounter-click="howto→ledger">公开判断台账</a> · <a href="author-dalio.html" data-goatcounter-click="howto→dalio">作者页示例</a> · <a href="wrong.html" data-goatcounter-click="howto→wrong">我们错了什么</a></p>
+<p>CSV 列：<code>id, author, authorName, date, due, claim, status, verdict, criteria.type, criteria.symbol, criteria.op, criteria.threshold, criteria.until</code>。</p>
+</div>
+
+<footer>
+<a href="ledger.html">公开判断台账 →</a> · <a href="accuracy.html">预测准不准</a> · <a href="case-gold-4000.html">黄金 4000 案例</a> · <a href="annual.html">年度榜</a> · <a href="wrong.html">错题本</a> · <a href="pro.html">会员</a> · 内容是虚构角色扮演式演绎，不构成投资建议。数据 CC BY 4.0。
+</footer>
+</div><script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js"></script></body></html>
