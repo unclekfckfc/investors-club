@@ -51,7 +51,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:2000;
              radial-gradient(ellipse at 100% 100%,rgba(0,0,0,.5),transparent 55%);}
 button{font-family:inherit;cursor:pointer}
 
-/* ---------- topbar ---------- */
 #topbar{display:flex;align-items:center;gap:22px;padding:12px 22px 10px;
   background:linear-gradient(180deg,#241c11,#1a140c);border-bottom:1px solid var(--brass2);
   position:sticky;top:0;z-index:900;flex-wrap:wrap}
@@ -99,7 +98,6 @@ button{font-family:inherit;cursor:pointer}
   .btn,button.small{min-height:36px}
 }
 
-/* ---------- ticker ---------- */
 #tickerbar{display:flex;align-items:stretch;background:#0d0a06;border-bottom:1px solid #2c2416;position:sticky;top:57px;z-index:890;overflow:hidden}
 .tick-label{background:linear-gradient(180deg,#8f2020,#6d1717);color:#f5dcc0;font-size:11px;letter-spacing:2px;
   display:flex;align-items:center;padding:0 12px;white-space:nowrap;border-right:1px solid #2c2416;font-weight:700}
@@ -111,13 +109,11 @@ button{font-family:inherit;cursor:pointer}
 .tk b{color:var(--cream);font-weight:600}
 .tk .up{color:#7dc796}.tk .dn{color:#e08377}
 
-/* ---------- layout ---------- */
 main{max-width:1560px;margin:0 auto;padding:18px 22px 40px}
 .view{display:none}
 .view.on{display:block;animation:fadein .35s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ---------- office ---------- */
 #officeWrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--brass2);
   box-shadow:var(--shadow);background:#201812}
 #stage{position:absolute;top:0;left:0;width:1520px;height:2700px;transform-origin:top left;
@@ -267,7 +263,6 @@ button.ghost{background:transparent;border:1px solid var(--brass2);color:var(--b
   padding:8px 14px;font-size:13px;transition:.15s}
 button.ghost:hover{background:var(--panel2)}
 
-/* ---------- forum ---------- */
 #briefing{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--brass2);
   border-radius:12px;padding:16px 20px;margin-bottom:18px}
 #briefing h3{font-family:var(--serif);font-size:17px;color:var(--brass3);letter-spacing:2px;margin-bottom:4px}
@@ -334,7 +329,6 @@ button.ghost:hover{background:var(--panel2)}
 .replybox button{background:linear-gradient(180deg,var(--brass3),var(--brass));border:none;color:#1c1509;
   font-weight:700;padding:8px 22px;border-radius:999px;font-size:13px}
 
-/* ---------- masters ---------- */
 .viewhead{display:flex;align-items:baseline;gap:14px;margin:4px 0 18px;flex-wrap:wrap}
 .viewhead h2{font-family:var(--serif);font-size:24px;letter-spacing:3px;color:var(--brass3)}
 .viewhead p{font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -362,8 +356,6 @@ button.ghost:hover{background:var(--panel2)}
   color:#1c1509;font-weight:700;letter-spacing:1px;margin-top:9px}
 .mcard .dep-mark{position:absolute;top:12px;right:12px;font-size:10px;color:var(--gold);letter-spacing:1px}
 
-/* ---------- quotes ---------- */
-/* ---------- hostline & book 预测账本 ---------- */
 .hostline{margin-top:10px;font-size:12.5px;color:var(--brass3);background:rgba(201,168,106,.08);border:1px solid var(--brass2);border-radius:8px;padding:7px 12px}
 .hostline b{color:var(--gold)}
 .bcard{background:var(--panel2);border:1px solid var(--brass2);border-radius:12px;padding:14px 16px;margin-bottom:12px}
@@ -382,7 +374,6 @@ button.ghost:hover{background:var(--panel2)}
 .brow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(201,168,106,.15);font-size:13px}
 .brow:last-child{border-bottom:none}
 
-/* ---------- blueprint 馆长室 ---------- */
 .bp-hero{background:linear-gradient(140deg,#2a2117,#1c150d);border:1px solid var(--brass2);border-radius:14px;padding:34px 36px;position:relative;overflow:hidden}
 .bp-hero::before{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,95,.12),transparent 70%)}
 .bp-hero .kicker{font-size:11px;letter-spacing:4px;color:var(--brass2);margin-bottom:10px}
@@ -414,7 +405,6 @@ button.ghost:hover{background:var(--panel2)}
 .qcard .pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#e8655a,#8f2020);box-shadow:0 3px 6px rgba(0,0,0,.5)}
 
-/* ---------- modal ---------- */
 #modalOverlay{position:fixed;inset:0;background:rgba(10,7,3,.72);backdrop-filter:blur(4px);z-index:1500;
   display:none;align-items:flex-start;justify-content:center;padding:5vh 18px;overflow-y:auto}
 #modalOverlay.on{display:flex}
@@ -583,7 +573,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 #moreBtn.has::after{content:' •';color:#c9a86a}
 </style>
 <script>window.__PH__={"start":"2026-10-28","end":"2026-12-21","nDays":39,"startEquity":1000000,"endEquity":1110267,"totalReturnPct":11.03,"maxDrawdownPct":3.05,"sharpe":4.41,"winDaysPct":63.16,"benchmarkPct":-10.23,"excessPct":21.26,"closedCount":10,"openCount":14};</script></head>
-<body data-build="2026-12-22T165715" data-auto="AUTO|1505">
+<body data-build="2026-12-22T171020" data-auto="AUTO|1505">
 
 <div id="errBadge" style="display:none;position:fixed;right:10px;bottom:10px;z-index:99;background:#3a1212;color:#f0d9c0;border:1px solid #7a2b23;border-radius:8px;padding:4px 9px;font-size:11px;cursor:default"></div>
 
@@ -622,7 +612,7 @@ footer{border-top:1px solid #2c2416;margin-top:30px;padding:20px 22px 30px;text-
 
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
 <main>
-<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-22 内容已生成 · 引擎 2026-12-22 16:57 构建</div>
+<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-22 内容已生成 · 引擎 2026-12-22 17:10 构建</div>
 <div id="fiction-bar">本页人物言论均为虚构演绎，不代表本人观点；数据卡引用公开可查数据；不构成投资建议。访问统计用 GoatCounter（无 cookie，只记页面路径与来源）。</div>
 <div id="guideBar" class="guide"></div>
   <section id="view-office" class="view">
@@ -3228,6 +3218,6 @@ sync();
 </script>
 <div id="sitefoot" style="max-width:1100px;margin:18px auto 26px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid rgba(201,168,106,.16)">公开数据：<a href="ledger.html" style="color:var(--brass);text-decoration:none">公开判断台账 →</a> · <a href="cooperation.html" style="color:var(--brass);text-decoration:none">合作与数据使用 →</a> · <a href="archive.html" style="color:var(--brass);text-decoration:none">往期全部 →</a> · <a href="feed.xml" style="color:var(--brass);text-decoration:none">RSS</a></div>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js?v=185aa0b9"></script>
-<script>(function(){var PAGE="2026-12-22T165715";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-22T171020";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
