@@ -37,6 +37,8 @@
 | `cooperation.html` | 合作与数据使用 |
 | `wrong.html` | 我们错了什么（2026 Q4 错题本） |
 | `en.html` | English one-pager（英文摘要页） |
+| `pro.html` | 会员订阅（¥19/月：周报 + 数据包 + 定制导出） |
+| `member/weekly-latest.md` | 会员周报（本周结算 / 下周到期 / 累计） |
 | `author-<id>.html` | 作者页 ×13：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
 
 ## 数据说明与引用
