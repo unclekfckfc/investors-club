@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="icon.svg"><script src="theme.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄金 4000 美元：同一天同一到期日，一中对一错 · 公开判断台账</title>
+<meta name="description" content="2026-10-26 同一天，两位大师对黄金 4000 美元给出相反判断；11-09 到期，COMEX 黄金收 4149.5 美元——达利欧命中，西蒙斯落空。两条都没有留下可复核口径（criteria.type=none）。">
+<meta property="og:title" content="黄金 4000 美元：同一天同一到期日，一中对一错">
+<meta property="og:description" content="达利欧说配置盘会接住（hit），西蒙斯说两周内难收复 4000（miss）——11-09 收 4149.5。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unclekfckfc.github.io/investors-club/case-gold-4000.html">
+<meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share-ledger.png">
+<link rel="canonical" href="https://unclekfckfc.github.io/investors-club/case-gold-4000.html">
+<style>:root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--blue:#6aa8d8;--green:#6fbf8f;--red:#d67a6a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#16222f,#0a0e15 62%);color:var(--text);font:14px/1.72 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 60px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:.04em}h1 small{color:var(--brass);font-size:11px;letter-spacing:.22em;margin-left:10px}
+.sub{color:var(--muted);font-size:13.5px;margin:6px 0 20px}
+h2{font-size:15px;margin:26px 0 8px}
+.quote{background:#0d131c;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:8px;padding:12px 16px;margin-top:10px}
+.quote .who{font-size:12px;color:var(--brass);letter-spacing:.04em}
+.quote p{margin:4px 0 0;font-size:14px}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.hit{color:var(--green);border:1px solid rgba(111,191,143,.4)}
+.miss{color:var(--red);border:1px solid rgba(214,122,106,.4)}
+.note{background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px;color:var(--muted);font-size:12.5px}
+a{color:var(--blue)}
+footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--brass);text-decoration:none}
+@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}}</style></head><body><div class="wrap">
+<h1>黄金 4000 美元：同一天同一到期日，一中对一错<small>CASE</small></h1>
+<div class="sub">2026-10-26 同一天，两位大师对同一个关口给出相反判断；11-09 到期，COMEX 黄金收 4149.5 美元。</div>
+
+<h2>一、两条原文（2026-10-26 → 11-09）</h2>
+<div class="quote"><div class="who">瑞·达利欧 · 2026-10-26 发布 · 2026-11-09 到期</div><p>黄金的长期配置逻辑不因跌破 4000 改变；恐慌性抛售不可持续，配置盘会接住跌下来的价格</p></div>
+<div class="quote"><div class="who">吉姆·西蒙斯 · 2026-10-26 发布 · 2026-11-09 到期</div><p>金价动量已转负，短期不是重仓的时机——隐含判断：两周内难以收复 4000 关口</p></div>
+
+<h2>二、结算与依据</h2>
+<div class="quote"><div class="who">瑞·达利欧 <span class="tag hit">命中</span> · 2026-11-09 到期</div><p>11-09 COMEX 黄金收 4149.5 美元，重返 4090 上方，两周内收复失地，恐慌抛售未延续（据东财 GC00Y 日线；11-06 收 4079.5、11-05 收 4097.9）</p></div>
+<div class="quote"><div class="who">吉姆·西蒙斯 <span class="tag miss">落空</span> · 2026-11-09 到期</div><p>11-09 COMEX 黄金收 4149.5 美元，两周内收复 4000 关口，短期动量判断落空（据东财 GC00Y 日线；11-06 收 4079.5）</p></div>
+
+<h2>三、同一事实，两种读法——以及没留口径的代价</h2>
+<div class="note">
+<p>同一天、同一到期日、同一个 4000 关口：一个说「恐慌抛售不可持续，配置盘会接住」，一个说「动量转负，两周内难收复」。最后 11-09 收 4149.5——同一份行情，一条 hit 一条 miss。</p>
+<p>更值得注意的是：两条的 <code>criteria.type</code> 都是 <code>none</code>——早期条目没有留下可机器复核的口径（标的 / 算子 / 阈值 / 窗口），所以它们「对不对」只能靠这段文字说明，别人没法按同一把尺子复算。这也是后来所有新条目必须带 rule 或 manual 口径的原因。</p>
+<p>看完整账：<a href="accuracy.html" data-goatcounter-click="case→accuracy">投资大师预测准不准？</a> · <a href="ledger.html#e-dalio-2026-10-26-01" data-goatcounter-click="case→ledger-dalio">台账里的达利欧条目</a> · <a href="ledger.html#e-simons-2026-10-26-02" data-goatcounter-click="case→ledger-simons">台账里的西蒙斯条目</a> · <a href="author-dalio.html" data-goatcounter-click="case→dalio">达利欧作者页</a> · <a href="author-simons.html" data-goatcounter-click="case→simons">西蒙斯作者页</a></p>
+</div>
+
+<footer>
+<a href="ledger.html">公开判断台账 →</a> · <a href="accuracy.html">预测准不准</a> · <a href="annual.html">年度榜</a> · <a href="wrong.html">错题本</a> · <a href="pro.html">会员</a> · 内容是虚构角色扮演式演绎，不构成投资建议。数据 CC BY 4.0。
+</footer>
+</div><script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js"></script></body></html>
