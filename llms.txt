@@ -14,7 +14,7 @@
 - [会员 · Membership](https://unclekfckfc.github.io/investors-club/pro.html): paid tier (weekly report, monthly snapshot pack, custom export); the data itself stays free
 - [我们错了什么 · What we got wrong](https://unclekfckfc.github.io/investors-club/wrong.html): Q4 2026 misses, item by item (criteria → verdict → how far off)
 - [2026 年度对账榜 · Annual leaderboard](https://unclekfckfc.github.io/investors-club/annual.html): 2026 season — per-author record + the year's misses
-- [投资大师预测准不准 · Accuracy](https://unclekfckfc.github.io/investors-club/accuracy.html): the settled ledger — 13 settled, 7 hits / 6 misses (54%)
+- [投资大师预测准不准 · Accuracy](https://unclekfckfc.github.io/investors-club/accuracy.html): the settled ledger — 14 settled, 8 hits / 6 misses (57%)
 - [黄金 4000 美元案例 · Case: Gold 4000](https://unclekfckfc.github.io/investors-club/case-gold-4000.html): same day, same due date — one hit, one miss
 - [怎样做一份判断台账 · How-to](https://unclekfckfc.github.io/investors-club/how-to-ledger.html): the 5 fields + downloadable template
 - [待验证判断 · Pending](https://unclekfckfc.github.io/investors-club/pending.html): the claims still waiting for their due date
