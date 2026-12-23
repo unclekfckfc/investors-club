@@ -9,7 +9,7 @@
  */
 window.__PAPER__ = {
   version: '1.0',
-  asOf: '2026-12-22',
+  asOf: '2026-12-23',
   capital: 1000000,
   riskPerTrade: 0.02,
   maxPosition: 0.25,
@@ -22,14 +22,10 @@ window.__PAPER__ = {
   fx: {
     base: 'CNY',
     pair: 'USDCNH',
-    src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
-    asOf: '2026-12-23',
+    src: '东方财富 133.USDCNH 日线（离岸人民币）',
+    asOf: '2026-12-24',
     rates: {
      
-          "2026-09-21": 6.6928,
-          "2026-09-22": 6.6984,
-          "2026-09-23": 6.7115,
-          "2026-09-24": 6.7161,
           "2026-09-25": 6.7231,
           "2026-09-28": 6.7126,
           "2026-09-29": 6.7079,
@@ -91,9 +87,10 @@ window.__PAPER__ = {
           "2026-12-16": 6.7188,
           "2026-12-17": 6.7133,
           "2026-12-18": 6.7122,
-          "2026-12-21": 6.7097,
-          "2026-12-22": 6.7092,
-          "2026-12-23": 6.7092
+          "2026-12-21": 6.7092,
+          "2026-12-22": 6.711,
+          "2026-12-23": 6.7091,
+          "2026-12-24": 6.7095
     
     }
   },
@@ -244,117 +241,117 @@ window.__PAPER__ = {
   positions: [
     {
       id: 'p1', m: 'dalio', date: '2026-10-28', symbol: 'sz399006', name: '创业板指', dir: -1,
-      entry: 2634.76, stop: 2634.76, mark: 2284.84, entrySrc: 'tencent:2026-10-28',
+      entry: 2634.76, stop: 2634.76, mark: 2227.33, entrySrc: 'tencent:2026-10-28',
       thesis: '鹰派暂停≠宽松，反弹难以持续', ruleText: '到期不高于 2634.76 即成立'
     },
     {
       id: 'p2', m: 'druckenmiller', date: '2026-11-06', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 186.64, stop: 186.64, mark: 134.93, entrySrc: 'sina:2026-11-06',
+      entry: 186.64, stop: 186.64, mark: 140.81, entrySrc: 'sina:2026-11-06',
       thesis: 'AI 硬件难言见底，期间会出现更便宜的价格', ruleText: '窗口内最低收盘低于 186.64 即成立'
     },
     {
       id: 'p3', m: 'druckenmiller', date: '2026-11-09', symbol: 'hf_OIL', name: '原油', dir: -1,
-      entry: 92.26, stop: 100, mark: 91.49, entrySrc: 'sina:2026-11-09',
+      entry: 92.26, stop: 100, mark: 88.22, entrySrc: 'sina:2026-11-09',
       thesis: '供给过剩压过地缘溢价', ruleText: '到期低于 100 即成立'
     },
     {
       id: 'p4', m: 'druckenmiller', date: '2026-11-10', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 168.89, stop: 184.12, mark: 134.93, entrySrc: 'sina:2026-11-10',
+      entry: 168.89, stop: 184.12, mark: 140.81, entrySrc: 'sina:2026-11-10',
       thesis: '反弹不能持续，反弹高点不过前高', ruleText: '窗口内最低收盘不高于 184.12 即成立'
     },
     {
       id: 'p5', m: 'druckenmiller', date: '2026-11-11', symbol: 'usIXIC', name: '纳斯达克', dir: -1,
-      entry: 25466.19, stop: 25000, mark: 24745.98, entrySrc: 'tencent:2026-11-11',
+      entry: 25466.19, stop: 25000, mark: 25028.96, entrySrc: 'tencent:2026-11-11',
       thesis: '利率预期不回落，指数守不住 25000', ruleText: '窗口内最低收盘低于 25000 即成立'
     },
     {
       id: 'p6', m: 'druckenmiller', date: '2026-11-12', symbol: 'usNVDA', name: '英伟达', dir: -1,
-      entry: 166.19, stop: 150, mark: 134.93, entrySrc: 'sina:2026-11-12',
+      entry: 166.19, stop: 150, mark: 140.81, entrySrc: 'sina:2026-11-12',
       thesis: '估值压缩未完成，还有一段下跌', ruleText: '窗口内最低收盘低于 150 即成立'
     },
     {
       id: 'p7', m: 'oneill', date: '2026-11-13', symbol: 'usNVDA', name: '英伟达', dir: 1,
-      entry: 162.85, stop: 175, mark: 134.93, entrySrc: 'sina:2026-11-13',
+      entry: 162.85, stop: 175, mark: 140.81, entrySrc: 'sina:2026-11-13',
       thesis: '跌到位了，反弹看 175', ruleText: '窗口内最高收盘不低于 175 即成立'
     },
     {
       id: 'p8', m: 'soros', date: '2026-11-15', symbol: '105.IBIT', name: '比特币 ETF', dir: -1,
-      entry: 35.36, stop: 36, mark: 26.59, entryDate: '2026-11-18', entrySrc: 'tencent:2026-11-18',
+      entry: 35.36, stop: 36, mark: 26.67, entryDate: '2026-11-18', entrySrc: 'tencent:2026-11-18',
       thesis: '加密情绪转弱，IBIT 跌破 36', ruleText: '窗口内最低收盘低于 36 即成立（2026-11-18 首次收盘 35.36 < 36 触发入场）'
     },
     {
       id: 'p9', m: 'templeton', date: '2026-11-16', symbol: 'hkHSTECH', name: '恒生科技', dir: 1,
-      entry: 3801.64, stop: 4200, mark: 3545.74, entryDate: '2026-11-16', entrySrc: 'tencent:2026-11-16',
+      entry: 3801.64, stop: 4200, mark: 3592.58, entryDate: '2026-11-16', entrySrc: 'tencent:2026-11-16',
       thesis: '极度悲观点已现：两年 1% 分位叠加券商上调评级，一', ruleText: '到期不低于 4200 即成立（自动折算）'
     },
     {
       id: 'p10', m: 'wood', date: '2026-11-25', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
-      entry: 156.6, stop: 170, mark: 155.5, entryDate: '2026-11-25', entrySrc: 'tencent:2026-11-25',
+      entry: 156.6, stop: 170, mark: 157.14, entryDate: '2026-11-25', entrySrc: 'tencent:2026-11-25',
       thesis: '加息落地前最坏消息已被定价：一个月内 XBI 将站上', ruleText: '到期不低于 170 即成立（自动折算）'
     },
     {
       id: 'p11', m: 'musk', date: '2026-12-10', symbol: 'usRKLB', name: 'Rocket Lab', dir: 1,
-      entry: 56.67, stop: 62, mark: 56.24, entryDate: '2026-12-10', entrySrc: 'tencent:2026-12-10',
+      entry: 56.67, stop: 62, mark: 57.4, entryDate: '2026-12-10', entrySrc: 'tencent:2026-12-10',
       thesis: '太空经济的分化是结构性的：2027年3月上旬前Roc', ruleText: '到期不低于 62 即成立（自动折算）'
     },
     {
       id: 'p12', m: 'oneill', date: '2026-12-11', symbol: 'usLMT', name: '洛克希德', dir: -1,
-      entry: 610.34, stop: 600, mark: 614.74, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
+      entry: 610.34, stop: 600, mark: 620.56, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
       thesis: '防务订单救不了分母：即便日本五年 65–70 万亿日', ruleText: '到期低于 600 即成立（自动折算）'
     },
     {
       id: 'p13', m: 'kahneman', date: '2026-12-13', symbol: '100.SPX', name: '标普 500', dir: 1,
-      entry: 7066.17, stop: 6858.47, mark: 7318.07, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
+      entry: 7066.17, stop: 6858.47, mark: 7378.44, entryDate: '2026-12-11', entrySrc: 'tencent:2026-12-11',
       thesis: '「银行股跌=衰退」是本轮最顺手的叙事，两周内会被打断', ruleText: '到期不低于 6858.47 即成立（自动折算）'
     },
     {
       id: 'p14', m: 'rogers', date: '2026-12-14', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 529.85, stop: 530.2, mark: 548.84, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
+      entry: 529.85, stop: 530.2, mark: 550.48, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
       thesis: '铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，', ruleText: '到期不低于 530.2 即成立（自动折算）'
     },
     {
       id: 'p15', m: 'soros', date: '2026-12-15', symbol: 'usCEG', name: '星座能源 CEG', dir: 1,
-      entry: 242.28, stop: 220, mark: 279.81, entryDate: '2026-12-15', entrySrc: 'tencent:2026-12-15',
+      entry: 242.28, stop: 220, mark: 281.66, entryDate: '2026-12-15', entrySrc: 'tencent:2026-12-15',
       thesis: '「油价跌＝能源全跌」是叙事不是估值：至 2026-1', ruleText: '到期不低于 220 即成立（自动折算）'
     },
     {
       id: 'p16', m: 'soros', date: '2026-12-16', symbol: 'usFSLR', name: '第一太阳能 FSLR', dir: 1,
-      entry: 140.54, stop: 130, mark: 152.35, entryDate: '2026-12-16', entrySrc: 'tencent:2026-12-16',
+      entry: 140.54, stop: 130, mark: 150.71, entryDate: '2026-12-16', entrySrc: 'tencent:2026-12-16',
       thesis: '光伏出清未完成，但坏消息已打进价格：到2026-12', ruleText: '到期不低于 130 即成立（自动折算）'
     },
     {
       id: 'p17', m: 'rickover', date: '2026-12-17', symbol: 'usCCJ', name: '卡梅科 CCJ', dir: 1,
-      entry: 67.82, stop: 60, mark: 66.69, entryDate: '2026-12-17', entrySrc: 'tencent:2026-12-17',
+      entry: 67.82, stop: 60, mark: 67.7, entryDate: '2026-12-17', entrySrc: 'tencent:2026-12-17',
       thesis: '电力账最后记在铀上：到 2026-12-24 收盘，', ruleText: '到期不低于 60 即成立（自动折算）'
     },
     {
       id: 'p18', m: 'dalio', date: '2026-12-18', symbol: 'usMP', name: 'MP 稀土', dir: 1,
-      entry: 35.11, stop: 36, mark: 40.83, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      entry: 35.11, stop: 36, mark: 40.08, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
       thesis: '材料涨价有两个买主，但稀土只有在需求定价时才涨：到 ', ruleText: '到期不低于 36 即成立（自动折算）'
     },
     {
       id: 'p19', m: 'jensen', date: '2026-12-19', symbol: 'usTSM', name: '台积电', dir: 1,
-      entry: 355.06, stop: 340, mark: 347.09, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      entry: 355.06, stop: 340, mark: 349.85, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
       thesis: '成本能转嫁，估值才站得住：到 2026-12-24 ', ruleText: '到期不低于 340 即成立（自动折算）'
     },
     {
       id: 'p20', m: 'wood', date: '2026-12-20', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
-      entry: 158.43, stop: 150, mark: 155.5, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      entry: 158.43, stop: 150, mark: 157.14, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
       thesis: '把日历当拐点是上次落空的原因：到 2026-12-2', ruleText: '到期不低于 150 即成立（自动折算）'
     },
     {
       id: 'p21', m: 'jensen', date: '2026-12-21', symbol: 'usNVDA', name: 'usNVDA', dir: 1,
-      entry: 141.22, stop: 130, mark: 134.93, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
+      entry: 141.22, stop: 130, mark: 140.81, entryDate: '2026-12-18', entrySrc: 'tencent:2026-12-18',
       thesis: '越界的是权限不是算力：到 2026-12-31 收盘', ruleText: '到期不低于 130 即成立（自动折算）'
     },
     {
       id: 'p22', m: 'dalio', date: '2026-12-21', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 548.55, stop: 520, mark: 548.84, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
+      entry: 548.55, stop: 520, mark: 550.48, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
       thesis: '铜价先替 AI 说了句话：到 2026-12-31 ', ruleText: '到期不低于 520 即成立（自动折算）'
     },
     {
       id: 'p23', m: 'welch', date: '2026-12-22', symbol: 'usROK', name: 'usROK', dir: 1,
-      entry: 398.02, stop: 370, mark: 397.36, entryDate: '2026-12-21', entrySrc: 'tencent:2026-12-21',
+      entry: 398.02, stop: 370, mark: 402.88, entryDate: '2026-12-21', entrySrc: 'tencent:2026-12-21',
       thesis: '减重的账最后记在自动化上：到 2026-12-29 ', ruleText: '到期不低于 370 即成立（自动折算）'
     },
     {
@@ -364,12 +361,12 @@ window.__PAPER__ = {
     },
     {
       id: 'p25', m: 'wood', date: '2026-12-23', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
-      entry: 155.5, stop: 148, mark: 155.5, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
+      entry: 155.5, stop: 148, mark: 157.14, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
       thesis: 'AI 制药的账记在临床不记在靶点：到 2026-12', ruleText: '到期不低于 148 即成立（自动折算）'
     },
     {
       id: 'p26', m: 'venter', date: '2026-12-23', symbol: 'usCRSP', name: 'usCRSP', dir: 1,
-      entry: 39.24, stop: 35, mark: 39.24, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
+      entry: 39.24, stop: 35, mark: 39.97, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
       thesis: 'AI 是更好的假设生成器不是试验的替代品：到 202', ruleText: '到期不低于 35 即成立（自动折算）'
     }
   ],
