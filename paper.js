@@ -309,7 +309,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p14', m: 'rogers', date: '2026-12-14', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 529.85, stop: 530.2, mark: 548.88, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
+      entry: 529.85, stop: 530.2, mark: 548.84, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
       thesis: '铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，', ruleText: '到期不低于 530.2 即成立（自动折算）'
     },
     {
@@ -349,7 +349,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p22', m: 'dalio', date: '2026-12-21', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 548.55, stop: 520, mark: 548.88, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
+      entry: 548.55, stop: 520, mark: 548.84, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
       thesis: '铜价先替 AI 说了句话：到 2026-12-31 ', ruleText: '到期不低于 520 即成立（自动折算）'
     },
     {
@@ -361,6 +361,16 @@ window.__PAPER__ = {
       id: 'p24', m: 'soros', date: '2026-12-22', symbol: 'sz300124', name: 'sz300124', dir: 1,
       entry: 57.76, stop: 50, mark: 57.91, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
       thesis: '自动化是叙事，但价格先动：到 2027-01-15，', ruleText: '到期不低于 50 即成立（自动折算）'
+    },
+    {
+      id: 'p25', m: 'wood', date: '2026-12-23', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: 1,
+      entry: 155.5, stop: 148, mark: 155.5, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
+      thesis: 'AI 制药的账记在临床不记在靶点：到 2026-12', ruleText: '到期不低于 148 即成立（自动折算）'
+    },
+    {
+      id: 'p26', m: 'venter', date: '2026-12-23', symbol: 'usCRSP', name: 'usCRSP', dir: 1,
+      entry: 39.24, stop: 35, mark: 39.24, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
+      thesis: 'AI 是更好的假设生成器不是试验的替代品：到 202', ruleText: '到期不低于 35 即成立（自动折算）'
     }
   ],
   sources: {
