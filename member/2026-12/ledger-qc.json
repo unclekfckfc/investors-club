@@ -1,6 +1,6 @@
 {
  "name": "传奇投资大师俱乐部 · 公开判断台账数据质量报告",
- "generatedAt": "2026-12-23",
+ "generatedAt": "2026-12-24",
  "total": 31,
  "passed": true,
  "failed": 0,
@@ -31,5 +31,7 @@
    "examples": []
   }
  ],
- "warnings": []
+ "warnings": [
+  "soros-2026-12-16-21（到期 2026-12-23，状态 pending）"
+ ]
 }
