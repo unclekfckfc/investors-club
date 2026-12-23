@@ -44,7 +44,17 @@
    "pending": 17,
    "due": 0,
    "hitRate": 0.571
+  },
+  {
+   "date": "2026-12-24",
+   "total": 31,
+   "decided": 15,
+   "hit": 9,
+   "miss": 6,
+   "pending": 16,
+   "due": 0,
+   "hitRate": 0.6
   }
  ],
- "updatedAt": "2026-12-23"
+ "updatedAt": "2026-12-24"
 }
