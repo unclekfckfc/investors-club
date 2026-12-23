@@ -46,13 +46,25 @@
    "author": "soros",
    "authorName": "乔治·索罗斯",
    "total": 4,
-   "decided": 1,
-   "hit": 1,
+   "decided": 2,
+   "hit": 2,
    "miss": 0,
-   "pending": 3,
+   "pending": 2,
    "due": 0,
    "hitRate": 1,
-   "brier": null
+   "brier": 0.16
+  },
+  {
+   "author": "wood",
+   "authorName": "凯茜·伍德",
+   "total": 4,
+   "decided": 1,
+   "hit": 0,
+   "miss": 1,
+   "pending": 3,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
   },
   {
    "author": "oneill",
@@ -62,18 +74,6 @@
    "hit": 0,
    "miss": 3,
    "pending": 0,
-   "due": 0,
-   "hitRate": 0,
-   "brier": 0.36
-  },
-  {
-   "author": "wood",
-   "authorName": "凯茜·伍德",
-   "total": 3,
-   "decided": 1,
-   "hit": 0,
-   "miss": 1,
-   "pending": 2,
    "due": 0,
    "hitRate": 0,
    "brier": 0.36
@@ -173,16 +173,28 @@
    "due": 0,
    "hitRate": null,
    "brier": null
+  },
+  {
+   "author": "venter",
+   "authorName": "克雷格·文特尔",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
   }
  ],
  "byDueYear": {
   "2026": {
-   "total": 25,
-   "decided": 13,
-   "hit": 7
+   "total": 26,
+   "decided": 14,
+   "hit": 8
   },
   "2027": {
-   "total": 4,
+   "total": 5,
    "decided": 0,
    "hit": 0
   }
