@@ -21,13 +21,17 @@ a{color:var(--blue)}
 .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:10px;font-size:12px;line-height:34px;text-align:center;color:#0b0e13;font-weight:700}
 .bar .g{background:var(--green)}.bar .r{background:var(--red)}.bar .p{background:#3a4657;color:#c9d4e0}
 .legend{font-size:12px;color:var(--muted);margin-top:6px}
+.dc{margin-top:6px}.drow{display:flex;align-items:center;gap:8px;margin-top:8px}.dlab{flex:0 0 46px;color:var(--muted);font-size:12px}
+.dtrack{flex:1;display:flex;height:26px;border-radius:6px;overflow:hidden;background:#0d131c;font-size:12px;line-height:26px;text-align:center;color:#0b0e13;font-weight:700}
+.dtrack .g{background:var(--green)}.dtrack .r{background:var(--red)}
+.dcap{color:var(--muted);font-size:11.8px;margin:5px 0 0 54px}
 table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:12.6px}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 td.d{white-space:nowrap;color:var(--muted)}
 footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
 footer a{color:var(--brass);text-decoration:none}
-@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}th,td{font-size:11.6px;padding:6px 5px}}</style></head><body><div class="wrap">
+@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}th,td{font-size:11.6px;padding:6px 5px}.dcap{margin-left:0}}</style></head><body><div class="wrap">
 <h1>投资大师预测准不准？<small>ACCURACY</small></h1>
 <div class="sub">31 条判断在账 · 14 条已结算 · 8 中 6 错 · 17 条待验证。到期次日按公开行情自动结算——错了也留着，不事后改写。</div>
 
@@ -52,8 +56,11 @@ footer a{color:var(--brass);text-decoration:none}
 <div class="p" style="width:54.8%">17</div>
 </div>
 <div class="legend">31 条 = 8 命中（绿）+ 6 落空（红）+ 17 待验证（灰）。命中率 57% 只对 14 条已结算成立（8/14，精确 57.1%）。</div>
+<h3 style="font-size:13px;margin:22px 0 2px">口径 × 窗口：14 条已结算的构成</h3>
+<div class="dc"><div class="drow"><span class="dlab">按口径</span><div class="dtrack" role="img" aria-label="按口径：rule 11 条（7 中 4 错）、manual 1 条（0 中 1 错）、none 2 条（1 中 1 错）"><span class="g" style="width:50.0%">7 中</span><span class="r" style="width:28.6%">4 错</span><span class="r" style="width:7.1%;border-left:2px solid #0a0e15"></span><span class="g" style="width:7.1%;border-left:2px solid #0a0e15"></span><span class="r" style="width:7.1%"></span></div></div><div class="dcap">rule 11 条：7 中 4 错 · manual 1 条：0 中 1 错（n&lt;5 只看事实） · none 2 条：1 中 1 错（n&lt;5 只看事实）</div><div class="drow"><span class="dlab">按窗口</span><div class="dtrack" role="img" aria-label="按窗口：≤30 天 11 条（5 中 6 错）、&gt;30 天 3 条（3 中 0 错）"><span class="g" style="width:35.7%">5 中</span><span class="r" style="width:42.9%">6 错</span><span class="g" style="width:21.4%;border-left:2px solid #0a0e15">3 中</span></div></div><div class="dcap">≤30 天 11 条：5 中 6 错 · &gt;30 天 3 条：3 中 0 错（n&lt;5 只看事实）</div></div>
+<div class="legend">绿 = 命中 · 红 = 落空；条宽 = 该类别占 14 条已结算的比例。口径不同不可合并比较；窗口长短与对错同时出现，不等于因果。</div>
 <div class="note">
-<p>按窗口拆：≤30 天 11 条、命中率 46%；&gt;30 天 3 条、命中率 100%。样本都很小，只列事实。</p>
+<p>口径 = criteria.type（rule 可机器复算 · manual 人工依据 · none 早期未留口径）；窗口 = 到期日 − 发布日，≤30 天为短窗。两条分解与上面的总账用的是同一批 14 条已结算条目。</p>
 <p>完整记录与逐条依据：<a href="ledger.html" data-goatcounter-click="accuracy→ledger">公开判断台账</a> · 年度榜：<a href="annual.html" data-goatcounter-click="accuracy→annual">2026 年度对账榜</a> · 错题本：<a href="wrong.html" data-goatcounter-click="accuracy→wrong">我们错了什么</a> · 作者页示例：<a href="author-druckenmiller.html" data-goatcounter-click="accuracy→druckenmiller">德鲁肯米勒</a> / <a href="author-dalio.html" data-goatcounter-click="accuracy→dalio">达利欧</a> · 案例：<a href="case-gold-4000.html" data-goatcounter-click="accuracy→case">黄金 4000 美元：一中对一错</a> · 方法：<a href="how-to-ledger.html" data-goatcounter-click="accuracy→howto">怎样做一份判断台账</a> · 待验证：<a href="pending.html" data-goatcounter-click="accuracy→pending">还没到期的判断</a> · 英伟达：<a href="stock-nvda.html" data-goatcounter-click="accuracy→nvda">usNVDA 的 5 条判断</a></p>
 </div>
 
