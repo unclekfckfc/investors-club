@@ -44,6 +44,7 @@
 | `case-gold-4000.html` | 搜索着陆页：黄金 4000 美元，同一天一中对一错 |
 | `how-to-ledger.html` | 方法页：怎样做一份判断台账（5 要素 + 模板） |
 | `pending.html` | 待验证判断到期日历（按到期日排序） |
+| `stock-nvda.html` | 标的页：英伟达（usNVDA）的 5 条判断 |
 | `member/2026-12/` | 会员月度快照包（ledger 全量快照 + 复算说明） |
 | `author-<id>.html` | 作者页 ×13：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
 
