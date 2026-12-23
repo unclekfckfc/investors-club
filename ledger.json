@@ -2,22 +2,22 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-23",
- "asOf": "2026-12-23",
+ "generatedAt": "2026-12-24",
+ "asOf": "2026-12-24",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
   "total": 31,
-  "decided": 14,
-  "hit": 8,
+  "decided": 15,
+  "hit": 9,
   "miss": 6,
-  "pending": 17,
+  "pending": 16,
   "due": 0,
-  "hitRate": 0.571,
+  "hitRate": 0.6,
   "calibration": {
-   "nConf": 4,
-   "brier": 0.31,
+   "nConf": 5,
+   "brier": 0.28,
    "buckets": [
     {
      "range": "0.5–0.6",
@@ -27,9 +27,9 @@
     },
     {
      "range": "0.6–0.7",
-     "n": 4,
+     "n": 5,
      "meanConf": 0.6,
-     "hitRate": 0.25
+     "hitRate": 0.4
     },
     {
      "range": "0.7–0.8",
@@ -45,8 +45,8 @@
     }
    ],
    "windowShort": {
-    "n": 11,
-    "hitRate": 0.455
+    "n": 12,
+    "hitRate": 0.5
    },
    "windowLong": {
     "n": 3,
@@ -491,8 +491,8 @@
    "date": "2026-12-16",
    "due": "2026-12-23",
    "claim": "光伏出清未完成，但坏消息已打进价格：到2026-12-23收盘，第一太阳能（FSLR）不会跌破130美元（12-15收138.19，距52周低点137.59约0.4%）",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2026-12-24 usFSLR 窗口最低 140.54 @ 2026-12-16，>= 130 成立（口径：窗口 2026-12-16 至 2026-12-23 内任一交易日收盘低于 130 美元即不成立；发帖前最后收盘 2026-12-15 为 138.19 美元，近252交易日区间 137.59–318.25 美元（东方财富公开行情 105.FSLR 日线））",
    "criteria": {
     "type": "rule",
     "symbol": "usFSLR",
