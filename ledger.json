@@ -8,11 +8,11 @@
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 29,
+  "total": 31,
   "decided": 14,
   "hit": 8,
   "miss": 6,
-  "pending": 15,
+  "pending": 17,
   "due": 0,
   "hitRate": 0.571,
   "calibration": {
@@ -722,6 +722,58 @@
     "pct": 0.258,
     "asOf": "2026-12-21",
     "src": "据腾讯公开行情 sz300124 日线自算，252 个交易日收盘分位（区间 49.07–80.12 元）"
+   }
+  },
+  {
+   "id": "wood-2026-12-23-30",
+   "author": "wood",
+   "authorName": "凯茜·伍德",
+   "date": "2026-12-23",
+   "due": "2026-12-30",
+   "claim": "AI 制药的账记在临床不记在靶点：到 2026-12-30 收盘，XBI 不会跌破 148 美元（12-22 收 155.50，距 148 约 4.8%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usXBI",
+    "op": ">=",
+    "threshold": 148,
+    "until": "2026-12-30",
+    "note": "XBI（生物科技 ETF，腾讯 usXBI 日线）；2026-12-30 收盘不低于 148 美元即「不跌破」成立；发帖前最后收盘 2026-12-22 为 155.50 美元，近 252 个交易日收盘区间 118.78–169.55 美元、收盘分位约 72.5%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 155.5,
+    "pct": 0.725,
+    "asOf": "2026-12-22",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 118.78–169.55 美元）"
+   }
+  },
+  {
+   "id": "venter-2026-12-23-31",
+   "author": "venter",
+   "authorName": "克雷格·文特尔",
+   "date": "2026-12-23",
+   "due": "2027-01-15",
+   "claim": "AI 是更好的假设生成器不是试验的替代品：到 2027-01-15 收盘，CRISPR Therapeutics（usCRSP）不会跌破 35 美元（12-22 收 39.24）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usCRSP",
+    "op": ">=",
+    "threshold": 35,
+    "until": "2027-01-15",
+    "note": "CRISPR Therapeutics（纳斯达克 CRSP，腾讯 usCRSP 日线）；2027-01-15 收盘不低于 35 美元即「不跌破」成立；发帖前最后收盘 2026-12-22 为 39.24 美元，近 252 个交易日收盘区间 38.93–61.89 美元、收盘分位约 1.2%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 39.24,
+    "pct": 0.012,
+    "asOf": "2026-12-22",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 38.93–61.89 美元）"
    }
   }
  ]
