@@ -368,6 +368,16 @@ window.__PAPER__ = {
       id: 'p26', m: 'venter', date: '2026-12-23', symbol: 'usCRSP', name: 'usCRSP', dir: 1,
       entry: 39.24, stop: 35, mark: 39.97, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
       thesis: 'AI 是更好的假设生成器不是试验的替代品：到 202', ruleText: '到期不低于 35 即成立（自动折算）'
+    },
+    {
+      id: 'p27', m: 'welch', date: '2026-12-24', symbol: 'usROK', name: 'usROK', dir: 1,
+      entry: 402.88, stop: 380, mark: 402.88, entryDate: '2026-12-23', entrySrc: 'tencent:2026-12-23',
+      thesis: '变压器不许进口，先算交期这笔账：到 2027-01-', ruleText: '到期不低于 380 即成立（自动折算）'
+    },
+    {
+      id: 'p28', m: 'rockefeller', date: '2026-12-24', symbol: 'usCEG', name: '星座能源 CEG', dir: 1,
+      entry: 281.66, stop: 250, mark: 281.66, entryDate: '2026-12-23', entrySrc: 'tencent:2026-12-23',
+      thesis: '电送到机柜前那一段最贵：到 2027-01-15 收', ruleText: '到期不低于 250 即成立（自动折算）'
     }
   ],
   sources: {
