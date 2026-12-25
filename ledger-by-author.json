@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-25",
+ "generatedAt": "2026-12-26",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -31,8 +31,8 @@
    "brier": null
   },
   {
-   "author": "soros",
-   "authorName": "乔治·索罗斯",
+   "author": "dalio",
+   "authorName": "瑞·达利欧",
    "total": 4,
    "decided": 3,
    "hit": 3,
@@ -43,16 +43,16 @@
    "brier": 0.16
   },
   {
-   "author": "dalio",
-   "authorName": "瑞·达利欧",
+   "author": "soros",
+   "authorName": "乔治·索罗斯",
    "total": 4,
-   "decided": 2,
-   "hit": 2,
+   "decided": 3,
+   "hit": 3,
    "miss": 0,
-   "pending": 2,
+   "pending": 1,
    "due": 0,
    "hitRate": 1,
-   "brier": null
+   "brier": 0.16
   },
   {
    "author": "wood",
@@ -202,8 +202,8 @@
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 19,
-   "hit": 13
+   "decided": 20,
+   "hit": 14
   },
   "2027": {
    "total": 9,
