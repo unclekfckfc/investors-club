@@ -2,22 +2,22 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-25",
- "asOf": "2026-12-25",
+ "generatedAt": "2026-12-26",
+ "asOf": "2026-12-26",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
   "total": 35,
-  "decided": 19,
-  "hit": 13,
+  "decided": 20,
+  "hit": 14,
   "miss": 6,
-  "pending": 16,
+  "pending": 15,
   "due": 0,
-  "hitRate": 0.684,
+  "hitRate": 0.7,
   "calibration": {
-   "nConf": 9,
-   "brier": 0.218,
+   "nConf": 10,
+   "brier": 0.213,
    "buckets": [
     {
      "range": "0.5–0.6",
@@ -27,9 +27,9 @@
     },
     {
      "range": "0.6–0.7",
-     "n": 9,
-     "meanConf": 0.611,
-     "hitRate": 0.667
+     "n": 10,
+     "meanConf": 0.61,
+     "hitRate": 0.7
     },
     {
      "range": "0.7–0.8",
@@ -45,8 +45,8 @@
     }
    ],
    "windowShort": {
-    "n": 16,
-    "hitRate": 0.625
+    "n": 17,
+    "hitRate": 0.647
    },
    "windowLong": {
     "n": 3,
@@ -547,8 +547,8 @@
    "date": "2026-12-18",
    "due": "2026-12-25",
    "claim": "材料涨价有两个买主，但稀土只有在需求定价时才涨：到 2026-12-25 收盘，MP稀土（usMP）回到 36 美元上方",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2026-12-26 usMP 报 41.56，>= 36 成立（口径：MP稀土（纳斯达克 MP，腾讯 usMP 日线）；到期日收盘不低于 36 美元即「会回到 36 上方」成立；发帖前最后收盘 2026-12-17 为 33.20 美元，近 252 个交易日收盘区间 32.52–72.65 美元、收盘分位 1.2%（新浪美股日线自算））",
    "criteria": {
     "type": "rule",
     "symbol": "usMP",
