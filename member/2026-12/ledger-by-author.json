@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-24",
+ "generatedAt": "2026-12-25",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -58,13 +58,13 @@
    "author": "wood",
    "authorName": "凯茜·伍德",
    "total": 4,
-   "decided": 1,
-   "hit": 0,
+   "decided": 2,
+   "hit": 1,
    "miss": 1,
-   "pending": 3,
+   "pending": 2,
    "due": 0,
-   "hitRate": 0,
-   "brier": 0.36
+   "hitRate": 0.5,
+   "brier": 0.241
   },
   {
    "author": "oneill",
@@ -82,17 +82,41 @@
    "author": "jensen",
    "authorName": "黄仁勋",
    "total": 3,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.16
+  },
+  {
+   "author": "rickover",
+   "authorName": "海曼·里科弗",
+   "total": 2,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.16
+  },
+  {
+   "author": "welch",
+   "authorName": "杰克·韦尔奇",
+   "total": 2,
    "decided": 0,
    "hit": 0,
    "miss": 0,
-   "pending": 3,
+   "pending": 2,
    "due": 0,
    "hitRate": null,
    "brier": null
   },
   {
-   "author": "welch",
-   "authorName": "杰克·韦尔奇",
+   "author": "rockefeller",
+   "authorName": "约翰·D·洛克菲勒",
    "total": 2,
    "decided": 0,
    "hit": 0,
@@ -127,20 +151,20 @@
    "brier": 0.36
   },
   {
-   "author": "musk",
-   "authorName": "埃隆·马斯克",
-   "total": 1,
-   "decided": 0,
-   "hit": 0,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": null,
-   "brier": null
-  },
-  {
    "author": "kahneman",
    "authorName": "丹尼尔·卡尼曼",
+   "total": 1,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 0,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.122
+  },
+  {
+   "author": "musk",
+   "authorName": "埃隆·马斯克",
    "total": 1,
    "decided": 0,
    "hit": 0,
@@ -163,32 +187,8 @@
    "brier": null
   },
   {
-   "author": "rickover",
-   "authorName": "海曼·里科弗",
-   "total": 1,
-   "decided": 0,
-   "hit": 0,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": null,
-   "brier": null
-  },
-  {
    "author": "venter",
    "authorName": "克雷格·文特尔",
-   "total": 1,
-   "decided": 0,
-   "hit": 0,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": null,
-   "brier": null
-  },
-  {
-   "author": "rockefeller",
-   "authorName": "约翰·D·洛克菲勒",
    "total": 1,
    "decided": 0,
    "hit": 0,
@@ -202,11 +202,11 @@
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 15,
-   "hit": 9
+   "decided": 19,
+   "hit": 13
   },
   "2027": {
-   "total": 7,
+   "total": 9,
    "decided": 0,
    "hit": 0
   }
