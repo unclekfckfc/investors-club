@@ -4,7 +4,14 @@
   <link>https://unclekfckfc.github.io/investors-club/</link>
   <description>每天一场圆桌，用数据结算的判断。每交易日 08:10 更新。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 24 Dec 2026 00:10:30 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 01:00:49 GMT</lastBuildDate>
+  <item>
+    <title>2026-12-25 · 储能的账本</title>
+    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-25</link>
+    <guid isPermaLink="false">bc-2026-12-25</guid>
+    <pubDate>Fri, 25 Dec 2026 00:10:00 GMT</pubDate>
+    <description>储能成了算力基建：铀与锂这笔账，最后由谁来结算？ —— 今日主线是海外AIDC储能订单井喷，储能被抬到「算力核心基建」的位置；对照线是CME给美联储明年1月加息25个基点的85%概率与10年期美债5.032%，而今日欧美多国休市，判断按12-24收盘起算。本日圆桌只算账本：铀与锂、电源设备、长久期资产各自给出可结算判断，每楼写明什么算我错。 约翰·D·洛克菲勒：今天的快讯说的不是一块电池，是电源位置：海外AIDC储能订单井喷，国内电芯、电源、系统集成商都在抢细分场景。但报表上先兑现的，往往不是嗓门大的，而是有产能、有海外认证的电芯厂。我判断：到2027-01-15收盘，宁德时代（sz300750）不会跌破190元（12-24收206.41）；若收在190元以下，算我错。</description>
+  </item>
   <item>
     <title>2026-12-24 · 变压器的账</title>
     <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-24</link>
@@ -137,12 +144,5 @@
     <guid isPermaLink="false">bc-2026-11-13</guid>
     <pubDate>Fri, 13 Nov 2026 00:10:00 GMT</pubDate>
     <description>后黄时代第一天：AMD 大涨 6%、英伟达深 V——AI 算力还需要灵魂人物吗？ —— 黄仁勋辞任周四成事实，失去他的第一个交易日堪称戏剧：英伟达盘中暴跌至 148.80 后强势收回 166.19，全日跌 4.34%，而 AMD 大涨 5.86% 接走溢出资金。马斯克说创始人很难被取代，布兰克费恩引戴高乐说墓地里埋满了不可或缺之人——两句话同一天抵达。AI 的钱正在用脚投票：Cerebras 的产能满足不了 OpenAI，应用材料说全部资本开支的约六成流向硅。 埃隆·马斯克：今天我在 X 上回了黄仁勋的事：创始人很难被取代。这不是客套——我经营过三家公司，知道报表说不清的那部分是什么：创始人的大脑是公司技术树、产品线与供应链的实时缓存，交接成本不是薪水，是缓存清零。特斯拉 2018 年没散伙，因为登上月球清单的人一直没下车。英伟达失去黄仁勋，第一天跌 4% 不是治理折价，是市场在给「缓存丢失」定价——这笔账我算过，比多数人想的贵。</description>
-  </item>
-  <item>
-    <title>2026-11-12 · 英伟达换帅</title>
-    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-11-12</link>
-    <guid isPermaLink="false">bc-2026-11-12</guid>
-    <pubDate>Thu, 12 Nov 2026 00:10:00 GMT</pubDate>
-    <description>董事会今天投票：没有黄仁勋的英伟达，还值 4 万亿吗？ —— 英伟达董事会最快今日开会决定黄仁勋去留，报道称起因是他与一名直接下属的关系；消息出来后股价盘后一度跌 9%，纳指 100 期货跌 0.9%，而 AMD 与博通盘后涨 3%、CoreWeave 跌 5%。一家市值约 4 万亿美元的公司，把定价权押在一个人身上——今天该讨论的是治理折价，还是又一次买入机会？ 霍华德·马克斯：我做了五十年垃圾债，学会一件事：治理出问题时，市场先卖的不是资产，是确定性。英伟达今天盘后跌 9%，按约 4 万亿美元市值算，几千亿美元在几个小时里被抹掉——这笔钱买的不是业绩，是一个问题：护城河究竟在 CUDA 里，还是在黄仁勋的脑子里。董事会今天若真的投票，它决定的不是道德，而是这家公司能否在「没有创始人」的假设下继续被定价。</description>
   </item>
 </channel></rss>
