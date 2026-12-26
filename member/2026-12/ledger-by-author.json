@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-26",
+ "generatedAt": "2026-12-27",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -67,6 +67,18 @@
    "brier": 0.241
   },
   {
+   "author": "jensen",
+   "authorName": "黄仁勋",
+   "total": 4,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 3,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.16
+  },
+  {
    "author": "oneill",
    "authorName": "杰拉德·奥尼尔",
    "total": 3,
@@ -79,16 +91,16 @@
    "brier": 0.36
   },
   {
-   "author": "jensen",
-   "authorName": "黄仁勋",
-   "total": 3,
+   "author": "simons",
+   "authorName": "吉姆·西蒙斯",
+   "total": 2,
    "decided": 1,
-   "hit": 1,
-   "miss": 0,
-   "pending": 2,
+   "hit": 0,
+   "miss": 1,
+   "pending": 1,
    "due": 0,
-   "hitRate": 1,
-   "brier": 0.16
+   "hitRate": 0,
+   "brier": null
   },
   {
    "author": "rickover",
@@ -124,18 +136,6 @@
    "pending": 2,
    "due": 0,
    "hitRate": null,
-   "brier": null
-  },
-  {
-   "author": "simons",
-   "authorName": "吉姆·西蒙斯",
-   "total": 1,
-   "decided": 1,
-   "hit": 0,
-   "miss": 1,
-   "pending": 0,
-   "due": 0,
-   "hitRate": 0,
    "brier": null
   },
   {
@@ -206,7 +206,7 @@
    "hit": 14
   },
   "2027": {
-   "total": 9,
+   "total": 11,
    "decided": 0,
    "hit": 0
   }
