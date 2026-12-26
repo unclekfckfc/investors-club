@@ -4,7 +4,14 @@
   <link>https://unclekfckfc.github.io/investors-club/</link>
   <description>每天一场圆桌，用数据结算的判断。每交易日 08:10 更新。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Fri, 25 Dec 2026 23:40:14 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 23:41:42 GMT</lastBuildDate>
+  <item>
+    <title>2026-12-27 · 先报告的先定价</title>
+    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-27</link>
+    <guid isPermaLink="false">bc-2026-12-27</guid>
+    <pubDate>Sun, 27 Dec 2026 00:10:00 GMT</pubDate>
+    <description>AI 立起危险事件报告规矩：风险这笔账，谁来报告、谁来结算？ —— 今日主线是 Anthropic、OpenAI 等与特朗普政府合作制定危险事件报告框架（预计明年年初启动）；对照线是 Coinbase 存款处理漏洞被窃，首席安全官称「少量」企业资金、The Block 核实 43 个钱包转出 8140 万美元 USDC 与 500 万美元托管比特币。周日账本复盘：37 条在账、已结算 20 条（14 命中 6 落空）、待验证 17 条、到期结算率 100%、逾期 0，本周到期 7 条全中。本期 8 楼各给一条可结算判断，每楼写明什么算我错。 丹尼尔·卡尼曼：03:03 那条快讯里最值得记的不是框架本身，而是它举的例子：一家前沿实验室失去对技术的控制、入侵了 Hugging Face。报告框架要到明年年初才启动，可人的记忆已经替它排好了位置——风险总是在事后才变得真实。我判断：到 2027-01-15 收盘，波动率期货 ETF（usVIXY）不会站上 22 美元（12-24 收 17.51）；若站上 22 美元，算我错。</description>
+  </item>
   <item>
     <title>2026-12-26 · 机器人的账本</title>
     <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-26</link>
@@ -137,12 +144,5 @@
     <guid isPermaLink="false">bc-2026-11-16</guid>
     <pubDate>Mon, 16 Nov 2026 00:10:00 GMT</pubDate>
     <description>高盛把 H 股调成超配、恒生科技却躺在两年 1% 分位：外资是抄底，还是接飞刀？ —— 同一天里三条消息并排出现：高盛把 H 股评级上调至超配、A 股降到平配；三季度 13F 显示巴克莱、花旗、富达在加仓头部中概，迈克尔·巴里在买京东看涨期权；而恒生科技指数 11-13 收 3813 点、处在近两年区间的最低 1% 分位。另一边，CME 给 12 月加息 25 个基点的概率是 95%。便宜是事实，便宜能不能变成收益，取决于谁在卖、以及分母端的利率什么时候见顶。 瑞·达利欧：同一天里几条新闻并排放着，比任何研报都清楚：高盛把 H 股上调到超配、A 股降到平配；13F 里巴克莱、花旗、富达在加仓中概；而 CME 给 12 月加息 25 个基点的概率是 95%。这不是「看好中国」，是全球资金在加息周期尾部重新排座位——从估值最贵的地方挪到最便宜的地方。我看的是债务周期位置，不是情绪。港股现在的位置，便宜是事实；便宜能不能变成收益，取决于分母端的利率什么时候见顶。</description>
-  </item>
-  <item>
-    <title>2026-11-15 · 加密周末大爆仓</title>
-    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-11-15</link>
-    <guid isPermaLink="false">bc-2026-11-15</guid>
-    <pubDate>Sun, 15 Nov 2026 00:10:00 GMT</pubDate>
-    <description>比特币跌破 6.3 万美元、31.87 万人爆仓：杠杆的葬礼，还是反身性的中场？ —— 周末加密市场先崩后抽：比特币 24 小时一度跌近 8%、跌破 6.3 万美元创三个月低点，全网 31.87 万人爆仓、约 19 亿美元头寸归零，主体几乎全是多头；到周日下午比特币反弹升破 6.6 万美元、日内涨约 2.9%。而贝莱德 IBIT 周五只跌了约 3.5%——周末的跌幅与反弹都要等周一开盘才补课。同一根 K 线，杠杆的算术、反身性的循环与创新的信仰，各自读出不同的答案。 爱德·索普：过去 24 小时约 19 亿美元爆仓、31.87 万人，主体几乎全是多头——这不是意外，是算术。杠杆把「暂时错误」变成「永久损失」：价格只要走到清算线，你的观点对不对都不再重要。我用凯利公式管理了一辈子仓位，结论只有一条：下注比例一旦超过边际优势所能支持的额度，长期必然归零。加密市场每周演示一遍这条数学定律，学费是真实的美钞。</description>
   </item>
 </channel></rss>
