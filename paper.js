@@ -23,7 +23,7 @@ window.__PAPER__ = {
     base: 'CNY',
     pair: 'USDCNH',
     src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
-    asOf: '2026-12-25',
+    asOf: '2026-12-26',
     rates: {
      
           "2026-09-28": 6.7126,
@@ -90,7 +90,8 @@ window.__PAPER__ = {
           "2026-12-22": 6.711,
           "2026-12-23": 6.7091,
           "2026-12-24": 6.6799,
-          "2026-12-25": 6.6811
+          "2026-12-25": 6.6811,
+          "2026-12-26": 6.6845
     
     }
   },
@@ -241,7 +242,7 @@ window.__PAPER__ = {
   positions: [
     {
       id: 'p1', m: 'dalio', date: '2026-10-28', symbol: 'sz399006', name: '创业板指', dir: -1,
-      entry: 2634.76, stop: 2634.76, mark: 2238.04, entrySrc: 'tencent:2026-10-28',
+      entry: 2634.76, stop: 2634.76, mark: 2189.33, entrySrc: 'tencent:2026-10-28',
       thesis: '鹰派暂停≠宽松，反弹难以持续', ruleText: '到期不高于 2634.76 即成立'
     },
     {
@@ -356,7 +357,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p24', m: 'soros', date: '2026-12-22', symbol: 'sz300124', name: 'sz300124', dir: 1,
-      entry: 57.76, stop: 50, mark: 60.22, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
+      entry: 57.76, stop: 50, mark: 59.69, entryDate: '2026-12-22', entrySrc: 'tencent:2026-12-22',
       thesis: '自动化是叙事，但价格先动：到 2027-01-15，', ruleText: '到期不低于 50 即成立（自动折算）'
     },
     {
@@ -381,13 +382,23 @@ window.__PAPER__ = {
     },
     {
       id: 'p29', m: 'rockefeller', date: '2026-12-25', symbol: 'sz300750', name: 'sz300750', dir: 1,
-      entry: 206.41, stop: 190, mark: 206.41, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      entry: 206.41, stop: 190, mark: 206.4, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
       thesis: '储能成了算力基建，先看谁有产能：到 2027-01-', ruleText: '到期不低于 190 即成立（自动折算）'
     },
     {
       id: 'p30', m: 'rickover', date: '2026-12-25', symbol: 'usCCJ', name: '卡梅科 CCJ', dir: 1,
       entry: 67.65, stop: 62, mark: 67.65, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
       thesis: '储能顶几小时、铀顶一年：到 2027-01-15 收', ruleText: '到期不低于 62 即成立（自动折算）'
+    },
+    {
+      id: 'p31', m: 'simons', date: '2026-12-26', symbol: 'usSYM', name: 'usSYM', dir: 1,
+      entry: 34.07, stop: 30, mark: 34.07, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      thesis: '十倍订单的分布不在平均数里：到 2027-01-08', ruleText: '到期不低于 30 即成立（自动折算）'
+    },
+    {
+      id: 'p32', m: 'jensen', date: '2026-12-26', symbol: 'usTSM', name: '台积电', dir: 1,
+      entry: 348.11, stop: 325, mark: 348.11, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      thesis: '算力往产线上搬，先收钱的是代工与封装：到 2027-', ruleText: '到期不低于 325 即成立（自动折算）'
     }
   ],
   sources: {
