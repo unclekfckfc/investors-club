@@ -67,14 +67,24 @@
   },
   {
    "date": "2026-12-26",
-   "total": 35,
+   "total": 37,
    "decided": 20,
    "hit": 14,
    "miss": 6,
-   "pending": 15,
+   "pending": 17,
+   "due": 0,
+   "hitRate": 0.7
+  },
+  {
+   "date": "2026-12-27",
+   "total": 37,
+   "decided": 20,
+   "hit": 14,
+   "miss": 6,
+   "pending": 17,
    "due": 0,
    "hitRate": 0.7
   }
  ],
- "updatedAt": "2026-12-26"
+ "updatedAt": "2026-12-27"
 }
