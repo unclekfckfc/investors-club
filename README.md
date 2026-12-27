@@ -24,6 +24,8 @@
 | `paper-history.json` | 纸面组合逐日净值（days / stats / trades）：账本判断按规则折算模拟仓位，含成本与汇率，仅模拟非投资建议 |
 | `ledger-qc.json` | 数据质量报告（5 项检查 + `warnings` 逾期未结算告警，以文件实时内容为准） |
 | `ledger-feed.xml` | 结算动态 RSS（到期判断的命中/落空与依据） |
+| `ledger-chain.json` | 信任清单：逐条预注册锁定哈希（口径首次进门禁即冻结，append-only 哈希链）+ 结算存证摘要（观测值/口径/结果/来源） |
+| `due.ics` | 到期日历（iCalendar）：待验证判断的到期日，可订阅进手机/桌面日历 |
 
 ## 站点其它页面
 
@@ -46,7 +48,7 @@
 | `pending.html` | 待验证判断到期日历（按到期日排序） |
 | `stock-nvda.html` | 标的页：英伟达（usNVDA）的 5 条判断 |
 | `member/2026-12/` | 会员月度快照包（ledger 全量快照 + 复算说明） |
-| `author-<id>.html` | 作者页 ×14：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
+| `author-<id>.html` | 作者页：每位作者的判断、战绩与命中率（如 `author-dalio.html`） |
 
 ## 数据说明与引用
 
