@@ -2,17 +2,17 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-27",
- "asOf": "2026-12-27",
+ "generatedAt": "2026-12-28",
+ "asOf": "2026-12-28",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 37,
+  "total": 39,
   "decided": 20,
   "hit": 14,
   "miss": 6,
-  "pending": 17,
+  "pending": 19,
   "due": 0,
   "hitRate": 0.7,
   "calibration": {
@@ -67,7 +67,8 @@
   "criteria": "判定口径：rule（标的+算子+阈值+窗口）/ manual（人工口径）/ none（早期未留档）",
   "unverifiable": "标记为不可验证时为 true",
   "conf": "作者自评置信度（0-100，可选）",
-  "valuation": "判断发布时的估值快照（可选）"
+  "valuation": "判断发布时的估值快照（可选）",
+  "trust": "信任机制：registered 是否已预注册锁定、lockHash 注册哈希前 12 位、evidence 结算存证摘要（观测值/口径/结果/来源）"
  },
  "entries": [
   {
@@ -82,6 +83,11 @@
    "criteria": {
     "type": "none",
     "note": "早期判定（v0.5 前）未留判定口径，只保留结论"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "d0e485362ed0",
+    "evidence": null
    }
   },
   {
@@ -96,6 +102,11 @@
    "criteria": {
     "type": "none",
     "note": "早期判定（v0.5 前）未留判定口径，只保留结论"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "209f25dbea0b",
+    "evidence": null
    }
   },
   {
@@ -110,6 +121,11 @@
    "criteria": {
     "type": "manual",
     "text": "数据源：公司 2027 年报「会员体系销售占比」；指标：会员体系销售额 / 总销售额；阈值：不低于 85% 视为成立，低于 85% 不成立；股价涨跌不作为本条判定口径；判定日 2027-04-20 年报披露后。"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "ba00329ff679",
+    "evidence": null
    }
   },
   {
@@ -128,6 +144,11 @@
     "threshold": 2634.76,
     "until": "2026-11-28",
     "note": "发帖日 2026-10-28 创业板指收盘 2634.76，到期不高于该点位即「反弹难持续」"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "bbf4824a84b0",
+    "evidence": null
    }
   },
   {
@@ -148,6 +169,11 @@
     "note": "发帖日 2026-11-06 收盘 186.64，窗口内最低收盘低于该价即「出现更便宜价格」",
     "agg": "min",
     "from": "2026-11-06"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "f80004bde575",
+    "evidence": null
    }
   },
   {
@@ -162,6 +188,11 @@
    "criteria": {
     "type": "manual",
     "text": "数据源：TrendForce 季度合约价报告（车规级 DRAM/NAND）；指标：2026Q4 合约价环比与平均交期；阈值：环比为正且交期不少于 20 周视为成立；判定日 2026-12-31，须引用当季报告并附链接或存档路径。"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "a230db5a54d0",
+    "evidence": null
    }
   },
   {
@@ -180,6 +211,11 @@
     "threshold": 100,
     "until": "2026-12-31",
     "note": "到期日布伦特收盘低于 100 视为成立；期货无日K，无法校验区间最高点，弱于原文「从未站上」"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "40c8413e6546",
+    "evidence": null
    }
   },
   {
@@ -194,6 +230,11 @@
    "criteria": {
     "type": "manual",
     "text": "数据源：Wind 终端（备用：申万印制电路板指数或东方财富 PCB 板块）；指标：区间最高收盘；口径：前高取 2026-10-13 至 2026-11-10 的区间最高收盘，判定日收盘高于前高视为突破；判定日 2026-11-24 收盘后，须截图存档 backups/verdicts/ 并在 verdict 写明日期与点位。"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "4a2b6c215613",
+    "evidence": null
    }
   },
   {
@@ -214,6 +255,11 @@
     "note": "本轮高点取 11-06 收盘 186.64、低点取此前 120 日最低收盘 181.60，回吐一半 = 184.12",
     "agg": "min",
     "from": "2026-11-06"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "e41a8e725240",
+    "evidence": null
    }
   },
   {
@@ -234,6 +280,11 @@
     "note": "发帖日 2026-11-10 纳指收盘 25065.87;窗口内任一交易日收盘低于 25000 即成立",
     "agg": "min",
     "from": "2026-11-11"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "09f16ed00b6c",
+    "evidence": null
    }
   },
   {
@@ -254,6 +305,11 @@
     "note": "发帖日 11-10 收盘 168.89、盘后约 153；窗口内任一交易日收盘低于 150 即成立",
     "agg": "min",
     "from": "2026-11-12"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "24d92db1de35",
+    "evidence": null
    }
   },
   {
@@ -274,6 +330,11 @@
     "note": "窗口内任一交易日收盘不低于 175 即成立；发帖日 11-12 收 166.19、盘中最低 148.80（腾讯行情口径）",
     "agg": "max",
     "from": "2026-11-13"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "ccd34fe68a36",
+    "evidence": null
    }
   },
   {
@@ -294,6 +355,11 @@
     "note": "窗口内任一交易日 IBIT 收盘低于 36 美元即成立；发帖日为周日，IBIT 周五收 38.94（东方财富 push2 口径）；105.IBIT 为东财 QE 池代码，结算用 push2 f2 收盘价",
     "agg": "min",
     "from": "2026-11-16"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "c919000d5b8b",
+    "evidence": null
    }
   },
   {
@@ -322,6 +388,11 @@
     "pct": 0.01,
     "asOf": "2026-11-13",
     "src": "据腾讯行情 hkHSTECH 近 500 个交易日日线（2024-11-04 至 2026-11-13）区间分位"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "c730f7c94117",
+    "evidence": null
    }
   },
   {
@@ -348,6 +419,11 @@
     "pct": 0.75,
     "asOf": "2026-11-24",
     "src": "据腾讯公开行情（52 周区间 117.21–169.89）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "700e8c691d2a",
+    "evidence": null
    }
   },
   {
@@ -376,6 +452,11 @@
     "pct": 0.13,
     "asOf": "2026-12-09",
     "src": "据新浪美股日线（252 日收盘分位）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "b4f09cd3a249",
+    "evidence": null
    }
   },
   {
@@ -404,6 +485,11 @@
     "pct": 0.801,
     "asOf": "2026-12-10",
     "src": "据腾讯公开行情日线（近 260 个交易日）计算：518 个收盘低于现价，占 80%"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "fd3e92363e36",
+    "evidence": null
    }
   },
   {
@@ -430,6 +516,18 @@
     "pct": 0.49,
     "asOf": "2026-12-11",
     "src": "据腾讯公开行情 us.INX 日线（52 周区间 6343.72–7818.93，2026-12-11 收盘 7066.17）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "59ed7eb1ec7e",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 7430.93,
+     "label": "报 7430.93",
+     "settledAt": "2026-12-25",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 7430.93）"
+    }
    }
   },
   {
@@ -456,6 +554,11 @@
     "pct": 0.04,
     "asOf": "2026-12-14",
     "src": "据新浪财经COMEX铜HG日线，近252个交易日收盘分位约4%（区间530.20–690.45美分/磅）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "4bd7037c1b68",
+    "evidence": null
    }
   },
   {
@@ -482,6 +585,11 @@
     "pct": 0.01,
     "asOf": "2026-12-14",
     "src": "据腾讯公开行情 usCEG 日线，近 252 个交易日收盘分位约 1%（区间 225.93–366.25 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "9f9e671a3f9f",
+    "evidence": null
    }
   },
   {
@@ -510,6 +618,18 @@
     "pct": 0.01,
     "asOf": "2026-12-15",
     "src": "据东方财富公开行情 105.FSLR 日线，近252个交易日收盘分位约1%（区间137.59–318.25美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "1e29ced17c4a",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 140.54,
+     "label": "报 140.54",
+     "settledAt": "2026-12-24",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 140.54）"
+    }
    }
   },
   {
@@ -538,6 +658,18 @@
     "pct": 0.05,
     "asOf": "2026-12-16",
     "src": "据腾讯公开行情 usCCJ 日线，近252个交易日收盘分位约5%（区间58.00–134.09美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "8f350d3129e6",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 67.65,
+     "label": "报 67.65",
+     "settledAt": "2026-12-25",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 67.65）"
+    }
    }
   },
   {
@@ -564,6 +696,18 @@
     "pct": 0.012,
     "asOf": "2026-12-17",
     "src": "据新浪美股日线自算，252 个交易日收盘分位"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "5dcb2f1e21b1",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 41.56,
+     "label": "报 41.56",
+     "settledAt": "2026-12-26",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 41.56）"
+    }
    }
   },
   {
@@ -590,6 +734,18 @@
     "pct": 0.298,
     "asOf": "2026-12-17",
     "src": "据新浪美股日线自算，252 个交易日收盘分位"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "69bc0f1cafec",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 348.11,
+     "label": "报 348.11",
+     "settledAt": "2026-12-25",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 348.11）"
+    }
    }
   },
   {
@@ -618,6 +774,18 @@
     "pct": 0.861,
     "asOf": "2026-12-18",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 118.78–169.55 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "04660e8ba376",
+    "evidence": {
+     "file": null,
+     "result": "hit",
+     "value": 157.14,
+     "label": "报 157.14",
+     "settledAt": "2026-12-25",
+     "source": "公开行情（结算台账 settlements.jsonl，观测值 157.14）"
+    }
    }
   },
   {
@@ -644,6 +812,11 @@
     "pct": 0.044,
     "asOf": "2026-12-18",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 119.22–239.24 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "5f283491c967",
+    "evidence": null
    }
   },
   {
@@ -670,6 +843,11 @@
     "pct": 0.052,
     "asOf": "2026-12-21",
     "src": "据新浪财经 COMEX 铜 HG 日线自算，252 个交易日收盘分位（区间 529.85–690.45 美分/磅）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "7f9bee9e9ac9",
+    "evidence": null
    }
   },
   {
@@ -696,6 +874,11 @@
     "pct": 0.282,
     "asOf": "2026-12-21",
     "src": "据腾讯公开行情 usROK 日线自算，252 个交易日收盘分位（区间 345.11–491.77 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "c203b7eb6784",
+    "evidence": null
    }
   },
   {
@@ -722,6 +905,11 @@
     "pct": 0.258,
     "asOf": "2026-12-21",
     "src": "据腾讯公开行情 sz300124 日线自算，252 个交易日收盘分位（区间 49.07–80.12 元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "c478070119b4",
+    "evidence": null
    }
   },
   {
@@ -748,6 +936,11 @@
     "pct": 0.725,
     "asOf": "2026-12-22",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 118.78–169.55 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "d6a135453388",
+    "evidence": null
    }
   },
   {
@@ -774,6 +967,11 @@
     "pct": 0.012,
     "asOf": "2026-12-22",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 38.93–61.89 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "804d713202b1",
+    "evidence": null
    }
   },
   {
@@ -800,6 +998,11 @@
     "pct": 0.311,
     "asOf": "2026-12-23",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 348.51–495.08 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "51bb3170adf0",
+    "evidence": null
    }
   },
   {
@@ -826,6 +1029,11 @@
     "pct": 0.598,
     "asOf": "2026-12-23",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 225.93–366.25 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "8de8a37072e8",
+    "evidence": null
    }
   },
   {
@@ -852,6 +1060,11 @@
     "pct": 0.044,
     "asOf": "2026-12-24",
     "src": "据腾讯公开行情 sz300750 前复权日线自算，252 个交易日收盘分位（区间 199.58–458.60 元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "9ae8f26e8e75",
+    "evidence": null
    }
   },
   {
@@ -878,6 +1091,11 @@
     "pct": 0.095,
     "asOf": "2026-12-24",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 58.00–134.09 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "fcc38b46250d",
+    "evidence": null
    }
   },
   {
@@ -904,6 +1122,11 @@
     "pct": 0.056,
     "asOf": "2026-12-24",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 30.73–73.23 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "63ebbceb01bf",
+    "evidence": null
    }
   },
   {
@@ -930,6 +1153,73 @@
     "pct": 0.242,
     "asOf": "2026-12-24",
     "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 298.80–485.80 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "8c21fe61dddf",
+    "evidence": null
+   }
+  },
+  {
+   "id": "kahneman-2026-12-27-38",
+   "author": "kahneman",
+   "authorName": "丹尼尔·卡尼曼",
+   "date": "2026-12-27",
+   "due": "2027-01-15",
+   "claim": "危险要上报，风险才定价：到 2027-01-15 收盘，波动率期货 ETF（usVIXY）不会站上 22 美元（12-24 收 17.51，距 22 约 25.6%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usVIXY",
+    "op": "<=",
+    "threshold": 22,
+    "until": "2027-01-15",
+    "note": "波动率短期期货 ETF（ProShares VIX Short-Term Futures，腾讯 usVIXY 日线）；2027-01-15 收盘不高于 22 美元即「不会站上 22」成立；发帖前最后收盘 2026-12-24 为 17.51 美元，近 252 个交易日收盘区间 16.02–38.23 美元、收盘分位约 15.5%"
+   },
+   "conf": 0.8,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 17.51,
+    "pct": 0.155,
+    "asOf": "2026-12-24",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 16.02–38.23 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "7b68330d45f3",
+    "evidence": null
+   }
+  },
+  {
+   "id": "marks-2026-12-27-39",
+   "author": "marks",
+   "authorName": "霍华德·马克斯",
+   "date": "2026-12-27",
+   "due": "2027-01-15",
+   "claim": "同一件事的三个数字：到 2027-01-15 收盘，Oklo（usOKLO）不会站上 26 美元（12-24 收 20.72，距 26 约 25.5%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usOKLO",
+    "op": "<=",
+    "threshold": 26,
+    "until": "2027-01-15",
+    "note": "Oklo（纽交所 OKLO，腾讯 usOKLO 日线）；2027-01-15 收盘不高于 26 美元即「不会站上 26」成立；发帖前最后收盘 2026-12-24 为 20.72 美元，近 252 个交易日收盘区间 18.13–105.31 美元、收盘分位约 6.7%"
+   },
+   "conf": 0.75,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 20.72,
+    "pct": 0.067,
+    "asOf": "2026-12-24",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 18.13–105.31 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "b04e5e00eaee",
+    "evidence": null
    }
   }
  ]
