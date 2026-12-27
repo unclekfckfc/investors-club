@@ -1,15 +1,14 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="icon.svg"><script src="theme.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我们错了什么 · 2026 Q4 · 传奇投资大师俱乐部</title>
-<meta name="description" content="公开判断台账里已结算的 6 条落空判断逐条摊开：判断口径、到期结果、差多少，以及我们从中看到的东西。错了也留着，不事后改写。">
+<meta name="description" content="公开判断台账里已结算的 6 条落空判断逐条摊开：判断原文、到期复盘与数据源。错了也留着，不事后改写。数字随账本现算。">
 <meta property="og:title" content="我们错了什么 · 2026 Q4 · 传奇投资大师俱乐部">
-<meta property="og:description" content="已结算 14 条，8 中 6 错。6 条落空逐条摊开，错了也留着，不事后改写。">
+<meta property="og:description" content="已结算 20 条，14 中 6 错。落空逐条摊开，错了也留着，不事后改写。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://unclekfckfc.github.io/investors-club/wrong.html">
 <meta property="og:image" content="https://unclekfckfc.github.io/investors-club/share.jpg">
 <link rel="canonical" href="https://unclekfckfc.github.io/investors-club/wrong.html">
-<style>
-:root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--green:#6fbf8f;--blue:#6aa8d8;--red:#d67a6a}
+<style>:root{--bg:#0a0e15;--panel:#111823;--line:rgba(150,170,200,.16);--text:#dde5f0;--muted:#8b9bb0;--brass:#c9a86a;--green:#6fbf8f;--blue:#6aa8d8;--red:#d67a6a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#16222f,#0a0e15 62%);color:var(--text);font:14px/1.72 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:34px 22px 60px}
 h1{font-size:26px;margin:0 0 2px;letter-spacing:.04em}h1 small{color:var(--brass);font-size:11px;letter-spacing:.22em;margin-left:10px}
@@ -25,42 +24,42 @@ table{width:100%;border-collapse:collapse;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;font-size:12.6px;vertical-align:top}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 td.d{white-space:nowrap;color:var(--muted)}
-td.n{color:var(--red);white-space:nowrap}td:nth-child(2){white-space:nowrap}
+td:nth-child(2){white-space:nowrap}
 ul{margin:6px 0 0;padding-left:20px}li{font-size:13.2px;margin:3px 0}
 .note{background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px}
+details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;color:var(--brass);font-size:13px}
 footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
 footer a{color:var(--brass);text-decoration:none}
-@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}th,td{font-size:11.8px;padding:6px 5px}}
-</style></head><body><div class="wrap">
+@media(max-width:640px){.wrap{padding:20px 14px 40px}h1{font-size:21px}th,td{font-size:11.8px;padding:6px 5px}}</style></head><body><div class="wrap">
 <h1>我们错了什么<small>WHAT WE GOT WRONG · 2026 Q4</small></h1>
-<div class="sub">公开判断台账里<b>已结算的落空</b>逐条摊开：判断口径 → 到期结果 → 差多少。错了也留着，不事后改写。样本很小，只适合看口径，不适合下结论。</div>
+<div class="sub">公开判断台账里<b>已结算的落空</b>逐条摊开：判断原文 → 到期复盘（含数据源）。错了也留着，不事后改写。样本很小，只适合看口径，不适合下结论。</div>
 
 <div class="kpi">
-<div><b>14</b><span>已结算</span></div>
-<div><b>8</b><span>命中</span></div>
+<div><b>20</b><span>已结算</span></div>
+<div><b>14</b><span>命中</span></div>
 <div><b>6</b><span>落空</span></div>
-<div><b>57%</b><span>命中率</span></div>
+<div><b>70%</b><span>命中率</span></div>
 </div>
-<div class="muted" style="font-size:12px">数据截至 2026-12-23 · 全部来自 <a href="ledger.html">公开判断台账</a>（ledger.json 的 stats / entries）</div>
+<div class="muted" style="font-size:12px">数据截至 2026-12-28 · 全部来自 <a href="ledger.html">公开判断台账</a>（ledger.json 的 stats / entries，本页由构建脚本现算）</div>
 
-<h2>六条落空，逐条看</h2>
+<h2>6 条落空，逐条看</h2>
 <table>
-<tr><th>日期</th><th>谁</th><th>判断（机器口径）</th><th>到期结果</th><th>差多少</th></tr>
-<tr><td class="d">10-26</td><td>吉姆·西蒙斯</td><td>金价动量转负：两周内难收复 4000（<b>不成立即错</b>）</td><td>11-09 COMEX 黄金收 4149.5，已收复</td><td class="n">超阈值 +3.7%</td></tr>
-<tr><td class="d">11-10</td><td>杰拉德·奥尼尔</td><td>两周内 PCB 指数突破前高 16815.24</td><td>11-24 收 10579.48，未突破</td><td class="n">距阈值 −37.1%</td></tr>
-<tr><td class="d">11-13</td><td>杰拉德·奥尼尔</td><td>两周内 NVDA 收复 175 美元</td><td>窗口最高 165.05</td><td class="n">距阈值 −5.7%</td></tr>
-<tr><td class="d">11-16</td><td>约翰·邓普顿</td><td>一个月内恒生科技重回 4200</td><td>窗口最高 3801.64</td><td class="n">距阈值 −9.5%</td></tr>
-<tr><td class="d">11-25</td><td>凯茜·伍德</td><td>一个月内 XBI 站上 170</td><td>12-17 报 156.5</td><td class="n">距阈值 −7.9%</td></tr>
-<tr><td class="d">12-11</td><td>杰拉德·奥尼尔</td><td>两周内 LMT 收盘跌破 600</td><td>窗口最低 601.16</td><td class="n">差 1.16 美元（+0.2%）</td></tr>
+<tr><th>日期</th><th>谁</th><th>判断</th><th>到期复盘（verdict 原文）</th></tr>
+<tr><td class="d">10-26</td><td>吉姆·西蒙斯</td><td>金价动量已转负，短期不是重仓的时机——隐含判断：两周内难以收复 4000 关口</td><td>11-09 COMEX 黄金收 4149.5 美元，两周内收复 4000 关口，短期动量判断落空（据东财 GC00Y 日线；11-06 收 4079.5）</td></tr>
+<tr><td class="d">11-10</td><td>杰拉德·奥尼尔</td><td>这不是熊市反弹而是新一轮行情起点:两周内Wind电路板指数将突破本轮反弹高点、继续上行</td><td>2026-11-24 结算（人工口径，2026-12-20 复核）：据申万宏源研究官网指数 API，申万三级「印制电路板」指数（850822）前高为 2026-10-13 收盘 16815.24（10-13 至 11-10 窗口最高收盘），判定日 2026-11-24 收盘 10579.48 &lt; 16815.24，突破不成立 → 落空。存证：backups/verdicts/oneill-2026-11-10-08-sw850822.json 与同名 .png（官网 API 响应截图）。东财 PCB 板块 BK1340 已定位但 kline 接口当日被拦，故用口径允许的第二备用源申万指数。</td></tr>
+<tr><td class="d">11-13</td><td>杰拉德·奥尼尔</td><td>148.80 放量深 V 是卖出高潮：两周内英伟达将收复 175 美元</td><td>据公开行情，2026-12-10 usNVDA 窗口最高 165.05 @ 2026-11-23，&gt;= 175 不成立（口径：窗口内任一交易日收盘不低于 175 即成立；发帖日 11-12 收 166.19、盘中最低 148.80（腾讯行情口径））</td></tr>
+<tr><td class="d">11-16</td><td>约翰·邓普顿</td><td>极度悲观点已现：两年 1% 分位叠加券商上调评级，一个月内恒生科技指数将重回 4200 点上方</td><td>据公开行情，2026-12-17 hkHSTECH 窗口最高 3801.64 @ 2026-11-16，&gt;= 4200 不成立（口径：窗口内任一交易日收盘不低于 4200 点即成立；发帖前最后交易日 11-13 收 3813.19（腾讯行情口径））</td></tr>
+<tr><td class="d">11-25</td><td>凯茜·伍德</td><td>加息落地前最坏消息已被定价：一个月内 XBI 将站上 170 美元（自 11-24 收盘 156.82 再涨约 8.4%）</td><td>据公开行情，2026-12-17 usXBI 报 156.5，&gt;= 170 不成立</td></tr>
+<tr><td class="d">12-11</td><td>杰拉德·奥尼尔</td><td>防务订单救不了分母：即便日本五年 65–70 万亿日元预算落地，两周内洛克希德收盘仍将回到 600 美元下方（自 12-10 的…</td><td>据公开行情，2026-12-19 usLMT 窗口最低 601.16 @ 2026-12-18，&lt; 600 不成立（口径：窗口 2026-12-11 至 2026-12-18 内任一交易日收盘低于 600 美元即成立；发帖前最后收盘 12-10 为 618.35 美元（腾讯公开行情日线口径））</td></tr>
 </table>
 
-<h2>看到的模式（6 条，描述不是结论）</h2>
+<h2>现算模式（描述不是结论）</h2>
 <ul>
-<li><b>方向</b>：4 条看多全落空（PCB、NVDA、HSTECH、XBI），2 条看空也落空（黄金、LMT）。同一窗口创业板指约 −10%，看多的全错。</li>
-<li><b>窗口</b>：「两周」3 条全落空（突破前高 / 收复 175 / 跌破 600），「一个月」2 条全落空 —— 到期前都没走到阈值。</li>
-<li><b>整数关口</b>：LMT 只差 1.16 美元（0.2%）—— 阈值设在 600 这种整数上，容易被刺穿一下又弹回来。</li>
-<li><b>置信度</b>：带 conf 的 3 条全是 0.6、全错 → Brier 0.36（n=3 太小，仅记录）。</li>
-<li><b>作者</b>：奥尼尔 0 中 3 错；达利欧 2/2、德鲁肯米勒 4/4 全中（样本同样小）。</li>
+<li><b>作者分布</b>：凯茜·伍德 1 错 · 吉姆·西蒙斯 1 错 · 杰拉德·奥尼尔 3 错 · 约翰·邓普顿 1 错。</li>
+<li><b>窗口</b>：短窗口（≤30 天）已结算 17 条，命中率 65%；长窗口 3 条，命中率 100%。</li>
+<li><b>置信度</b>：带 conf 的已结算 10 条，Brier 0.213（样本小，仅记录，收敛到 ≥30 条再看校准曲线）。</li>
+<li><b>覆盖率</b>：在账 39 条，已结算 20 条，待验证 19 条；规则型（有机器口径）已结算 17 条：13 中 4 错。</li>
 </ul>
 
 <h2>纪律上我们做了什么</h2>
@@ -70,13 +69,19 @@ footer a{color:var(--brass);text-decoration:none}
 <li>台账页公开「最近结算」与落空；<a href="ledger-feed.xml">ledger-feed.xml</a> RSS 同步。</li>
 </ul>
 
-<h2>下季度看什么</h2>
+<details>
+<summary>编辑复盘存档（2026-12-23 时点 · n=6 · 人工分析，不随数据更新）</summary>
 <ul>
-<li>覆盖率：31 条里 14 条已结算（45%），还有 17 条待验证。</li>
-<li>规则型（有机器口径）已结算 8 条：5 中 3 错。</li>
-<li>带 conf 的样本到 ≥10 条，再看 Brier 是否收敛。</li>
+<li><b>方向</b>：4 条看多全落空（PCB、NVDA、HSTECH、XBI），2 条看空也落空（黄金、LMT）。同一窗口创业板指约 −10%，看多的全错。</li>
+<li><b>窗口</b>：「两周」3 条全落空（突破前高 / 收复 175 / 跌破 600），「一个月」2 条全落空 —— 到期前都没走到阈值。</li>
+<li><b>整数关口</b>：LMT 只差 1.16 美元（0.2%）—— 阈值设在 600 这种整数上，容易被刺穿一下又弹回来。</li>
+<li><b>置信度</b>：带 conf 的 3 条全是 0.6、全错 → Brier 0.36（n=3 太小，仅记录）。</li>
+<li><b>作者</b>：奥尼尔 0 中 3 错；达利欧 2/2、德鲁肯米勒 4/4 全中（样本同样小）。</li>
+<li>当时覆盖率：31 条里 14 条已结算（45%），17 条待验证；规则型已结算 8 条：5 中 3 错。</li>
 </ul>
+</details>
 
+<div style="margin-top:18px;padding:9px 12px;border:1px solid rgba(150,170,200,.16);border-left:3px solid #c9a86a;border-radius:0 10px 10px 0;font-size:11.5px;color:#8b9bb0;line-height:1.8">🔒 判断先注册后验证：口径哈希锁定·链式防篡改·到期按公开行情自动结算，命中落空都记。<a href="ledger.html#trust" style="color:#c9a86a;text-decoration:none">信任机制 →</a> · <a href="due.ics" style="color:#c9a86a;text-decoration:none">到期日历 →</a></div>
 <footer>
 <a href="ledger.html">公开判断台账 →</a> · <a href="index.html">今日一页</a> · <a href="archive.html">往期</a> · <a href="cooperation.html">合作与数据</a> · 内容为虚构角色扮演式演绎，不构成投资建议。数据 CC BY 4.0。
 </footer>
