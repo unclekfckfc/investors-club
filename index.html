@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -94,12 +94,25 @@ footer a{color:var(--brass);text-decoration:none}
   body{font-size:16px}
   .sub{font-size:14px}
   details .body{font-size:14px}
+  .claim{font-size:16.5px}
+  .obs{font-size:13.5px}
+  .row{font-size:13.5px}
+  .risk{font-size:13px}
+}
+@media print{
+  /* 打印/存 PDF：白底黑字，去掉分享按钮与封面图，卡片不跨页截断 */
+  :root{--bg:#fff;--card:#fff;--line:#bbb;--cream:#111;--muted:#444;--gold:#333;--brass:#333;--up:#0a6;--dn:#a00}
+  body{background:#fff;color:#111;font-size:12px}
+  #shareBtn,.cover img,.cover-tip{display:none}
+  a{color:#111;text-decoration:none}
+  .num,.card,details{break-inside:avoid}
+  footer{color:#555}
 }
 </style>
-<script>window.__PH__={"start":"2026-10-28","end":"2026-12-22","nDays":40,"startEquity":1000000,"endEquity":1104637,"totalReturnPct":10.46,"maxDrawdownPct":3.06,"sharpe":4.11,"winDaysPct":61.54,"benchmarkPct":-13.28,"excessPct":23.74,"closedCount":11,"openCount":13};</script></head>
-<body data-build="2026-12-27T074139" data-auto="AUTO|0738">
+<script>window.__PH__={"start":"2026-10-28","end":"2026-12-24","nDays":42,"startEquity":1000000,"endEquity":1107533,"totalReturnPct":10.75,"maxDrawdownPct":3.06,"sharpe":4.08,"winDaysPct":60.98,"benchmarkPct":-15.06,"excessPct":25.81,"closedCount":16,"openCount":18};</script></head>
+<body data-build="2026-12-28T073912" data-auto="AUTO|0737">
 <div style="background:#3a1212;color:#f0d9c0;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:1px">虚构创意演示 · 所有人物言论均为创作演绎，不代表本人及家属；内容不构成任何投资建议</div>
-<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-27 内容已生成 · 引擎 2026-12-27 07:41 构建</div>
+<div id="health-bar" style="background:#0f2a1a;color:#9fe0b4;font-size:12px;text-align:center;padding:5px 10px;letter-spacing:1px">✓ 今日 2026-12-28 内容已生成 · 引擎 2026-12-28 07:39 构建</div>
 <div class="wrap">
   <div class="top">
     <div class="brand">传奇投资大师俱乐部</div>
@@ -138,6 +151,9 @@ footer a{color:var(--brass);text-decoration:none}
 
   <div class="kicker">账本与接下来</div>
   <div class="card" id="bBook"></div>
+  <div id="bTrust" style="margin:8px 0 0;padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:0 10px 10px 0;font-size:11.5px;color:#7d7160;line-height:1.8">
+    🔒 <b style="color:var(--brass)">这些判断怎么保真</b>：先注册、后验证——判断口径在发帖前哈希锁定、链式防篡改；到期按公开行情自动结算，命中落空都记；事实差错走勘误标注，原文不重写。<a href="ledger.html#trust" style="color:var(--brass);text-decoration:none">看信任机制 →</a> · <a href="due.ics" style="color:var(--brass);text-decoration:none">订阅到期日历 →</a>
+  </div>
 
   <div class="kicker">今天带走一句话</div>
   <div class="card" id="bQuote" style="border-left:3px solid var(--brass)"></div>
@@ -170,12 +186,12 @@ footer a{color:var(--brass);text-decoration:none}
   </footer>
 </div>
 
-<script src="daily-brief.js?v=3462efc8"></script>
-<script src="book.js?v=4c6c04c6"></script>
-<script src="paper.js?v=27e7fe87"></script>
-<script src="future-index.js?v=11f937ef"></script>
-<script src="future-nav.js?v=b34f87fa"></script>
-<script src="tech-tree.js?v=5293451e"></script>
+<script src="daily-brief.js?v=0bd1edf9"></script>
+<script src="book.js?v=b0b91eec"></script>
+<script src="paper.js?v=df023f04"></script>
+<script src="future-index.js?v=9a764667"></script>
+<script src="future-nav.js?v=51650241"></script>
+<script src="tech-tree.js?v=b62ab753"></script>
 <script>
 /* ===== 构建时从 index.html 复制的唯一实现（不手改，改主站即同步）===== */
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -221,6 +237,10 @@ function sectorContrib(FIDX,FNAV){
   });
   arr.sort(function(a,b){return a.c-b.c});
   return {asOf:last.date,nav:last.nav,base:FIDX.base,indexRet:(last.nav/FIDX.base-1)*100,sum:sum,rows:arr};
+}
+function errataLine(b){
+  if(!b.errata||!b.errata.note)return '';
+  return '<div style="font-size:11.5px;color:#e8c97a;background:rgba(232,201,122,.08);border-left:2px solid #e8c97a;padding:6px 8px;margin:6px 0 0;line-height:1.7"><b>勘误</b>（'+esc(b.errata.date||'')+'）：'+esc(b.errata.note)+(b.errata.original?'<br><span style="color:var(--muted)">原文：'+esc(b.errata.original)+'</span>':'')+'</div>';
 }
 /* ===== 名字映射（同样由构建脚本从主站抽取）===== */
 var MSTR={"buffett":"沃伦·巴菲特","munger":"查理·芒格","graham":"本杰明·格雷厄姆","duan":"段永平","lynch":"彼得·林奇","fisher":"菲利普·费雪","wood":"凯茜·伍德","dalio":"瑞·达利欧","soros":"乔治·索罗斯","templeton":"约翰·邓普顿","marks":"霍华德·马克斯","bogle":"约翰·博格","simons":"吉姆·西蒙斯","livermore":"杰西·利弗莫尔","druckenmiller":"斯坦利·德鲁肯米勒","ptj":"保罗·都铎·琼斯","rogers":"吉姆·罗杰斯","burry":"迈克尔·伯里","gross":"比尔·格罗斯","grantham":"杰里米·格兰瑟姆","thorp":"爱德·索普","kostolany":"安德烈·科斯托拉尼","lilu":"李录","zhanglei":"张磊","schloss":"沃尔特·施洛斯","klarman":"塞思·卡拉曼","musk":"埃隆·马斯克","jensen":"黄仁勋","pichai":"桑达尔·皮查伊","zuck":"马克·扎克伯格","keynes":"约翰·梅纳德·凯恩斯","kahneman":"丹尼尔·卡尼曼","greenblatt":"乔尔·格林布拉特","robertson":"朱利安·罗伯逊","sonline":"孙正义","rockefeller":"约翰·D·洛克菲勒","venter":"克雷格·文特尔","welch":"杰克·韦尔奇","bezos":"杰夫·贝索斯","oneill":"杰拉德·奥尼尔","asimov":"艾萨克·阿西莫夫","korolev":"谢尔盖·科罗廖夫","rickover":"海曼·里科弗","sagan":"卡尔·萨根","visitor":"访客（你）"};
@@ -295,7 +315,7 @@ function symName(c){return (SYM&&SYM[c])||c}
   cands.sort(function(a,b){return String(b.date)>String(a.date)?1:-1});
   var pick=cands[0];
   if(pick){
-    el('bToday').innerHTML='<p class="claim">'+esc(pick.claim)+'</p>'
+    el('bToday').innerHTML='<p class="claim"><span title="判断口径已在发帖前哈希注册，链式防篡改" style="cursor:help">🔒</span> '+esc(pick.claim)+'</p>'+errataLine(pick)
       +'<div class="obs">'+obsLine(pick)+esc(name(pick.m))+'</div>'
       +(pick.rule.note?'<div class="risk">判定口径：'+esc(pick.rule.note)+'</div>':'');
   }else{
@@ -330,7 +350,7 @@ function symName(c){return (SYM&&SYM[c])||c}
       return '<div class="row"><span class="when">'+esc(x.due)+'</span><span>'
         +(x.status==='hit'?'<b style="color:var(--up)">命中</b>':'<b style="color:var(--dn)">落空</b>')
         +' · '+esc(clip(x.claim,30))
-        +(x.verdict?' <span style="color:#7d7160;font-size:11.5px">'+esc(clip(x.verdict,28))+'</span>':'')+'</span></div>';
+        +(x.verdict?' <span style="color:#7d7160;font-size:11.5px">'+esc(clip(x.verdict,28))+'</span>':'')+'</span></div>'+errataLine(x);
     }).join('');
   }else{
     el('bRecentK').style.display='none';el('bRecent').style.display='none';el('bRecentLink').style.display='none';
@@ -362,17 +382,22 @@ function symName(c){return (SYM&&SYM[c])||c}
 })();
 </script>
 <script>
-/* 判断依据：给当期判断挂一个可点的公开行情页（没有映射就不显示，不编链接） */
+/* 判断依据：当期每条规则型判断各挂一个可点的公开行情页（没有映射就如实写「暂无映射」，不编链接）
+   2026-12-27：原先只取当天第一条（usVIXY），读者看不到其余判断的依据；L4 也因此只要「≥1 个链接」就能蒙混过关 */
 (function(){
   try{
     var BK=window.__BOOK__||[], DL=window.__DAILY_LIST__||[], SRC=window.__BOOK_SRC__||{};
     var last=DL.slice().sort(function(a,b){return a.date<b.date?-1:1}).pop();
     if(!last) return;
-    var e=BK.filter(function(x){return x.date===last.date&&x.rule&&x.rule.symbol})[0]||BK.filter(function(x){return x.rule&&x.rule.symbol}).sort(function(a,b){return a.date<b.date?-1:1}).pop();
+    var ph=BK.filter(function(x){return x.date===last.date&&x.rule&&x.rule.symbol});
+    if(!ph.length){var d=BK.filter(function(x){return x.rule&&x.rule.symbol}).map(function(x){return x.date}).sort().pop();ph=BK.filter(function(x){return x.date===d&&x.rule&&x.rule.symbol});}
     var box=document.getElementById('bSrcLink');
-    if(!e||!box) return;
-    var url=SRC[e.rule.symbol];
-    box.innerHTML=url?('依据（'+e.date+' 的判断）：<a href="'+url+'" target="_blank" rel="noopener" style="color:var(--brass);text-decoration:none">查行情 '+e.rule.symbol+'</a> · 到 '+e.due+' 按同一口径核对'):'依据：该标的暂无公开行情映射，到期请按原文口径人工核对';
+    if(!ph.length||!box) return;
+    var parts=ph.map(function(e){
+      var url=SRC[e.rule.symbol];
+      return url?('<a href="'+url+'" target="_blank" rel="noopener" style="color:var(--brass);text-decoration:none">查行情 '+e.rule.symbol+'</a>'):('查行情 '+e.rule.symbol+'（暂无公开行情映射，到期按原文口径人工核对）');
+    });
+    box.innerHTML='依据（'+ph[0].date+' 的 '+ph.length+' 条判断）：'+parts.join(' · ')+' · 到 '+ph[0].due+' 按同一口径核对';
   }catch(x){}
 })();
 </script>
@@ -471,6 +496,6 @@ function symName(c){return (SYM&&SYM[c])||c}
 })();
 </script>
 <script data-goatcounter="https://unclekfckfc.goatcounter.com/count" async src="count.js"></script>
-<script>(function(){var PAGE="2026-12-27T074139";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var PAGE="2026-12-28T073912";try{fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===PAGE)return;var k="bc_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?b="+encodeURIComponent(j.build))}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
