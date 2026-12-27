@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-27",
+ "generatedAt": "2026-12-28",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -103,6 +103,18 @@
    "brier": null
   },
   {
+   "author": "kahneman",
+   "authorName": "丹尼尔·卡尼曼",
+   "total": 2,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.122
+  },
+  {
    "author": "rickover",
    "authorName": "海曼·里科弗",
    "total": 2,
@@ -151,18 +163,6 @@
    "brier": 0.36
   },
   {
-   "author": "kahneman",
-   "authorName": "丹尼尔·卡尼曼",
-   "total": 1,
-   "decided": 1,
-   "hit": 1,
-   "miss": 0,
-   "pending": 0,
-   "due": 0,
-   "hitRate": 1,
-   "brier": 0.122
-  },
-  {
    "author": "musk",
    "authorName": "埃隆·马斯克",
    "total": 1,
@@ -197,6 +197,18 @@
    "due": 0,
    "hitRate": null,
    "brier": null
+  },
+  {
+   "author": "marks",
+   "authorName": "霍华德·马克斯",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
   }
  ],
  "byDueYear": {
@@ -206,7 +218,7 @@
    "hit": 14
   },
   "2027": {
-   "total": 11,
+   "total": 13,
    "decided": 0,
    "hit": 0
   }
