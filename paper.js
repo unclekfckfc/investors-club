@@ -399,6 +399,16 @@ window.__PAPER__ = {
       id: 'p32', m: 'jensen', date: '2026-12-26', symbol: 'usTSM', name: '台积电', dir: 1,
       entry: 348.11, stop: 325, mark: 348.11, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
       thesis: '算力往产线上搬，先收钱的是代工与封装：到 2027-', ruleText: '到期不低于 325 即成立（自动折算）'
+    },
+    {
+      id: 'p33', m: 'kahneman', date: '2026-12-27', symbol: 'usVIXY', name: 'usVIXY', dir: -1,
+      entry: 17.51, stop: 22, mark: 17.51, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      thesis: '危险要上报，风险才定价：到 2027-01-15 收', ruleText: '到期不高于 22 即成立（自动折算）'
+    },
+    {
+      id: 'p34', m: 'marks', date: '2026-12-27', symbol: 'usOKLO', name: 'usOKLO', dir: -1,
+      entry: 20.72, stop: 26, mark: 20.72, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      thesis: '同一件事的三个数字：到 2027-01-15 收盘，', ruleText: '到期不高于 26 即成立（自动折算）'
     }
   ],
   sources: {
