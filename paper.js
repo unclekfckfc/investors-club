@@ -23,7 +23,7 @@ window.__PAPER__ = {
     base: 'CNY',
     pair: 'USDCNH',
     src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
-    asOf: '2026-12-26',
+    asOf: '2026-12-28',
     rates: {
      
           "2026-09-28": 6.7126,
@@ -91,7 +91,8 @@ window.__PAPER__ = {
           "2026-12-23": 6.7091,
           "2026-12-24": 6.6799,
           "2026-12-25": 6.6811,
-          "2026-12-26": 6.6845
+          "2026-12-26": 6.6845,
+          "2026-12-28": 6.6818
     
     }
   },
@@ -252,7 +253,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p3', m: 'druckenmiller', date: '2026-11-09', symbol: 'hf_OIL', name: '原油', dir: -1,
-      entry: 92.26, stop: 100, mark: 87.91, entrySrc: 'sina:2026-11-09',
+      entry: 92.26, stop: 100, mark: 87.5, entrySrc: 'sina:2026-11-09',
       thesis: '供给过剩压过地缘溢价', ruleText: '到期低于 100 即成立'
     },
     {
@@ -307,7 +308,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p14', m: 'rogers', date: '2026-12-14', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 529.85, stop: 530.2, mark: 551.53, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
+      entry: 529.85, stop: 530.2, mark: 554.49, entryDate: '2026-12-14', entrySrc: 'sina:2026-12-14',
       thesis: '铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，', ruleText: '到期不低于 530.2 即成立（自动折算）'
     },
     {
@@ -347,7 +348,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p22', m: 'dalio', date: '2026-12-21', symbol: 'hf_HG', name: 'COMEX 铜', dir: 1,
-      entry: 548.55, stop: 520, mark: 551.53, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
+      entry: 548.55, stop: 520, mark: 554.49, entryDate: '2026-12-21', entrySrc: 'sina:2026-12-21',
       thesis: '铜价先替 AI 说了句话：到 2026-12-31 ', ruleText: '到期不低于 520 即成立（自动折算）'
     },
     {
@@ -409,6 +410,16 @@ window.__PAPER__ = {
       id: 'p34', m: 'marks', date: '2026-12-27', symbol: 'usOKLO', name: 'usOKLO', dir: -1,
       entry: 20.72, stop: 26, mark: 20.72, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
       thesis: '同一件事的三个数字：到 2027-01-15 收盘，', ruleText: '到期不高于 26 即成立（自动折算）'
+    },
+    {
+      id: 'p35', m: 'graham', date: '2026-12-28', symbol: 'sz300750', name: 'sz300750', dir: -1,
+      entry: 206.4, stop: 235, mark: 206.4, entryDate: '2026-12-25', entrySrc: 'tencent:2026-12-25',
+      thesis: '好消息都摊在桌上了，要问的是好多少倍：到 2027-', ruleText: '到期低于 235 即成立（自动折算）'
+    },
+    {
+      id: 'p36', m: 'venter', date: '2026-12-28', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: -1,
+      entry: 157.14, stop: 175, mark: 157.14, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
+      thesis: '受理只是证据等级的最低一档：到 2027-01-15', ruleText: '到期低于 175 即成立（自动折算）'
     }
   ],
   sources: {
