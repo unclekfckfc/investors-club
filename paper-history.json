@@ -8,22 +8,22 @@
   "end": "2026-12-24",
   "nDays": 42,
   "startEquity": 1000000,
-  "endEquity": 1107533,
-  "totalReturnPct": 10.75,
+  "endEquity": 1107434,
+  "totalReturnPct": 10.74,
   "maxDrawdownPct": 3.06,
   "sharpe": 4.08,
   "winDaysPct": 60.98,
   "benchmarkPct": -15.06,
-  "excessPct": 25.81,
+  "excessPct": 25.8,
   "closedCount": 16,
-  "openCount": 18
+  "openCount": 20
  },
  "attribution": {
   "benchmark": "创业板指 sz399006（人民币计价口径，与 stats.benchmarkPct 同源）",
   "nObs": 41,
   "beta": -0.144,
   "alphaDaily": 0.002,
-  "alphaAnnualPct": 51.59,
+  "alphaAnnualPct": 51.54,
   "r2": 0.2088,
   "closedRealized": 96706,
   "closedN": 16,
@@ -540,10 +540,10 @@
   },
   {
    "d": "2026-12-24",
-   "equity": 1107533,
-   "pnl": 107533,
-   "retPct": 0.1075,
-   "open": 18
+   "equity": 1107434,
+   "pnl": 107434,
+   "retPct": 0.1074,
+   "open": 19
   }
  ],
  "trades": [
@@ -1124,6 +1124,40 @@
    "holdDays": null,
    "thesis": "同一件事的三个数字：到 2027-01-15 收盘，",
    "rule": "到期不高于 26 即成立（自动折算）"
+  },
+  {
+   "id": "p35",
+   "date": "2026-12-28",
+   "symbol": "sz300750",
+   "name": "sz300750",
+   "dir": -1,
+   "state": "open",
+   "entry": 206.4,
+   "stop": 235,
+   "stopDist": 0.1386,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "好消息都摊在桌上了，要问的是好多少倍：到 2027-",
+   "rule": "到期低于 235 即成立（自动折算）"
+  },
+  {
+   "id": "p36",
+   "date": "2026-12-28",
+   "symbol": "usXBI",
+   "name": "生物科技 ETF XBI",
+   "dir": -1,
+   "state": "open",
+   "entry": 157.14,
+   "stop": 175,
+   "stopDist": 0.1137,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "受理只是证据等级的最低一档：到 2027-01-15",
+   "rule": "到期低于 175 即成立（自动折算）"
   }
  ]
 }
