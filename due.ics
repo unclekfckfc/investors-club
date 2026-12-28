@@ -157,4 +157,20 @@ SUMMARY:霍华德·马克斯：同一件事的三个数字：到 2027-01-15 收�
 DESCRIPTION:判定口径：usOKLO <= 26 · 发布 2026-12-27 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-marks-2026-12-27-39
 URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-marks-2026-12-27-39
 END:VEVENT
+BEGIN:VEVENT
+UID:graham-2026-12-28-40@investors-club
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:本杰明·格雷厄姆：好消息都摊在桌上了，要问的是好多少倍：到 2027-01-15 收盘，宁德时代（sz300750）不会站上 235 元（…
+DESCRIPTION:判定口径：sz300750 < 235 · 发布 2026-12-28 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-28-40
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-28-40
+END:VEVENT
+BEGIN:VEVENT
+UID:venter-2026-12-28-41@investors-club
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:克雷格·文特尔：受理只是证据等级的最低一档：到 2027-01-15 收盘，生物科技 ETF（usXBI）不会站上 175 美元（12-…
+DESCRIPTION:判定口径：usXBI < 175 · 发布 2026-12-28 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28-41
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28-41
+END:VEVENT
 END:VCALENDAR
