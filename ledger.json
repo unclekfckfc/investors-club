@@ -8,11 +8,11 @@
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 39,
+  "total": 41,
   "decided": 20,
   "hit": 14,
   "miss": 6,
-  "pending": 19,
+  "pending": 21,
   "due": 0,
   "hitRate": 0.7,
   "calibration": {
@@ -1219,6 +1219,68 @@
    "trust": {
     "registered": true,
     "lockHash": "b04e5e00eaee",
+    "evidence": null
+   }
+  },
+  {
+   "id": "graham-2026-12-28-40",
+   "author": "graham",
+   "authorName": "本杰明·格雷厄姆",
+   "date": "2026-12-28",
+   "due": "2027-01-15",
+   "claim": "好消息都摊在桌上了，要问的是好多少倍：到 2027-01-15 收盘，宁德时代（sz300750）不会站上 235 元（12-25 收 206.40 元，距 235 约 13.8%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "sz300750",
+    "op": "<",
+    "threshold": 235,
+    "until": "2027-01-15",
+    "note": "宁德时代（深市 300750，腾讯 sz300750 日线）；2027-01-15 收盘低于 235 元即「不会站上 235」成立；发帖前最后收盘 2026-12-25 为 206.40 元，近 252 个交易日收盘区间 199.58–460.00 元、收盘分位约 4.4%"
+   },
+   "conf": 0.7,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 206.4,
+    "pct": 0.044,
+    "asOf": "2026-12-25",
+    "src": "据新浪 A 股日线自算，252 个交易日收盘分位（区间 199.58–460.00 元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "b5e4368fdaec",
+    "evidence": null
+   }
+  },
+  {
+   "id": "venter-2026-12-28-41",
+   "author": "venter",
+   "authorName": "克雷格·文特尔",
+   "date": "2026-12-28",
+   "due": "2027-01-15",
+   "claim": "受理只是证据等级的最低一档：到 2027-01-15 收盘，生物科技 ETF（usXBI）不会站上 175 美元（12-24 收 157.14，距 175 约 11.4%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usXBI",
+    "op": "<",
+    "threshold": 175,
+    "until": "2027-01-15",
+    "note": "生物科技 ETF-SPDR（腾讯 usXBI 日线）；2027-01-15 收盘低于 175 美元即「不会站上 175」成立；发帖前最后收盘 2026-12-24 为 157.14 美元，近 252 个交易日收盘区间 118.78–169.55 美元、收盘分位约 80.2%（阈值 175 高于该区间上沿）"
+   },
+   "conf": 0.7,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 157.14,
+    "pct": 0.802,
+    "asOf": "2026-12-24",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 118.78–169.55 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "b53da1c2e849",
     "evidence": null
    }
   }
