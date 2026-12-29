@@ -173,4 +173,20 @@ SUMMARY:克雷格·文特尔：受理只是证据等级的最低一档：到 202
 DESCRIPTION:判定口径：usXBI < 175 · 发布 2026-12-28 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28-41
 URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28-41
 END:VEVENT
+BEGIN:VEVENT
+UID:oneill-2026-12-29-42@investors-club
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:杰拉德·奥尼尔：现货先掉头、长约还在签，两条曲线别互证：到 2027-01-15 收盘，台积电（usTSM）不会跌破 330 美元（12…
+DESCRIPTION:判定口径：usTSM >= 330 · 发布 2026-12-29 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-oneill-2026-12-29-42
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-oneill-2026-12-29-42
+END:VEVENT
+BEGIN:VEVENT
+UID:simons-2026-12-29-43@investors-club
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:吉姆·西蒙斯：管制管的是物项，报表上看的是交付周期：到 2027-01-15 收盘，汇川技术（sz300124）不会跌破 55 元（1…
+DESCRIPTION:判定口径：sz300124 >= 55 · 发布 2026-12-29 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29-43
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29-43
+END:VEVENT
 END:VCALENDAR
