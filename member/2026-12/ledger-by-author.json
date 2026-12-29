@@ -103,6 +103,18 @@
    "brier": null
   },
   {
+   "author": "venter",
+   "authorName": "克雷格·文特尔",
+   "total": 3,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 3,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
    "author": "kahneman",
    "authorName": "丹尼尔·卡尼曼",
    "total": 2,
@@ -130,17 +142,17 @@
    "author": "welch",
    "authorName": "杰克·韦尔奇",
    "total": 2,
-   "decided": 0,
-   "hit": 0,
+   "decided": 1,
+   "hit": 1,
    "miss": 0,
-   "pending": 2,
+   "pending": 1,
    "due": 0,
-   "hitRate": null,
-   "brier": null
+   "hitRate": 1,
+   "brier": 0.16
   },
   {
-   "author": "venter",
-   "authorName": "克雷格·文特尔",
+   "author": "rockefeller",
+   "authorName": "约翰·D·洛克菲勒",
    "total": 2,
    "decided": 0,
    "hit": 0,
@@ -151,8 +163,8 @@
    "brier": null
   },
   {
-   "author": "rockefeller",
-   "authorName": "约翰·D·洛克菲勒",
+   "author": "graham",
+   "authorName": "本杰明·格雷厄姆",
    "total": 2,
    "decided": 0,
    "hit": 0,
@@ -209,28 +221,16 @@
    "due": 0,
    "hitRate": null,
    "brier": null
-  },
-  {
-   "author": "graham",
-   "authorName": "本杰明·格雷厄姆",
-   "total": 1,
-   "decided": 0,
-   "hit": 0,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": null,
-   "brier": null
   }
  ],
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 20,
-   "hit": 14
+   "decided": 21,
+   "hit": 15
   },
   "2027": {
-   "total": 17,
+   "total": 19,
    "decided": 0,
    "hit": 0
   }
