@@ -421,6 +421,16 @@ window.__PAPER__ = {
       id: 'p36', m: 'venter', date: '2026-12-28', symbol: 'usXBI', name: '生物科技 ETF XBI', dir: -1,
       entry: 157.14, stop: 175, mark: 155.3, entryDate: '2026-12-24', entrySrc: 'tencent:2026-12-24',
       thesis: '受理只是证据等级的最低一档：到 2027-01-15', ruleText: '到期低于 175 即成立（自动折算）'
+    },
+    {
+      id: 'p37', m: 'oneill', date: '2026-12-29', symbol: 'usTSM', name: '台积电', dir: 1,
+      entry: 348.03, stop: 330, mark: 348.03, entryDate: '2026-12-28', entrySrc: 'tencent:2026-12-28',
+      thesis: '现货先掉头、长约还在签，两条曲线别互证：到 2027', ruleText: '到期不低于 330 即成立（自动折算）'
+    },
+    {
+      id: 'p38', m: 'simons', date: '2026-12-29', symbol: 'sz300124', name: 'sz300124', dir: 1,
+      entry: 58.8, stop: 55, mark: 58.8, entryDate: '2026-12-28', entrySrc: 'tencent:2026-12-28',
+      thesis: '管制管的是物项，报表上看的是交付周期：到 2027-', ruleText: '到期不低于 55 即成立（自动折算）'
     }
   ],
   sources: {
