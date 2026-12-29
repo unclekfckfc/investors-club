@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账信任清单",
  "id": "investors-club-forecast-ledger-chain",
  "version": "1.0",
- "generatedAt": "2026-12-29",
+ "generatedAt": "2026-12-30",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "mechanism": {
@@ -13,7 +13,7 @@
  "stats": {
   "total": 43,
   "registered": 43,
-  "withEvidence": 6
+  "withEvidence": 7
  },
  "entries": [
   {
@@ -333,10 +333,17 @@
    "author": "welch",
    "date": "2026-12-22",
    "due": "2026-12-29",
-   "status": "pending",
+   "status": "hit",
    "registered": true,
    "lockHash": "c203b7eb6784",
-   "evidence": null
+   "evidence": {
+    "file": "welch-2026-12-22-usROK-2026-12-29.json",
+    "result": "hit",
+    "value": 404.16,
+    "label": "报 404.16",
+    "settledAt": "2026-12-30",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
   },
   {
    "id": "soros-2026-12-22-29",
