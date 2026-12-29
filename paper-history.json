@@ -8,22 +8,22 @@
   "end": "2026-12-28",
   "nDays": 44,
   "startEquity": 1000000,
-  "endEquity": 1106357,
-  "totalReturnPct": 10.64,
+  "endEquity": 1106104,
+  "totalReturnPct": 10.61,
   "maxDrawdownPct": 3.06,
-  "sharpe": 3.93,
+  "sharpe": 3.92,
   "winDaysPct": 60.47,
   "benchmarkPct": -16.71,
-  "excessPct": 27.35,
+  "excessPct": 27.32,
   "closedCount": 17,
-  "openCount": 19
+  "openCount": 21
  },
  "attribution": {
   "benchmark": "创业板指 sz399006（人民币计价口径，与 stats.benchmarkPct 同源）",
   "nObs": 43,
-  "beta": -0.1434,
+  "beta": -0.1435,
   "alphaDaily": 0.0019,
-  "alphaAnnualPct": 46.99,
+  "alphaAnnualPct": 46.85,
   "r2": 0.2074,
   "closedRealized": 104580,
   "closedN": 17,
@@ -562,10 +562,10 @@
   },
   {
    "d": "2026-12-28",
-   "equity": 1106357,
-   "pnl": 106357,
-   "retPct": 0.1064,
-   "open": 19
+   "equity": 1106104,
+   "pnl": 106104,
+   "retPct": 0.1061,
+   "open": 21
   }
  ],
  "trades": [
@@ -1180,6 +1180,40 @@
    "holdDays": null,
    "thesis": "受理只是证据等级的最低一档：到 2027-01-15",
    "rule": "到期低于 175 即成立（自动折算）"
+  },
+  {
+   "id": "p37",
+   "date": "2026-12-29",
+   "symbol": "usTSM",
+   "name": "台积电",
+   "dir": 1,
+   "state": "open",
+   "entry": 348.03,
+   "stop": 330,
+   "stopDist": 0.0518,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "现货先掉头、长约还在签，两条曲线别互证：到 2027",
+   "rule": "到期不低于 330 即成立（自动折算）"
+  },
+  {
+   "id": "p38",
+   "date": "2026-12-29",
+   "symbol": "sz300124",
+   "name": "sz300124",
+   "dir": 1,
+   "state": "open",
+   "entry": 58.8,
+   "stop": 55,
+   "stopDist": 0.0646,
+   "exitDate": null,
+   "exitClose": null,
+   "realizedPnl": null,
+   "holdDays": null,
+   "thesis": "管制管的是物项，报表上看的是交付周期：到 2027-",
+   "rule": "到期不低于 55 即成立（自动折算）"
   }
  ]
 }
