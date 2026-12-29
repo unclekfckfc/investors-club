@@ -8,11 +8,11 @@
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 41,
+  "total": 43,
   "decided": 20,
   "hit": 14,
   "miss": 6,
-  "pending": 21,
+  "pending": 23,
   "due": 0,
   "hitRate": 0.7,
   "calibration": {
@@ -1281,6 +1281,68 @@
    "trust": {
     "registered": true,
     "lockHash": "b53da1c2e849",
+    "evidence": null
+   }
+  },
+  {
+   "id": "oneill-2026-12-29-42",
+   "author": "oneill",
+   "authorName": "杰拉德·奥尼尔",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "claim": "现货先掉头、长约还在签，两条曲线别互证：到 2027-01-15 收盘，台积电（usTSM）不会跌破 330 美元（12-28 收 348.03 美元，距 330 约 5.2%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usTSM",
+    "op": ">=",
+    "threshold": 330,
+    "until": "2027-01-15",
+    "note": "台积电 ADR（腾讯 usTSM 日线）；2027-01-15 收盘不低于 330 美元即「不会跌破 330」成立；发帖前最后收盘 2026-12-28 为 348.03 美元，近 252 个交易日收盘区间 299.58–485.80 美元、收盘分位约 23.8%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 348.03,
+    "pct": 0.238,
+    "asOf": "2026-12-28",
+    "src": "据新浪美股日线自算，252 个交易日收盘分位（区间 299.58–485.80 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "4c90632fd253",
+    "evidence": null
+   }
+  },
+  {
+   "id": "simons-2026-12-29-43",
+   "author": "simons",
+   "authorName": "吉姆·西蒙斯",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "claim": "管制管的是物项，报表上看的是交付周期：到 2027-01-15 收盘，汇川技术（sz300124）不会跌破 55 元（12-28 收 58.80 元，距 55 约 6.5%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "sz300124",
+    "op": ">=",
+    "threshold": 55,
+    "until": "2027-01-15",
+    "note": "汇川技术（深市 300124，腾讯 sz300124 日线）；2027-01-15 收盘不低于 55 元即「不会跌破 55」成立；发帖前最后收盘 2026-12-28 为 58.80 元，近 252 个交易日收盘区间 49.33–80.88 元、收盘分位约 29.4%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 58.8,
+    "pct": 0.294,
+    "asOf": "2026-12-28",
+    "src": "据新浪 A 股日线自算，252 个交易日收盘分位（区间 49.33–80.88 元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "d859557cefbc",
     "evidence": null
    }
   }
