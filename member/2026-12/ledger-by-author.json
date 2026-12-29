@@ -43,6 +43,18 @@
    "brier": 0.16
   },
   {
+   "author": "oneill",
+   "authorName": "杰拉德·奥尼尔",
+   "total": 4,
+   "decided": 3,
+   "hit": 0,
+   "miss": 3,
+   "pending": 1,
+   "due": 0,
+   "hitRate": 0,
+   "brier": 0.36
+  },
+  {
    "author": "soros",
    "authorName": "乔治·索罗斯",
    "total": 4,
@@ -79,25 +91,13 @@
    "brier": 0.16
   },
   {
-   "author": "oneill",
-   "authorName": "杰拉德·奥尼尔",
-   "total": 3,
-   "decided": 3,
-   "hit": 0,
-   "miss": 3,
-   "pending": 0,
-   "due": 0,
-   "hitRate": 0,
-   "brier": 0.36
-  },
-  {
    "author": "simons",
    "authorName": "吉姆·西蒙斯",
-   "total": 2,
+   "total": 3,
    "decided": 1,
    "hit": 0,
    "miss": 1,
-   "pending": 1,
+   "pending": 2,
    "due": 0,
    "hitRate": 0,
    "brier": null
@@ -230,7 +230,7 @@
    "hit": 14
   },
   "2027": {
-   "total": 15,
+   "total": 17,
    "decided": 0,
    "hit": 0
   }
