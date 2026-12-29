@@ -2,22 +2,22 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-29",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30",
+ "asOf": "2026-12-30",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
   "total": 43,
-  "decided": 20,
-  "hit": 14,
+  "decided": 21,
+  "hit": 15,
   "miss": 6,
-  "pending": 23,
+  "pending": 22,
   "due": 0,
-  "hitRate": 0.7,
+  "hitRate": 0.714,
   "calibration": {
-   "nConf": 10,
-   "brier": 0.213,
+   "nConf": 11,
+   "brier": 0.208,
    "buckets": [
     {
      "range": "0.5–0.6",
@@ -27,9 +27,9 @@
     },
     {
      "range": "0.6–0.7",
-     "n": 10,
-     "meanConf": 0.61,
-     "hitRate": 0.7
+     "n": 11,
+     "meanConf": 0.609,
+     "hitRate": 0.727
     },
     {
      "range": "0.7–0.8",
@@ -45,8 +45,8 @@
     }
    ],
    "windowShort": {
-    "n": 17,
-    "hitRate": 0.647
+    "n": 18,
+    "hitRate": 0.667
    },
    "windowLong": {
     "n": 3,
@@ -857,8 +857,8 @@
    "date": "2026-12-22",
    "due": "2026-12-29",
    "claim": "减重的账最后记在自动化上：到 2026-12-29 收盘，罗克韦尔（usROK）不会跌破 370 美元（12-21 收 398.02）",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2026-12-30 usROK 报 404.16，>= 370 成立（口径：罗克韦尔自动化（纽交所 ROK，腾讯 usROK 日线）；2026-12-29 收盘不低于 370 美元即「不跌破」成立；发帖前最后收盘 2026-12-21 为 398.02 美元，近 252 个交易日收盘区间 345.11–491.77 美元、收盘分位约 28.2%） · 存证：backups/verdicts/welch-2026-12-22-usROK-2026-12-29.json",
    "criteria": {
     "type": "rule",
     "symbol": "usROK",
@@ -878,7 +878,14 @@
    "trust": {
     "registered": true,
     "lockHash": "c203b7eb6784",
-    "evidence": null
+    "evidence": {
+     "file": "welch-2026-12-22-usROK-2026-12-29.json",
+     "result": "hit",
+     "value": 404.16,
+     "label": "报 404.16",
+     "settledAt": "2026-12-30",
+     "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+    }
    }
   },
   {
