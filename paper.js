@@ -431,6 +431,16 @@ window.__PAPER__ = {
       id: 'p38', m: 'simons', date: '2026-12-29', symbol: 'sz300124', name: 'sz300124', dir: 1,
       entry: 58.8, stop: 55, mark: 58.8, entryDate: '2026-12-28', entrySrc: 'tencent:2026-12-28',
       thesis: '管制管的是物项，报表上看的是交付周期：到 2027-', ruleText: '到期不低于 55 即成立（自动折算）'
+    },
+    {
+      id: 'p39', m: 'venter', date: '2026-12-30', symbol: 'usMRNA', name: 'usMRNA', dir: -1,
+      entry: 251, stop: 290, mark: 251, entryDate: '2026-12-29', entrySrc: 'tencent:2026-12-29',
+      thesis: '复方靠证据等级定价，不靠批文数量：到 2027-01', ruleText: '到期低于 290 即成立（自动折算）'
+    },
+    {
+      id: 'p40', m: 'graham', date: '2026-12-30', symbol: 'usLLY', name: 'usLLY', dir: -1,
+      entry: 1350.39, stop: 1500, mark: 1350.39, entryDate: '2026-12-29', entrySrc: 'tencent:2026-12-29',
+      thesis: '渠道把医疗创新做成可售标签，标签不产生现金流：到 2', ruleText: '到期低于 1500 即成立（自动折算）'
     }
   ],
   sources: {
