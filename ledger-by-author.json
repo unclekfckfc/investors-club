@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-29",
+ "generatedAt": "2026-12-30",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -130,13 +130,13 @@
    "author": "welch",
    "authorName": "杰克·韦尔奇",
    "total": 2,
-   "decided": 0,
-   "hit": 0,
+   "decided": 1,
+   "hit": 1,
    "miss": 0,
-   "pending": 2,
+   "pending": 1,
    "due": 0,
-   "hitRate": null,
-   "brier": null
+   "hitRate": 1,
+   "brier": 0.16
   },
   {
    "author": "venter",
@@ -226,8 +226,8 @@
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 20,
-   "hit": 14
+   "decided": 21,
+   "hit": 15
   },
   "2027": {
    "total": 17,
