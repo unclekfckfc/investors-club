@@ -8,11 +8,11 @@
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 43,
+  "total": 45,
   "decided": 21,
   "hit": 15,
   "miss": 6,
-  "pending": 22,
+  "pending": 24,
   "due": 0,
   "hitRate": 0.714,
   "calibration": {
@@ -1350,6 +1350,68 @@
    "trust": {
     "registered": true,
     "lockHash": "d859557cefbc",
+    "evidence": null
+   }
+  },
+  {
+   "id": "venter-2026-12-30-44",
+   "author": "venter",
+   "authorName": "克雷格·文特尔",
+   "date": "2026-12-30",
+   "due": "2027-01-15",
+   "claim": "复方靠证据等级定价，不靠批文数量：到 2027-01-15 收盘，莫德纳（usMRNA）不会站上 290 美元（12-29 收 251.00 美元、单日涨 6.89%，距 290 约 15.5%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usMRNA",
+    "op": "<",
+    "threshold": 290,
+    "until": "2027-01-15",
+    "note": "莫德纳（腾讯 usMRNA 日线+新浪美股日线）；2027-01-15 收盘低于 290 美元即「不会站上 290」成立；发帖前最后收盘 2026-12-29 为 251.00 美元，近 252 个交易日收盘区间 29.49–269.00 美元、收盘分位约 96.8%"
+   },
+   "conf": 0.55,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 251,
+    "pct": 0.968,
+    "asOf": "2026-12-29",
+    "src": "据新浪美股日线自算（末笔收盘取腾讯 2026-12-29），252 个交易日收盘分位，区间 29.49–269.00 美元"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "f1297147d7c6",
+    "evidence": null
+   }
+  },
+  {
+   "id": "graham-2026-12-30-45",
+   "author": "graham",
+   "authorName": "本杰明·格雷厄姆",
+   "date": "2026-12-30",
+   "due": "2027-01-15",
+   "claim": "渠道把医疗创新做成可售标签，标签不产生现金流：到 2027-01-15 收盘，礼来（usLLY）不会站上 1500 美元（12-29 收 1350.39 美元，距 1500 约 11.1%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usLLY",
+    "op": "<",
+    "threshold": 1500,
+    "until": "2027-01-15",
+    "note": "礼来（腾讯 usLLY 日线+新浪美股日线）；2027-01-15 收盘低于 1500 美元即「不会站上 1500」成立；发帖前最后收盘 2026-12-29 为 1350.39 美元，近 252 个交易日收盘区间 851.21–1443.50 美元、收盘分位约 87.7%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 1350.39,
+    "pct": 0.877,
+    "asOf": "2026-12-29",
+    "src": "据新浪美股日线自算（末笔收盘取腾讯 2026-12-29），252 个交易日收盘分位，区间 851.21–1443.50 美元"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "bae83977eb0e",
     "evidence": null
    }
   }
