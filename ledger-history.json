@@ -107,11 +107,11 @@
   },
   {
    "date": "2026-12-30",
-   "total": 43,
+   "total": 45,
    "decided": 21,
    "hit": 15,
    "miss": 6,
-   "pending": 22,
+   "pending": 24,
    "due": 0,
    "hitRate": 0.714
   }
