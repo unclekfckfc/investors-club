@@ -11,8 +11,8 @@
   "dailyFingerprint": "每日构建把内容源文件 + 快讯留档打 sha256 写进 build.json 的 evidence 字段。"
  },
  "stats": {
-  "total": 41,
-  "registered": 41,
+  "total": 43,
+  "registered": 43,
   "withEvidence": 6
  },
  "entries": [
@@ -466,6 +466,26 @@
    "status": "pending",
    "registered": true,
    "lockHash": "b53da1c2e849",
+   "evidence": null
+  },
+  {
+   "id": "oneill-2026-12-29-42",
+   "author": "oneill",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "4c90632fd253",
+   "evidence": null
+  },
+  {
+   "id": "simons-2026-12-29-43",
+   "author": "simons",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "d859557cefbc",
    "evidence": null
   }
  ]
