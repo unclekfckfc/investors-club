@@ -181,4 +181,20 @@ SUMMARY:吉姆·西蒙斯：管制管的是物项，报表上看的是交付周�
 DESCRIPTION:判定口径：sz300124 >= 55 · 发布 2026-12-29 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29-43
 URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29-43
 END:VEVENT
+BEGIN:VEVENT
+UID:venter-2026-12-30-44@investors-club
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:克雷格·文特尔：复方靠证据等级定价，不靠批文数量：到 2027-01-15 收盘，莫德纳（usMRNA）不会站上 290 美元（12-2…
+DESCRIPTION:判定口径：usMRNA < 290 · 发布 2026-12-30 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-30-44
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-30-44
+END:VEVENT
+BEGIN:VEVENT
+UID:graham-2026-12-30-45@investors-club
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:本杰明·格雷厄姆：渠道把医疗创新做成可售标签，标签不产生现金流：到 2027-01-15 收盘，礼来（usLLY）不会站上 1500 美元…
+DESCRIPTION:判定口径：usLLY < 1500 · 发布 2026-12-30 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-30-45
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-30-45
+END:VEVENT
 END:VCALENDAR
