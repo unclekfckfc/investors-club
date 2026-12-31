@@ -1,7 +1,7 @@
 {
  "name": "传奇投资大师俱乐部 · 公开判断台账数据质量报告",
- "generatedAt": "2026-12-31",
- "total": 45,
+ "generatedAt": "2027-01-01",
+ "total": 49,
  "passed": true,
  "failed": 0,
  "checks": [
@@ -31,5 +31,7 @@
    "examples": []
   }
  ],
- "warnings": []
+ "warnings": [
+  "jensen-2026-11-06-06（到期 2026-12-31，状态 due）"
+ ]
 }
