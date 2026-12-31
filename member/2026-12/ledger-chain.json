@@ -13,7 +13,7 @@
  "stats": {
   "total": 45,
   "registered": 45,
-  "withEvidence": 7
+  "withEvidence": 8
  },
  "entries": [
   {
@@ -360,10 +360,17 @@
    "author": "wood",
    "date": "2026-12-23",
    "due": "2026-12-30",
-   "status": "pending",
+   "status": "hit",
    "registered": true,
    "lockHash": "d6a135453388",
-   "evidence": null
+   "evidence": {
+    "file": "wood-2026-12-23-usXBI-2026-12-30.json",
+    "result": "hit",
+    "value": 152.63,
+    "label": "报 152.63",
+    "settledAt": "2026-12-31",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
   },
   {
    "id": "venter-2026-12-23-31",
