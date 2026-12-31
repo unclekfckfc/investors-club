@@ -1,0 +1,587 @@
+{
+ "name": "传奇投资大师俱乐部 · 公开判断台账信任清单",
+ "id": "investors-club-forecast-ledger-chain",
+ "version": "1.0",
+ "generatedAt": "2027-01-01",
+ "license": "CC BY 4.0",
+ "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
+ "mechanism": {
+  "preregistration": "每条判断首次进门禁即注册，锁定核心字段（口径/阈值/期限/置信/估值锚）的 sha256，写入 append-only 哈希链；此后改核心即被门禁验出。lockHash 为注册哈希前 12 位。",
+  "settlementEvidence": "自动结算时把当时行情快照/窗口落盘 backups/verdicts/，evidence 摘要含观测值/口径/结果/来源，可第三方复算。",
+  "dailyFingerprint": "每日构建把内容源文件 + 快讯留档打 sha256 写进 build.json 的 evidence 字段。"
+ },
+ "stats": {
+  "total": 49,
+  "registered": 49,
+  "withEvidence": 11
+ },
+ "entries": [
+  {
+   "id": "dalio-2026-10-26-01",
+   "author": "dalio",
+   "date": "2026-10-26",
+   "due": "2026-11-09",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "d0e485362ed0",
+   "evidence": null
+  },
+  {
+   "id": "simons-2026-10-26-02",
+   "author": "simons",
+   "date": "2026-10-26",
+   "due": "2026-11-09",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "209f25dbea0b",
+   "evidence": null
+  },
+  {
+   "id": "wood-2026-10-20-03",
+   "author": "wood",
+   "date": "2026-10-20",
+   "due": "2027-04-20",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "ba00329ff679",
+   "evidence": null
+  },
+  {
+   "id": "dalio-2026-10-28-04",
+   "author": "dalio",
+   "date": "2026-10-28",
+   "due": "2026-11-28",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "bbf4824a84b0",
+   "evidence": null
+  },
+  {
+   "id": "druckenmiller-2026-11-06-05",
+   "author": "druckenmiller",
+   "date": "2026-11-06",
+   "due": "2026-12-16",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "f80004bde575",
+   "evidence": null
+  },
+  {
+   "id": "jensen-2026-11-06-06",
+   "author": "jensen",
+   "date": "2026-11-06",
+   "due": "2026-12-31",
+   "status": "due",
+   "registered": true,
+   "lockHash": "a230db5a54d0",
+   "evidence": null
+  },
+  {
+   "id": "druckenmiller-2026-11-09-07",
+   "author": "druckenmiller",
+   "date": "2026-11-09",
+   "due": "2026-12-31",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "40c8413e6546",
+   "evidence": {
+    "file": "druckenmiller-2026-11-09-hf_OIL-2026-12-31.json",
+    "result": "hit",
+    "value": 90.17,
+    "label": "报 90.17",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
+  },
+  {
+   "id": "oneill-2026-11-10-08",
+   "author": "oneill",
+   "date": "2026-11-10",
+   "due": "2026-11-24",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "4a2b6c215613",
+   "evidence": null
+  },
+  {
+   "id": "druckenmiller-2026-11-10-09",
+   "author": "druckenmiller",
+   "date": "2026-11-10",
+   "due": "2026-12-15",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "e41a8e725240",
+   "evidence": null
+  },
+  {
+   "id": "druckenmiller-2026-11-11-10",
+   "author": "druckenmiller",
+   "date": "2026-11-11",
+   "due": "2026-12-09",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "09f16ed00b6c",
+   "evidence": null
+  },
+  {
+   "id": "druckenmiller-2026-11-12-11",
+   "author": "druckenmiller",
+   "date": "2026-11-12",
+   "due": "2026-12-12",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "24d92db1de35",
+   "evidence": null
+  },
+  {
+   "id": "oneill-2026-11-13-12",
+   "author": "oneill",
+   "date": "2026-11-13",
+   "due": "2026-11-27",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "ccd34fe68a36",
+   "evidence": null
+  },
+  {
+   "id": "soros-2026-11-15-13",
+   "author": "soros",
+   "date": "2026-11-15",
+   "due": "2026-11-27",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "c919000d5b8b",
+   "evidence": null
+  },
+  {
+   "id": "templeton-2026-11-16-14",
+   "author": "templeton",
+   "date": "2026-11-16",
+   "due": "2026-12-16",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "c730f7c94117",
+   "evidence": null
+  },
+  {
+   "id": "wood-2026-11-25-15",
+   "author": "wood",
+   "date": "2026-11-25",
+   "due": "2026-12-16",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "700e8c691d2a",
+   "evidence": null
+  },
+  {
+   "id": "musk-2026-12-10-16",
+   "author": "musk",
+   "date": "2026-12-10",
+   "due": "2027-03-09",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b4f09cd3a249",
+   "evidence": null
+  },
+  {
+   "id": "oneill-2026-12-11-17",
+   "author": "oneill",
+   "date": "2026-12-11",
+   "due": "2026-12-18",
+   "status": "miss",
+   "registered": true,
+   "lockHash": "fd3e92363e36",
+   "evidence": null
+  },
+  {
+   "id": "kahneman-2026-12-13-18",
+   "author": "kahneman",
+   "date": "2026-12-13",
+   "due": "2026-12-24",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "59ed7eb1ec7e",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 7430.93,
+    "label": "报 7430.93",
+    "settledAt": "2026-12-25",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 7430.93）"
+   }
+  },
+  {
+   "id": "rogers-2026-12-14-19",
+   "author": "rogers",
+   "date": "2026-12-14",
+   "due": "2027-03-14",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "4bd7037c1b68",
+   "evidence": null
+  },
+  {
+   "id": "soros-2026-12-15-20",
+   "author": "soros",
+   "date": "2026-12-15",
+   "due": "2026-12-22",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "9f9e671a3f9f",
+   "evidence": null
+  },
+  {
+   "id": "soros-2026-12-16-21",
+   "author": "soros",
+   "date": "2026-12-16",
+   "due": "2026-12-23",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "1e29ced17c4a",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 140.54,
+    "label": "报 140.54",
+    "settledAt": "2026-12-24",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 140.54）"
+   }
+  },
+  {
+   "id": "rickover-2026-12-17-22",
+   "author": "rickover",
+   "date": "2026-12-17",
+   "due": "2026-12-24",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "8f350d3129e6",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 67.65,
+    "label": "报 67.65",
+    "settledAt": "2026-12-25",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 67.65）"
+   }
+  },
+  {
+   "id": "dalio-2026-12-18-23",
+   "author": "dalio",
+   "date": "2026-12-18",
+   "due": "2026-12-25",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "5dcb2f1e21b1",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 41.56,
+    "label": "报 41.56",
+    "settledAt": "2026-12-26",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 41.56）"
+   }
+  },
+  {
+   "id": "jensen-2026-12-19-24",
+   "author": "jensen",
+   "date": "2026-12-19",
+   "due": "2026-12-24",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "69bc0f1cafec",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 348.11,
+    "label": "报 348.11",
+    "settledAt": "2026-12-25",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 348.11）"
+   }
+  },
+  {
+   "id": "wood-2026-12-20-25",
+   "author": "wood",
+   "date": "2026-12-20",
+   "due": "2026-12-24",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "04660e8ba376",
+   "evidence": {
+    "file": null,
+    "result": "hit",
+    "value": 157.14,
+    "label": "报 157.14",
+    "settledAt": "2026-12-25",
+    "source": "公开行情（结算台账 settlements.jsonl，观测值 157.14）"
+   }
+  },
+  {
+   "id": "jensen-2026-12-21-26",
+   "author": "jensen",
+   "date": "2026-12-21",
+   "due": "2026-12-31",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "5f283491c967",
+   "evidence": {
+    "file": "jensen-2026-12-21-usNVDA-2026-12-31.json",
+    "result": "hit",
+    "value": 134.85,
+    "label": "报 134.85",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
+  },
+  {
+   "id": "dalio-2026-12-21-27",
+   "author": "dalio",
+   "date": "2026-12-21",
+   "due": "2026-12-31",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "7f9bee9e9ac9",
+   "evidence": {
+    "file": "dalio-2026-12-21-hf_HG-2026-12-31.json",
+    "result": "hit",
+    "value": 607.3,
+    "label": "报 607.3",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
+  },
+  {
+   "id": "welch-2026-12-22-28",
+   "author": "welch",
+   "date": "2026-12-22",
+   "due": "2026-12-29",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "c203b7eb6784",
+   "evidence": {
+    "file": "welch-2026-12-22-usROK-2026-12-29.json",
+    "result": "hit",
+    "value": 404.16,
+    "label": "报 404.16",
+    "settledAt": "2026-12-30",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
+  },
+  {
+   "id": "soros-2026-12-22-29",
+   "author": "soros",
+   "date": "2026-12-22",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "c478070119b4",
+   "evidence": null
+  },
+  {
+   "id": "wood-2026-12-23-30",
+   "author": "wood",
+   "date": "2026-12-23",
+   "due": "2026-12-30",
+   "status": "hit",
+   "registered": true,
+   "lockHash": "d6a135453388",
+   "evidence": {
+    "file": "wood-2026-12-23-usXBI-2026-12-30.json",
+    "result": "hit",
+    "value": 152.63,
+    "label": "报 152.63",
+    "settledAt": "2026-12-31",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
+  },
+  {
+   "id": "venter-2026-12-23-31",
+   "author": "venter",
+   "date": "2026-12-23",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "804d713202b1",
+   "evidence": null
+  },
+  {
+   "id": "welch-2026-12-24-32",
+   "author": "welch",
+   "date": "2026-12-24",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "51bb3170adf0",
+   "evidence": null
+  },
+  {
+   "id": "rockefeller-2026-12-24-33",
+   "author": "rockefeller",
+   "date": "2026-12-24",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "8de8a37072e8",
+   "evidence": null
+  },
+  {
+   "id": "rockefeller-2026-12-25-34",
+   "author": "rockefeller",
+   "date": "2026-12-25",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "9ae8f26e8e75",
+   "evidence": null
+  },
+  {
+   "id": "rickover-2026-12-25-35",
+   "author": "rickover",
+   "date": "2026-12-25",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "fcc38b46250d",
+   "evidence": null
+  },
+  {
+   "id": "simons-2026-12-26-36",
+   "author": "simons",
+   "date": "2026-12-26",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "63ebbceb01bf",
+   "evidence": null
+  },
+  {
+   "id": "jensen-2026-12-26-37",
+   "author": "jensen",
+   "date": "2026-12-26",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "8c21fe61dddf",
+   "evidence": null
+  },
+  {
+   "id": "kahneman-2026-12-27-38",
+   "author": "kahneman",
+   "date": "2026-12-27",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "7b68330d45f3",
+   "evidence": null
+  },
+  {
+   "id": "marks-2026-12-27-39",
+   "author": "marks",
+   "date": "2026-12-27",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b04e5e00eaee",
+   "evidence": null
+  },
+  {
+   "id": "graham-2026-12-28-40",
+   "author": "graham",
+   "date": "2026-12-28",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b5e4368fdaec",
+   "evidence": null
+  },
+  {
+   "id": "venter-2026-12-28-41",
+   "author": "venter",
+   "date": "2026-12-28",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b53da1c2e849",
+   "evidence": null
+  },
+  {
+   "id": "oneill-2026-12-29-42",
+   "author": "oneill",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "4c90632fd253",
+   "evidence": null
+  },
+  {
+   "id": "simons-2026-12-29-43",
+   "author": "simons",
+   "date": "2026-12-29",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "d859557cefbc",
+   "evidence": null
+  },
+  {
+   "id": "venter-2026-12-30-44",
+   "author": "venter",
+   "date": "2026-12-30",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "f1297147d7c6",
+   "evidence": null
+  },
+  {
+   "id": "graham-2026-12-30-45",
+   "author": "graham",
+   "date": "2026-12-30",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "bae83977eb0e",
+   "evidence": null
+  },
+  {
+   "id": "korolev-2026-12-31-46",
+   "author": "korolev",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "cca71fe544c1",
+   "evidence": null
+  },
+  {
+   "id": "welch-2026-12-31-47",
+   "author": "welch",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b2c5802c1bcc",
+   "evidence": null
+  },
+  {
+   "id": "dalio-2027-01-01-48",
+   "author": "dalio",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "989f0edc4834",
+   "evidence": null
+  },
+  {
+   "id": "buffett-2027-01-01-49",
+   "author": "buffett",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "e03b8424304d",
+   "evidence": null
+  }
+ ]
+}
