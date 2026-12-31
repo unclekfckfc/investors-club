@@ -43,6 +43,18 @@
    "brier": 0.16
   },
   {
+   "author": "wood",
+   "authorName": "凯茜·伍德",
+   "total": 4,
+   "decided": 3,
+   "hit": 2,
+   "miss": 1,
+   "pending": 1,
+   "due": 0,
+   "hitRate": 0.667,
+   "brier": 0.214
+  },
+  {
    "author": "oneill",
    "authorName": "杰拉德·奥尼尔",
    "total": 4,
@@ -65,18 +77,6 @@
    "due": 0,
    "hitRate": 1,
    "brier": 0.16
-  },
-  {
-   "author": "wood",
-   "authorName": "凯茜·伍德",
-   "total": 4,
-   "decided": 2,
-   "hit": 1,
-   "miss": 1,
-   "pending": 2,
-   "due": 0,
-   "hitRate": 0.5,
-   "brier": 0.241
   },
   {
    "author": "jensen",
@@ -226,8 +226,8 @@
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 21,
-   "hit": 15
+   "decided": 22,
+   "hit": 16
   },
   "2027": {
    "total": 19,
