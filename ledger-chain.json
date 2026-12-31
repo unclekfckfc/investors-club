@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账信任清单",
  "id": "investors-club-forecast-ledger-chain",
  "version": "1.0",
- "generatedAt": "2026-12-31",
+ "generatedAt": "2027-01-01",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "mechanism": {
@@ -11,9 +11,9 @@
   "dailyFingerprint": "每日构建把内容源文件 + 快讯留档打 sha256 写进 build.json 的 evidence 字段。"
  },
  "stats": {
-  "total": 45,
-  "registered": 45,
-  "withEvidence": 8
+  "total": 49,
+  "registered": 49,
+  "withEvidence": 11
  },
  "entries": [
   {
@@ -71,7 +71,7 @@
    "author": "jensen",
    "date": "2026-11-06",
    "due": "2026-12-31",
-   "status": "pending",
+   "status": "due",
    "registered": true,
    "lockHash": "a230db5a54d0",
    "evidence": null
@@ -81,10 +81,17 @@
    "author": "druckenmiller",
    "date": "2026-11-09",
    "due": "2026-12-31",
-   "status": "pending",
+   "status": "hit",
    "registered": true,
    "lockHash": "40c8413e6546",
-   "evidence": null
+   "evidence": {
+    "file": "druckenmiller-2026-11-09-hf_OIL-2026-12-31.json",
+    "result": "hit",
+    "value": 90.17,
+    "label": "报 90.17",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
   },
   {
    "id": "oneill-2026-11-10-08",
@@ -313,20 +320,34 @@
    "author": "jensen",
    "date": "2026-12-21",
    "due": "2026-12-31",
-   "status": "pending",
+   "status": "hit",
    "registered": true,
    "lockHash": "5f283491c967",
-   "evidence": null
+   "evidence": {
+    "file": "jensen-2026-12-21-usNVDA-2026-12-31.json",
+    "result": "hit",
+    "value": 134.85,
+    "label": "报 134.85",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
   },
   {
    "id": "dalio-2026-12-21-27",
    "author": "dalio",
    "date": "2026-12-21",
    "due": "2026-12-31",
-   "status": "pending",
+   "status": "hit",
    "registered": true,
    "lockHash": "7f9bee9e9ac9",
-   "evidence": null
+   "evidence": {
+    "file": "dalio-2026-12-21-hf_HG-2026-12-31.json",
+    "result": "hit",
+    "value": 607.3,
+    "label": "报 607.3",
+    "settledAt": "2027-01-01",
+    "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+   }
   },
   {
    "id": "welch-2026-12-22-28",
@@ -520,6 +541,46 @@
    "status": "pending",
    "registered": true,
    "lockHash": "bae83977eb0e",
+   "evidence": null
+  },
+  {
+   "id": "korolev-2026-12-31-46",
+   "author": "korolev",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "cca71fe544c1",
+   "evidence": null
+  },
+  {
+   "id": "welch-2026-12-31-47",
+   "author": "welch",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "b2c5802c1bcc",
+   "evidence": null
+  },
+  {
+   "id": "dalio-2027-01-01-48",
+   "author": "dalio",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "989f0edc4834",
+   "evidence": null
+  },
+  {
+   "id": "buffett-2027-01-01-49",
+   "author": "buffett",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "status": "pending",
+   "registered": true,
+   "lockHash": "e03b8424304d",
    "evidence": null
   }
  ]
