@@ -5,6 +5,27 @@
   <description>到期判断的结算结果与依据（命中/落空），由每日构建自动更新。</description>
   <language>zh-CN</language>
   <item>
+    <title>命中 · 瑞·达利欧 · 铜价先替 AI 说了句话：到 2026-12-31 收盘，COMEX 美铜不会跌…</title>
+    <link>https://unclekfckfc.github.io/investors-club/ledger.html#e-dalio-2026-12-21-27</link>
+    <guid isPermaLink="false">dalio-2026-12-21-27</guid>
+    <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+    <description>据公开行情，2027-01-01 hf_HG 报 607.3，&gt;= 520 成立（口径：COMEX 美铜（新浪财经 COMEX 铜 HG 日线，行情代码 hf_HG，美分/磅）；2026-12-31 收盘不低于 520 美分/磅即「不跌破」成立；发帖日 2026-12-21 报约 548.6，近 252 个交易日收盘区间 529.85–690.45 美分/磅、收盘分位约 5.2%） · 存证：backups/verdicts/dalio</description>
+  </item>
+  <item>
+    <title>命中 · 黄仁勋 · 越界的是权限不是算力：到 2026-12-31 收盘，英伟达（usNVDA）不会…</title>
+    <link>https://unclekfckfc.github.io/investors-club/ledger.html#e-jensen-2026-12-21-26</link>
+    <guid isPermaLink="false">jensen-2026-12-21-26</guid>
+    <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+    <description>据公开行情，2027-01-01 usNVDA 报 134.85，&gt;= 130 成立（口径：英伟达（纳斯达克 NVDA，新浪美股日线）；2026-12-31 收盘不低于 130 美元即「不跌破」成立；发帖前最后收盘 2026-12-18 为 141.22 美元，近 252 个交易日收盘区间 119.22–239.24 美元、收盘分位约 4.4%） · 存证：backups/verdicts/jensen-2026-12-21-usNVD</description>
+  </item>
+  <item>
+    <title>命中 · 斯坦利·德鲁肯米勒 · 宽松落地之前，油价的反弹是用来卖的；年底前布伦特难以重新站上一百美元</title>
+    <link>https://unclekfckfc.github.io/investors-club/ledger.html#e-druckenmiller-2026-11-09-07</link>
+    <guid isPermaLink="false">druckenmiller-2026-11-09-07</guid>
+    <pubDate>Wed, 30 Dec 2026 16:00:00 GMT</pubDate>
+    <description>据公开行情，2027-01-01 hf_OIL 报 90.17，&lt; 100 成立（口径：到期日布伦特收盘低于 100 视为成立；期货无日K，无法校验区间最高点，弱于原文「从未站上」） · 存证：backups/verdicts/druckenmiller-2026-11-09-hf_OIL-2026-12-31.json</description>
+  </item>
+  <item>
     <title>命中 · 凯茜·伍德 · AI 制药的账记在临床不记在靶点：到 2026-12-30 收盘，XBI 不会跌…</title>
     <link>https://unclekfckfc.github.io/investors-club/ledger.html#e-wood-2026-12-23-30</link>
     <guid isPermaLink="false">wood-2026-12-23-30</guid>
