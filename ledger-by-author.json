@@ -2,7 +2,7 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账（按作者汇总）",
  "id": "investors-club-forecast-ledger-by-author",
  "version": "1.0",
- "generatedAt": "2026-12-31",
+ "generatedAt": "2027-01-01",
  "license": "CC BY 4.0",
  "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
  "fields": {
@@ -22,10 +22,10 @@
    "author": "druckenmiller",
    "authorName": "斯坦利·德鲁肯米勒",
    "total": 5,
-   "decided": 4,
-   "hit": 4,
+   "decided": 5,
+   "hit": 5,
    "miss": 0,
-   "pending": 1,
+   "pending": 0,
    "due": 0,
    "hitRate": 1,
    "brier": null
@@ -33,9 +33,9 @@
   {
    "author": "dalio",
    "authorName": "瑞·达利欧",
-   "total": 4,
-   "decided": 3,
-   "hit": 3,
+   "total": 5,
+   "decided": 4,
+   "hit": 4,
    "miss": 0,
    "pending": 1,
    "due": 0,
@@ -82,13 +82,13 @@
    "author": "jensen",
    "authorName": "黄仁勋",
    "total": 4,
-   "decided": 1,
-   "hit": 1,
+   "decided": 2,
+   "hit": 2,
    "miss": 0,
-   "pending": 3,
-   "due": 0,
+   "pending": 1,
+   "due": 1,
    "hitRate": 1,
-   "brier": 0.16
+   "brier": 0.141
   },
   {
    "author": "simons",
@@ -101,6 +101,18 @@
    "due": 0,
    "hitRate": 0,
    "brier": null
+  },
+  {
+   "author": "welch",
+   "authorName": "杰克·韦尔奇",
+   "total": 3,
+   "decided": 1,
+   "hit": 1,
+   "miss": 0,
+   "pending": 2,
+   "due": 0,
+   "hitRate": 1,
+   "brier": 0.16
   },
   {
    "author": "venter",
@@ -129,18 +141,6 @@
   {
    "author": "rickover",
    "authorName": "海曼·里科弗",
-   "total": 2,
-   "decided": 1,
-   "hit": 1,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": 1,
-   "brier": 0.16
-  },
-  {
-   "author": "welch",
-   "authorName": "杰克·韦尔奇",
    "total": 2,
    "decided": 1,
    "hit": 1,
@@ -221,16 +221,40 @@
    "due": 0,
    "hitRate": null,
    "brier": null
+  },
+  {
+   "author": "korolev",
+   "authorName": "谢尔盖·科罗廖夫",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
+   "author": "buffett",
+   "authorName": "沃伦·巴菲特",
+   "total": 1,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 1,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
   }
  ],
  "byDueYear": {
   "2026": {
    "total": 26,
-   "decided": 22,
-   "hit": 16
+   "decided": 25,
+   "hit": 19
   },
   "2027": {
-   "total": 19,
+   "total": 23,
    "decided": 0,
    "hit": 0
   }
