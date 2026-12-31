@@ -1,0 +1,140 @@
+{
+ "name": "传奇投资大师俱乐部 · 公开判断台账统计时间线",
+ "id": "investors-club-forecast-ledger-history",
+ "version": "1.0",
+ "license": "CC BY 4.0",
+ "source": "https://unclekfckfc.github.io/investors-club/ledger.json",
+ "days": [
+  {
+   "date": "2026-12-20",
+   "total": 25,
+   "decided": 13,
+   "hit": 7,
+   "miss": 6,
+   "pending": 12,
+   "due": 0,
+   "hitRate": 0.538
+  },
+  {
+   "date": "2026-12-21",
+   "total": 27,
+   "decided": 13,
+   "hit": 7,
+   "miss": 6,
+   "pending": 14,
+   "due": 0,
+   "hitRate": 0.538
+  },
+  {
+   "date": "2026-12-22",
+   "total": 29,
+   "decided": 13,
+   "hit": 7,
+   "miss": 6,
+   "pending": 16,
+   "due": 0,
+   "hitRate": 0.538
+  },
+  {
+   "date": "2026-12-23",
+   "total": 31,
+   "decided": 14,
+   "hit": 8,
+   "miss": 6,
+   "pending": 17,
+   "due": 0,
+   "hitRate": 0.571
+  },
+  {
+   "date": "2026-12-24",
+   "total": 33,
+   "decided": 15,
+   "hit": 9,
+   "miss": 6,
+   "pending": 18,
+   "due": 0,
+   "hitRate": 0.6
+  },
+  {
+   "date": "2026-12-25",
+   "total": 35,
+   "decided": 19,
+   "hit": 13,
+   "miss": 6,
+   "pending": 16,
+   "due": 0,
+   "hitRate": 0.684
+  },
+  {
+   "date": "2026-12-26",
+   "total": 37,
+   "decided": 20,
+   "hit": 14,
+   "miss": 6,
+   "pending": 17,
+   "due": 0,
+   "hitRate": 0.7
+  },
+  {
+   "date": "2026-12-27",
+   "total": 39,
+   "decided": 20,
+   "hit": 14,
+   "miss": 6,
+   "pending": 19,
+   "due": 0,
+   "hitRate": 0.7
+  },
+  {
+   "date": "2026-12-28",
+   "total": 41,
+   "decided": 20,
+   "hit": 14,
+   "miss": 6,
+   "pending": 21,
+   "due": 0,
+   "hitRate": 0.7
+  },
+  {
+   "date": "2026-12-29",
+   "total": 43,
+   "decided": 20,
+   "hit": 14,
+   "miss": 6,
+   "pending": 23,
+   "due": 0,
+   "hitRate": 0.7
+  },
+  {
+   "date": "2026-12-30",
+   "total": 45,
+   "decided": 21,
+   "hit": 15,
+   "miss": 6,
+   "pending": 24,
+   "due": 0,
+   "hitRate": 0.714
+  },
+  {
+   "date": "2026-12-31",
+   "total": 47,
+   "decided": 22,
+   "hit": 16,
+   "miss": 6,
+   "pending": 25,
+   "due": 0,
+   "hitRate": 0.727
+  },
+  {
+   "date": "2027-01-01",
+   "total": 49,
+   "decided": 25,
+   "hit": 19,
+   "miss": 6,
+   "pending": 23,
+   "due": 1,
+   "hitRate": 0.76
+  }
+ ],
+ "updatedAt": "2027-01-01"
+}
