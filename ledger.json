@@ -2,22 +2,22 @@
  "name": "传奇投资大师俱乐部 · 公开判断台账",
  "id": "investors-club-forecast-ledger",
  "version": "1.0",
- "generatedAt": "2026-12-31",
- "asOf": "2026-12-31",
+ "generatedAt": "2027-01-01",
+ "asOf": "2027-01-01",
  "license": "CC BY 4.0",
  "homepage": "https://unclekfckfc.github.io/investors-club/",
  "description": "每一期公开内容里带到期日、可判定的投资判断：原文、到期日、判定口径、判定结果与数据依据。由每日构建自动结算，不事后改写。",
  "stats": {
-  "total": 45,
-  "decided": 22,
-  "hit": 16,
+  "total": 49,
+  "decided": 25,
+  "hit": 19,
   "miss": 6,
   "pending": 23,
-  "due": 0,
-  "hitRate": 0.727,
+  "due": 1,
+  "hitRate": 0.76,
   "calibration": {
-   "nConf": 12,
-   "brier": 0.204,
+   "nConf": 14,
+   "brier": 0.195,
    "buckets": [
     {
      "range": "0.5–0.6",
@@ -27,9 +27,9 @@
     },
     {
      "range": "0.6–0.7",
-     "n": 12,
-     "meanConf": 0.608,
-     "hitRate": 0.75
+     "n": 14,
+     "meanConf": 0.611,
+     "hitRate": 0.786
     },
     {
      "range": "0.7–0.8",
@@ -45,11 +45,11 @@
     }
    ],
    "windowShort": {
-    "n": 19,
-    "hitRate": 0.684
+    "n": 21,
+    "hitRate": 0.714
    },
    "windowLong": {
-    "n": 3,
+    "n": 4,
     "hitRate": 1
    },
    "note": "Brier = (conf − 结果)² 的均值（hit=1 / miss=0），越低越好；仅统计携带 conf 的已结算条目。窗口 = due − date 天数，≤30 天为短窗口。"
@@ -183,7 +183,7 @@
    "date": "2026-11-06",
    "due": "2026-12-31",
    "claim": "车规级存储供需矛盾年内难解：价格继续上涨、交付周期继续拉长",
-   "status": "pending",
+   "status": "due",
    "verdict": null,
    "criteria": {
     "type": "manual",
@@ -202,8 +202,8 @@
    "date": "2026-11-09",
    "due": "2026-12-31",
    "claim": "宽松落地之前，油价的反弹是用来卖的；年底前布伦特难以重新站上一百美元",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2027-01-01 hf_OIL 报 90.17，< 100 成立（口径：到期日布伦特收盘低于 100 视为成立；期货无日K，无法校验区间最高点，弱于原文「从未站上」） · 存证：backups/verdicts/druckenmiller-2026-11-09-hf_OIL-2026-12-31.json",
    "criteria": {
     "type": "rule",
     "symbol": "hf_OIL",
@@ -215,7 +215,14 @@
    "trust": {
     "registered": true,
     "lockHash": "40c8413e6546",
-    "evidence": null
+    "evidence": {
+     "file": "druckenmiller-2026-11-09-hf_OIL-2026-12-31.json",
+     "result": "hit",
+     "value": 90.17,
+     "label": "报 90.17",
+     "settledAt": "2027-01-01",
+     "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+    }
    }
   },
   {
@@ -795,8 +802,8 @@
    "date": "2026-12-21",
    "due": "2026-12-31",
    "claim": "越界的是权限不是算力：到 2026-12-31 收盘，英伟达（usNVDA）不会跌破 130 美元（12-18 收 141.22，距 130 约 7.9%）",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2027-01-01 usNVDA 报 134.85，>= 130 成立（口径：英伟达（纳斯达克 NVDA，新浪美股日线）；2026-12-31 收盘不低于 130 美元即「不跌破」成立；发帖前最后收盘 2026-12-18 为 141.22 美元，近 252 个交易日收盘区间 119.22–239.24 美元、收盘分位约 4.4%） · 存证：backups/verdicts/jensen-2026-12-21-usNVDA-2026-12-31.json",
    "criteria": {
     "type": "rule",
     "symbol": "usNVDA",
@@ -816,7 +823,14 @@
    "trust": {
     "registered": true,
     "lockHash": "5f283491c967",
-    "evidence": null
+    "evidence": {
+     "file": "jensen-2026-12-21-usNVDA-2026-12-31.json",
+     "result": "hit",
+     "value": 134.85,
+     "label": "报 134.85",
+     "settledAt": "2027-01-01",
+     "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+    }
    }
   },
   {
@@ -826,8 +840,8 @@
    "date": "2026-12-21",
    "due": "2026-12-31",
    "claim": "铜价先替 AI 说了句话：到 2026-12-31 收盘，COMEX 美铜不会跌破 520 美分/磅（12-21 报约 548.6，距 520 约 5%）",
-   "status": "pending",
-   "verdict": null,
+   "status": "hit",
+   "verdict": "据公开行情，2027-01-01 hf_HG 报 607.3，>= 520 成立（口径：COMEX 美铜（新浪财经 COMEX 铜 HG 日线，行情代码 hf_HG，美分/磅）；2026-12-31 收盘不低于 520 美分/磅即「不跌破」成立；发帖日 2026-12-21 报约 548.6，近 252 个交易日收盘区间 529.85–690.45 美分/磅、收盘分位约 5.2%） · 存证：backups/verdicts/dalio-2026-12-21-hf_HG-2026-12-31.json",
    "criteria": {
     "type": "rule",
     "symbol": "hf_HG",
@@ -847,7 +861,14 @@
    "trust": {
     "registered": true,
     "lockHash": "7f9bee9e9ac9",
-    "evidence": null
+    "evidence": {
+     "file": "dalio-2026-12-21-hf_HG-2026-12-31.json",
+     "result": "hit",
+     "value": 607.3,
+     "label": "报 607.3",
+     "settledAt": "2027-01-01",
+     "source": "公开行情（腾讯/东财/新浪日线，取数路径见 .cowork-temp/check-verdict.js）"
+    }
    }
   },
   {
@@ -1419,6 +1440,130 @@
    "trust": {
     "registered": true,
     "lockHash": "bae83977eb0e",
+    "evidence": null
+   }
+  },
+  {
+   "id": "korolev-2026-12-31-46",
+   "author": "korolev",
+   "authorName": "谢尔盖·科罗廖夫",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "claim": "就地取材先要在地球把拣选、冶炼、成形练成产能：到 2027-01-15 收盘，火箭实验室（usRKLB）不会跌破 45 美元（12-30 收 53.46 美元，距 45 约 15.8%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usRKLB",
+    "op": ">=",
+    "threshold": 45,
+    "until": "2027-01-15",
+    "note": "火箭实验室（纳斯达克 RKLB，腾讯 usRKLB 日线）；2027-01-15 收盘不低于 45 美元即「不会跌破 45」成立；发帖前最后收盘 2026-12-30 为 53.46 美元，近 252 个交易日收盘区间 45.42–150.23 美元、收盘分位约 6.4%（阈值 45 低于该区间下沿）"
+   },
+   "conf": 0.75,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 53.46,
+    "pct": 0.064,
+    "asOf": "2026-12-30",
+    "src": "据新浪美股日线自算（末笔收盘取腾讯 2026-12-30），252 个交易日收盘分位，区间 45.42–150.23 美元"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "cca71fe544c1",
+    "evidence": null
+   }
+  },
+  {
+   "id": "welch-2026-12-31-47",
+   "author": "welch",
+   "authorName": "杰克·韦尔奇",
+   "date": "2026-12-31",
+   "due": "2027-01-15",
+   "claim": "临界点落在 2028，是因为材料要过验证、改工艺、重写作业标准，按年算不按季度算：到 2027-01-15 收盘，汇川技术（sz300124）不会跌破 52 元（12-30 收 57.60 元，距 52 约 9.7%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "sz300124",
+    "op": ">=",
+    "threshold": 52,
+    "until": "2027-01-15",
+    "note": "汇川技术（深市 300124，腾讯 sz300124 前复权日线）；2027-01-15 收盘不低于 52 元即「不会跌破 52」成立；发帖前最后收盘 2026-12-30 为 57.60 元，近 252 个交易日收盘区间 49.07–80.12 元、收盘分位约 27%"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 57.6,
+    "pct": 0.27,
+    "asOf": "2026-12-30",
+    "src": "据腾讯公开行情 sz300124 前复权日线自算，252 个交易日收盘分位，区间 49.07–80.12 元"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "b2c5802c1bcc",
+    "evidence": null
+   }
+  },
+  {
+   "id": "dalio-2027-01-01-48",
+   "author": "dalio",
+   "authorName": "瑞·达利欧",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "claim": "稀土是关节电机省不掉的成本，回调先看下限：到 2027-01-08 收盘，MP稀土（usMP）不会跌破 38 美元（12-31 收 42.14，距 38 约 9.8%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "usMP",
+    "op": ">=",
+    "threshold": 38,
+    "until": "2027-01-08",
+    "note": "MP稀土（纳斯达克 MP，新浪美股 usMP 日线）；2027-01-08 收盘不低于 38 美元即「不跌破」成立；发帖前最后收盘 2026-12-31 为 42.14 美元，近 252 个交易日收盘区间 32.52–72.65 美元、收盘分位约 23.4%（新浪美股日线自算）"
+   },
+   "conf": 0.65,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 42.14,
+    "pct": 0.234,
+    "asOf": "2026-12-31",
+    "src": "据新浪美股 MP 日线自算，252 个交易日收盘分位约 23.4%（区间 32.52–72.65 美元）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "989f0edc4834",
+    "evidence": null
+   }
+  },
+  {
+   "id": "buffett-2027-01-01-49",
+   "author": "buffett",
+   "authorName": "沃伦·巴菲特",
+   "date": "2027-01-01",
+   "due": "2027-01-08",
+   "claim": "不追油价地缘溢价：到 2027-01-08 收盘，布伦特原油（hf_OIL）不会站上 96 美元（12-31 收 90.13，距 96 约 6.5%）",
+   "status": "pending",
+   "verdict": null,
+   "criteria": {
+    "type": "rule",
+    "symbol": "hf_OIL",
+    "op": "<=",
+    "threshold": 96,
+    "until": "2027-01-08",
+    "note": "布伦特原油（ICE 布油，新浪全球期货 OIL 日线；腾讯 hf_OIL 01-01 03:59 报 90.17 美元/桶）；2027-01-08 收盘不高于 96 美元即「不上 96」成立；发帖前最后收盘 2026-12-31 为 90.13 美元/桶，近 252 个交易日收盘区间 63.39–113.86 美元/桶、收盘分位约 41.3%（新浪全球期货日线自算）"
+   },
+   "conf": 0.6,
+   "valuation": {
+    "metric": "价格分位",
+    "value": 90.13,
+    "pct": 0.413,
+    "asOf": "2026-12-31",
+    "src": "据新浪全球期货布油 OIL 日线自算，252 个交易日收盘分位约 41.3%（区间 63.39–113.86 美元/桶）"
+   },
+   "trust": {
+    "registered": true,
+    "lockHash": "e03b8424304d",
     "evidence": null
    }
   }
