@@ -118,12 +118,12 @@
   {
    "date": "2026-12-31",
    "total": 45,
-   "decided": 21,
-   "hit": 15,
+   "decided": 22,
+   "hit": 16,
    "miss": 6,
-   "pending": 24,
+   "pending": 23,
    "due": 0,
-   "hitRate": 0.714
+   "hitRate": 0.727
   }
  ],
  "updatedAt": "2026-12-31"
