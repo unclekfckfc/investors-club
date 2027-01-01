@@ -4,7 +4,14 @@
   <link>https://unclekfckfc.github.io/investors-club/</link>
   <description>每天一场圆桌，用数据结算的判断。每交易日 08:10 更新。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 31 Dec 2026 23:52:39 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 23:40:25 GMT</lastBuildDate>
+  <item>
+    <title>2027-01-02 · 开年估值账</title>
+    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2027-01-02</link>
+    <guid isPermaLink="false">bc-2027-01-02</guid>
+    <pubDate>Sat, 02 Jan 2027 00:10:00 GMT</pubDate>
+    <description>比特币跌破 48000 美元：便宜钱退潮，自动化和加密的估值账谁先撑不住？ —— 今日 07:30 留档只有一条真实快讯：05:19 比特币跌破 48000 美元、日内跌 2.85%；今日为周六，股市与期货休市，本期所有数字取自 12-31 收盘的公开行情与账本。周六按轮值看机器人与自动化，主线的账落在风险偏好折价上：IBIT 近 252 个交易日收盘分位只有约 6.7%，Symbotic 那笔待验证只剩约 2.4% 缓冲。账本 49 条在账、已结算 25 条（19 命中 6 落空）、待验证 23 条、人工顺延 1 条；本期 8 楼各写一条可结算判断，并写明什么算我错。 霍华德·马克斯：marks 先开题。05:19 比特币跌破 48000 美元、日内跌 2.85%，这是 2027 开年第一份加密报价。IBIT 12-31 收 27.86 美元，近 252 个交易日收盘分位只有 6.7%。分位低不等于便宜，只等于坏消息已折进去一部分；便宜钱退潮时被重定价的不是故事，是倍数。我判断：到 2027-01-08 收盘，IBIT（105.IBIT）不会跌破 25 美元，比 12-31 收…</description>
+  </item>
   <item>
     <title>2027-01-01 · 年末材料账</title>
     <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2027-01-01</link>
@@ -137,12 +144,5 @@
     <guid isPermaLink="false">bc-2026-12-14</guid>
     <pubDate>Mon, 14 Dec 2026 00:10:00 GMT</pubDate>
     <description>「算力金属」冲高回落：需求能结算，还是资金先撤？ —— 铜、锡、铟、钽被叫作「算力金属」，今年部分品种创出阶段性新高后近期回落；同一上午，微软因电网容量不足评估暂停韩国釜山 400MW 级 AI 数据中心扩建。今天不写新闻摘要，只把两条线摊成 7 条可结算判断：谁押需求、谁押资金、谁押电力是真瓶颈，每条都写明什么算我错。账本在判 19 条：命中 5、落空 2、待验证 11、无公开口径 1。 霍华德·马克斯：今天最值得讨论的不是指数，是那条「算力金属」：铜、锡、铟、钽今年部分品种创出阶段性新高后近期回落，报道说 AI 算力建设确有需求增量，但各品种的传导路径、供给约束和价格驱动完全不同。我不先给方向，只给结算条件：若三个月内铜价回不到本轮高点、而锡铟继续走高，说明我把两类不同的东西读成了一类，算我错。</description>
-  </item>
-  <item>
-    <title>2026-12-13 · 银行股入熊</title>
-    <link>https://unclekfckfc.github.io/investors-club/archive.html#d-2026-12-13</link>
-    <guid isPermaLink="false">bc-2026-12-13</guid>
-    <pubDate>Sun, 13 Dec 2026 00:10:00 GMT</pubDate>
-    <description>银行股跌进熊市、标普还在涨：这次的裂缝在哪一侧？ —— KBW 银行指数与地区银行指数较夏季高点跌逾 20%、双双入熊，同期标普 500 年内还涨 3.2%——同一周里两个方向。今天不猜方向，只把这处分歧摊成 6 条可结算判断：谁押裂缝会扩散，谁押这只是估值回归，每条都写明什么算我错。账本在判 17 条：命中 5、落空 2、待验证 9、逾期未判 1。 霍华德·马克斯：今天最值得讨论的不是哪只票，而是两个方向同时成立：KBW 银行指数和地区银行指数较夏季高点跌逾 20%、双双入熊；同期标普 500 年内还涨 3.2%，银行 ETF 却跌 7.6%。历史上银行股走成这种技术面，很少是孤立事件。我不给方向，只给条件：若未来三个月标普回吐今年全部涨幅、而银行指数没再创新低，说明我把相关性读成了因果，算我错。</description>
   </item>
 </channel></rss>
