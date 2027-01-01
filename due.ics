@@ -7,7 +7,7 @@ X-WR-CALNAME:大师判断到期日历
 X-WR-CALDESC:公开判断台账的到期日（到期次日按公开行情结算，错了也留着）
 BEGIN:VEVENT
 UID:wood-2026-10-20-03@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270420
 SUMMARY:凯茜·伍德：「IP 平台论」：会员体系若持续锁住约九成销售，单品热度波动只是噪音，股价将重新定价平台价值
 DESCRIPTION:判定口径：人工口径 · 发布 2026-10-20 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-wood-2026-10-20-03
@@ -15,7 +15,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-wood-2026-10-20-0
 END:VEVENT
 BEGIN:VEVENT
 UID:musk-2026-12-10-16@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270309
 SUMMARY:埃隆·马斯克：太空经济的分化是结构性的：2027年3月上旬前Rocket Lab收盘将站上62美元（较12-09收盘58.06约+6.…
 DESCRIPTION:判定口径：usRKLB >= 62（窗口max） · 发布 2026-12-10 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-musk-2026-12-10-16
@@ -23,7 +23,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-musk-2026-12-10-1
 END:VEVENT
 BEGIN:VEVENT
 UID:rogers-2026-12-14-19@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270314
 SUMMARY:吉姆·罗杰斯：铜的底比锡铟更硬：三个月内COMEX铜不创年内新低，至2027-03-14收盘不低于530.2美分/磅（2026年最低收…
 DESCRIPTION:判定口径：hf_HG >= 530.2 · 发布 2026-12-14 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-rogers-2026-12-14-19
@@ -31,7 +31,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-rogers-2026-12-14
 END:VEVENT
 BEGIN:VEVENT
 UID:soros-2026-12-22-29@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:乔治·索罗斯：自动化是叙事，但价格先动：到 2027-01-15，汇川技术（sz300124）不会跌破 50 元（12-21 收 57…
 DESCRIPTION:判定口径：sz300124 >= 50 · 发布 2026-12-22 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-soros-2026-12-22-29
@@ -39,7 +39,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-soros-2026-12-22-
 END:VEVENT
 BEGIN:VEVENT
 UID:venter-2026-12-23-31@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:克雷格·文特尔：AI 是更好的假设生成器不是试验的替代品：到 2027-01-15 收盘，CRISPR Therapeutics（usC…
 DESCRIPTION:判定口径：usCRSP >= 35 · 发布 2026-12-23 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-23-31
@@ -47,7 +47,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-23
 END:VEVENT
 BEGIN:VEVENT
 UID:welch-2026-12-24-32@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:杰克·韦尔奇：变压器不许进口，先算交期这笔账：到 2027-01-15 收盘，罗克韦尔（usROK）不会跌破 380 美元（12-23…
 DESCRIPTION:判定口径：usROK >= 380 · 发布 2026-12-24 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-welch-2026-12-24-32
@@ -55,7 +55,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-welch-2026-12-24-
 END:VEVENT
 BEGIN:VEVENT
 UID:rockefeller-2026-12-24-33@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:约翰·D·洛克菲勒：电送到机柜前那一段最贵：到 2027-01-15 收盘，星座能源（usCEG）不会跌破 250 美元（12-23 收 2…
 DESCRIPTION:判定口径：usCEG >= 250 · 发布 2026-12-24 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-rockefeller-2026-12-24-33
@@ -63,7 +63,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-rockefeller-2026-
 END:VEVENT
 BEGIN:VEVENT
 UID:rockefeller-2026-12-25-34@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:约翰·D·洛克菲勒：储能成了算力基建，先看谁有产能：到 2027-01-15 收盘，宁德时代（sz300750）不会跌破 190 元（12-…
 DESCRIPTION:判定口径：sz300750 >= 190 · 发布 2026-12-25 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-rockefeller-2026-12-25-34
@@ -71,7 +71,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-rockefeller-2026-
 END:VEVENT
 BEGIN:VEVENT
 UID:rickover-2026-12-25-35@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:海曼·里科弗：储能顶几小时、铀顶一年：到 2027-01-15 收盘，卡梅科（usCCJ）不会跌破 62 美元（12-24 收 67.…
 DESCRIPTION:判定口径：usCCJ >= 62 · 发布 2026-12-25 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-rickover-2026-12-25-35
@@ -79,7 +79,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-rickover-2026-12-
 END:VEVENT
 BEGIN:VEVENT
 UID:simons-2026-12-26-36@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:吉姆·西蒙斯：十倍订单的分布不在平均数里：到 2027-01-08 收盘，Symbotic（usSYM）不会跌破 30 美元（12-2…
 DESCRIPTION:判定口径：usSYM >= 30 · 发布 2026-12-26 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-26-36
@@ -87,7 +87,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-26
 END:VEVENT
 BEGIN:VEVENT
 UID:jensen-2026-12-26-37@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:黄仁勋：算力往产线上搬，先收钱的是代工与封装：到 2027-01-08 收盘，台积电（usTSM）不会跌破 325 美元（12-…
 DESCRIPTION:判定口径：usTSM >= 325 · 发布 2026-12-26 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-jensen-2026-12-26-37
@@ -95,7 +95,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-jensen-2026-12-26
 END:VEVENT
 BEGIN:VEVENT
 UID:kahneman-2026-12-27-38@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:丹尼尔·卡尼曼：危险要上报，风险才定价：到 2027-01-15 收盘，波动率期货 ETF（usVIXY）不会站上 22 美元（12-2…
 DESCRIPTION:判定口径：usVIXY <= 22 · 发布 2026-12-27 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-kahneman-2026-12-27-38
@@ -103,7 +103,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-kahneman-2026-12-
 END:VEVENT
 BEGIN:VEVENT
 UID:marks-2026-12-27-39@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:霍华德·马克斯：同一件事的三个数字：到 2027-01-15 收盘，Oklo（usOKLO）不会站上 26 美元（12-24 收 20.…
 DESCRIPTION:判定口径：usOKLO <= 26 · 发布 2026-12-27 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-marks-2026-12-27-39
@@ -111,7 +111,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-marks-2026-12-27-
 END:VEVENT
 BEGIN:VEVENT
 UID:graham-2026-12-28-40@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:本杰明·格雷厄姆：好消息都摊在桌上了，要问的是好多少倍：到 2027-01-15 收盘，宁德时代（sz300750）不会站上 235 元（…
 DESCRIPTION:判定口径：sz300750 < 235 · 发布 2026-12-28 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-28-40
@@ -119,7 +119,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-28
 END:VEVENT
 BEGIN:VEVENT
 UID:venter-2026-12-28-41@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:克雷格·文特尔：受理只是证据等级的最低一档：到 2027-01-15 收盘，生物科技 ETF（usXBI）不会站上 175 美元（12-…
 DESCRIPTION:判定口径：usXBI < 175 · 发布 2026-12-28 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28-41
@@ -127,7 +127,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-28
 END:VEVENT
 BEGIN:VEVENT
 UID:oneill-2026-12-29-42@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:杰拉德·奥尼尔：现货先掉头、长约还在签，两条曲线别互证：到 2027-01-15 收盘，台积电（usTSM）不会跌破 330 美元（12…
 DESCRIPTION:判定口径：usTSM >= 330 · 发布 2026-12-29 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-oneill-2026-12-29-42
@@ -135,7 +135,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-oneill-2026-12-29
 END:VEVENT
 BEGIN:VEVENT
 UID:simons-2026-12-29-43@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:吉姆·西蒙斯：管制管的是物项，报表上看的是交付周期：到 2027-01-15 收盘，汇川技术（sz300124）不会跌破 55 元（1…
 DESCRIPTION:判定口径：sz300124 >= 55 · 发布 2026-12-29 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29-43
@@ -143,7 +143,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-simons-2026-12-29
 END:VEVENT
 BEGIN:VEVENT
 UID:venter-2026-12-30-44@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:克雷格·文特尔：复方靠证据等级定价，不靠批文数量：到 2027-01-15 收盘，莫德纳（usMRNA）不会站上 290 美元（12-2…
 DESCRIPTION:判定口径：usMRNA < 290 · 发布 2026-12-30 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-30-44
@@ -151,7 +151,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-venter-2026-12-30
 END:VEVENT
 BEGIN:VEVENT
 UID:graham-2026-12-30-45@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:本杰明·格雷厄姆：渠道把医疗创新做成可售标签，标签不产生现金流：到 2027-01-15 收盘，礼来（usLLY）不会站上 1500 美元…
 DESCRIPTION:判定口径：usLLY < 1500 · 发布 2026-12-30 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-30-45
@@ -159,7 +159,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-graham-2026-12-30
 END:VEVENT
 BEGIN:VEVENT
 UID:korolev-2026-12-31-46@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:谢尔盖·科罗廖夫：就地取材先要在地球把拣选、冶炼、成形练成产能：到 2027-01-15 收盘，火箭实验室（usRKLB）不会跌破 45 …
 DESCRIPTION:判定口径：usRKLB >= 45 · 发布 2026-12-31 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-korolev-2026-12-31-46
@@ -167,7 +167,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-korolev-2026-12-3
 END:VEVENT
 BEGIN:VEVENT
 UID:welch-2026-12-31-47@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:杰克·韦尔奇：临界点落在 2028，是因为材料要过验证、改工艺、重写作业标准，按年算不按季度算：到 2027-01-15 收盘，汇川技…
 DESCRIPTION:判定口径：sz300124 >= 52 · 发布 2026-12-31 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-welch-2026-12-31-47
@@ -175,7 +175,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-welch-2026-12-31-
 END:VEVENT
 BEGIN:VEVENT
 UID:dalio-2027-01-01-48@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:瑞·达利欧：稀土是关节电机省不掉的成本，回调先看下限：到 2027-01-08 收盘，MP稀土（usMP）不会跌破 38 美元（12…
 DESCRIPTION:判定口径：usMP >= 38 · 发布 2027-01-01 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-dalio-2027-01-01-48
@@ -183,7 +183,7 @@ URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-dalio-2027-01-01-
 END:VEVENT
 BEGIN:VEVENT
 UID:buffett-2027-01-01-49@investors-club
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:沃伦·巴菲特：不追油价地缘溢价：到 2027-01-08 收盘，布伦特原油（hf_OIL）不会站上 96 美元（12-31 收 90.…
 DESCRIPTION:判定口径：hf_OIL <= 96 · 发布 2027-01-01 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-buffett-2027-01-01-49
