@@ -23,7 +23,7 @@ window.__PAPER__ = {
     base: 'CNY',
     pair: 'USDCNH',
     src: '东方财富 133.USDCNH 日线 + 新浪 fx_susdcnh 最新价补录（降级口径）',
-    asOf: '2027-01-01',
+    asOf: '2027-01-02',
     rates: {
      
           "2026-10-02": 6.7066,
@@ -91,7 +91,8 @@ window.__PAPER__ = {
           "2026-12-29": 6.6717,
           "2026-12-30": 6.6616,
           "2026-12-31": 6.6601,
-          "2027-01-01": 6.6682
+          "2027-01-01": 6.6682,
+          "2027-01-02": 6.6681
     
     }
   },
@@ -457,7 +458,7 @@ window.__PAPER__ = {
     },
     {
       id: 'p44', m: 'buffett', date: '2027-01-01', symbol: 'hf_OIL', name: 'hf_OIL', dir: -1,
-      entry: 90.13, stop: 96, mark: 90.13, entryDate: '2026-12-31', entrySrc: 'sina:2026-12-31',
+      entry: 90.13, stop: 96, mark: 90.17, entryDate: '2026-12-31', entrySrc: 'sina:2026-12-31',
       thesis: '不追油价地缘溢价：到 2027-01-08 收盘，布', ruleText: '到期不高于 96 即成立（自动折算）'
     }
   ],
