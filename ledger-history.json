@@ -137,11 +137,11 @@
   },
   {
    "date": "2027-01-02",
-   "total": 49,
+   "total": 51,
    "decided": 25,
    "hit": 19,
    "miss": 6,
-   "pending": 23,
+   "pending": 25,
    "due": 1,
    "hitRate": 0.76
   }
