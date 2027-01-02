@@ -189,4 +189,20 @@ SUMMARY:沃伦·巴菲特：不追油价地缘溢价：到 2027-01-08 收盘，�
 DESCRIPTION:判定口径：hf_OIL <= 96 · 发布 2027-01-01 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-buffett-2027-01-01-49
 URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-buffett-2027-01-01-49
 END:VEVENT
+BEGIN:VEVENT
+UID:wood-2027-01-02-50@investors-club
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270108
+SUMMARY:凯茜·伍德：太空的订单不靠币价，但估值照样挨刀：到 2027-01-08 收盘，火箭实验室（usRKLB）不会跌破 47 美元（12…
+DESCRIPTION:判定口径：usRKLB >= 47 · 发布 2027-01-02 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-wood-2027-01-02-50
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-wood-2027-01-02-50
+END:VEVENT
+BEGIN:VEVENT
+UID:buffett-2027-01-02-51@investors-club
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270108
+SUMMARY:沃伦·巴菲特：比特币我估不出价，只算有现金流的价：到 2027-01-08 收盘，洛克希德（usLMT）不会站上 670 美元（12-…
+DESCRIPTION:判定口径：usLMT <= 670 · 发布 2027-01-02 · 台账 https://unclekfckfc.github.io/investors-club/ledger.html#e-buffett-2027-01-02-51
+URL:https://unclekfckfc.github.io/investors-club/ledger.html#e-buffett-2027-01-02-51
+END:VEVENT
 END:VCALENDAR
