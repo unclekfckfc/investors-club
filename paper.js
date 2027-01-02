@@ -460,6 +460,16 @@ window.__PAPER__ = {
       id: 'p44', m: 'buffett', date: '2027-01-01', symbol: 'hf_OIL', name: 'hf_OIL', dir: -1,
       entry: 90.13, stop: 96, mark: 90.17, entryDate: '2026-12-31', entrySrc: 'sina:2026-12-31',
       thesis: '不追油价地缘溢价：到 2027-01-08 收盘，布', ruleText: '到期不高于 96 即成立（自动折算）'
+    },
+    {
+      id: 'p45', m: 'wood', date: '2027-01-02', symbol: 'usRKLB', name: 'Rocket Lab', dir: 1,
+      entry: 51.95, stop: 47, mark: 51.95, entryDate: '2026-12-31', entrySrc: 'tencent:2026-12-31',
+      thesis: '太空的订单不靠币价，但估值照样挨刀：到 2027-0', ruleText: '到期不低于 47 即成立（自动折算）'
+    },
+    {
+      id: 'p46', m: 'buffett', date: '2027-01-02', symbol: 'usLMT', name: '洛克希德', dir: -1,
+      entry: 628.87, stop: 670, mark: 628.87, entryDate: '2026-12-31', entrySrc: 'tencent:2026-12-31',
+      thesis: '比特币我估不出价，只算有现金流的价：到 2027-0', ruleText: '到期不高于 670 即成立（自动折算）'
     }
   ],
   sources: {
