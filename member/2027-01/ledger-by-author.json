@@ -45,11 +45,11 @@
   {
    "author": "wood",
    "authorName": "凯茜·伍德",
-   "total": 4,
+   "total": 5,
    "decided": 3,
    "hit": 2,
    "miss": 1,
-   "pending": 1,
+   "pending": 2,
    "due": 0,
    "hitRate": 0.667,
    "brier": 0.214
@@ -175,6 +175,18 @@
    "brier": null
   },
   {
+   "author": "buffett",
+   "authorName": "沃伦·巴菲特",
+   "total": 2,
+   "decided": 0,
+   "hit": 0,
+   "miss": 0,
+   "pending": 2,
+   "due": 0,
+   "hitRate": null,
+   "brier": null
+  },
+  {
    "author": "templeton",
    "authorName": "约翰·邓普顿",
    "total": 1,
@@ -233,18 +245,6 @@
    "due": 0,
    "hitRate": null,
    "brier": null
-  },
-  {
-   "author": "buffett",
-   "authorName": "沃伦·巴菲特",
-   "total": 1,
-   "decided": 0,
-   "hit": 0,
-   "miss": 0,
-   "pending": 1,
-   "due": 0,
-   "hitRate": null,
-   "brier": null
   }
  ],
  "byDueYear": {
@@ -254,7 +254,7 @@
    "hit": 19
   },
   "2027": {
-   "total": 23,
+   "total": 25,
    "decided": 0,
    "hit": 0
   }
